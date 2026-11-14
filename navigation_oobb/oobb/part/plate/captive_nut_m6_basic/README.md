@@ -1,0 +1,8 @@
+# captive nut m6 basic
+
+[Canonical parts](../../../../../parts/)
+
+[Parent category](../)
+
+- [3_width](3_width/)
+- [10_width](10_width/)

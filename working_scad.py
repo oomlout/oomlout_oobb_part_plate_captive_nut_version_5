@@ -1,0 +1,144 @@
+import copy
+import yaml
+import os
+
+def main(**kwargs):
+    import oobb
+    from working_solidcraft import finite_hole_arrays
+    with finite_hole_arrays(oobb):
+        make_scad(**kwargs)
+
+def make_scad(**kwargs):
+    import scad_help
+    typ = scad_help.get_typ(**kwargs)
+    oomp_mode = "project"
+    #oomp_mode = "oobb"
+    filt = ""
+    build_variables = scad_help.get_build_variables(typ, filter=filt)
+    if True:
+        kwargs.setdefault("filter", build_variables["filter"])
+        kwargs.setdefault("save_type", build_variables["save_type"])
+        kwargs.setdefault("navigation", build_variables["navigation"])
+        kwargs.setdefault("overwrite", build_variables["overwrite"])
+        kwargs.setdefault("modes", build_variables["modes"])
+        kwargs["oomp_mode"] = oomp_mode
+        kwargs["oomp_run"] = build_variables["oomp_run"]
+    parts = get_parts(kwargs, oomp_mode)
+    
+    kwargs["parts"] = parts
+
+    scad_help.make_parts(**kwargs)
+
+    if kwargs["navigation"]:
+        oobb_style = False  
+        sort = scad_help.get_navigation_sort(oobb_style=oobb_style)
+        scad_help.generate_navigation(sort=sort)
+
+def get_parts(kwargs, oomp_mode):
+    from working_solidcraft import build_policy
+    policy = build_policy()
+    parts = []    
+
+    #load parts from parts/folder/working.yaml
+    parts_directory = os.path.join(os.path.dirname(__file__), "parts")
+    if not os.path.isdir(parts_directory):
+        return parts
+
+    for folder in os.listdir(parts_directory):
+        folder_path = os.path.join(parts_directory, folder)
+        if not os.path.isdir(folder_path):
+            continue
+
+        working_yaml_path = os.path.join(folder_path, "working.yaml")
+        if not os.path.isfile(working_yaml_path):
+            continue
+
+        with open(working_yaml_path, "r", encoding="utf-8") as infile:
+            loaded_part = yaml.safe_load(infile)
+
+        if not isinstance(loaded_part, dict):
+            continue
+
+        oobb_details = loaded_part.get("oobb_details")
+        if not isinstance(oobb_details, dict):
+            continue
+        if not policy.enabled(oobb_details, "scad"):
+            continue
+
+        part = loaded_part
+
+        part_kwargs = copy.deepcopy(kwargs)
+        part_kwargs.update(copy.deepcopy(loaded_part.get("kwargs", {})))
+        part_kwargs.update(copy.deepcopy(oobb_details))
+        # This run's controls take precedence over stale saved build kwargs.
+        for key in ("modes", "save_type", "overwrite", "filter", "navigation", "oomp_run", "generate_stl", "generate_png"):
+            if key in kwargs:
+                part_kwargs[key] = copy.deepcopy(kwargs[key])
+        part_kwargs["generate_dxf"] = kwargs.get("generate_dxf", True)
+        part_kwargs = policy.geometry_parameters(part_kwargs)
+        part["kwargs"] = part_kwargs
+        part["oobb_name"] = part.get("oobb_name", oobb_details.get("oobb_name", oobb_details.get("oobb_type", "default")))
+
+        if oomp_mode == "oobb":
+            part["kwargs"]["oomp_size"] = part["oobb_name"]
+
+        parts.append(part)
+
+
+    return parts
+
+def draw_plate(thing, api, **kwargs):
+    """Shared recipe: OpenSCAD primitives also drive the native CAD adapter."""
+    from plate_layout import layout
+    data = layout(**kwargs)
+    # Native CAD can subtract the independent pockets in one supported operation.
+    thing["compound_cuts"] = True
+    piece = kwargs.get("piece", "base")
+    if piece not in ("base", "face"):
+        raise ValueError("piece must be base or face")
+    depth = data[f"{piece}_depth"]
+    if "depth" in kwargs and kwargs["depth"] != depth:
+        raise ValueError(f"{piece} depth must be {depth} mm")
+    pos = kwargs.get("pos", [0, 0, 0])
+    def add(shape, xy=(0, 0), z=0, **parameters):
+        api.append_full(thing, shape=shape,
+                        pos=[pos[0]+xy[0], pos[1]+xy[1], pos[2]+z], **parameters)
+    add("oobb_plate", type="positive", width=data["width"], height=data["height"],
+        depth=depth, holes=False, r=5)
+    for point in data["holes"]:
+        add("oobb_hole", point, -0.01, type="negative", radius_name=data["radius_name"], depth=depth+0.02)
+    for point in data["fasteners"]:
+        add("oobb_hole", point, -0.01, type="negative", radius_name="m3", depth=depth+0.02)
+    if piece == "face":
+        # The head's top is flush with Z=3; retain a cylindrical shaft below.
+        # Laser DXFs contain pilot holes only and need countersinking afterward.
+        for mode in ([kwargs["mode"]] if kwargs.get("mode") in ("true", "3dpr", "laser") else ("true", "3dpr")):
+            if mode == "laser":
+                continue
+            for point in data["fasteners"]:
+                add("oobb_screw_countersunk", point, depth, type="negative", radius_name="m3",
+                    depth=depth, zz="top", hole=False, nut_include=False, overhang=True, mode=mode)
+    if piece == "base":
+        # Explicit per-mode depths avoid the legacy nut primitive reusing the
+        # first mode's depth. Nut tops meet the underside of the 3 mm face.
+        for mode in ([kwargs["mode"]] if kwargs.get("mode") in ("true", "3dpr", "laser") else ("true", "3dpr", "laser")):
+            for point in data["nuts"]:
+                nut_depth = api.gv("nut_depth_"+data["radius_name"], mode)
+                add("oobb_nut", point, depth, type="negative", radius_name=data["radius_name"],
+                    depth=nut_depth, zz="top", overhang=True, mode=mode)
+            for point in data["fasteners"]:
+                add("oobb_nut", point, type="negative", radius_name="m3",
+                    depth=api.gv("nut_depth_m3", mode), zz="bottom", overhang=True, mode=mode)
+        for point in data["magnets"]:
+            add("oobb_hole", point, -0.01, type="negative", radius=5, depth=3.01)
+    return thing
+
+
+def get_plate(thing, **kwargs):
+    import oobb
+    return draw_plate(thing, oobb, **kwargs)
+
+
+if __name__ == '__main__':
+    kwargs = {}
+    main(**kwargs)
