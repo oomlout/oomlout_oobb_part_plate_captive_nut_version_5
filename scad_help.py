@@ -253,8 +253,20 @@ def make_scad_generic(part):
             start = 0.5
         
 
-        oobb.opsc_make_object(f'{folder}/{mode}.scad', thing["components"], mode=mode, save_type=save_type, overwrite=overwrite, layers=layers, tilediff=tilediff, start=start)
+        oobb.opsc_make_object(f'{folder}/{mode}.scad', thing["components"], mode=mode, save_type="none", resolution=100, overwrite=overwrite, layers=layers, tilediff=tilediff, start=start)
         cleanup_raw_scad_artifacts(folder)
+        # Publish a self-contained SCAD file, including the local rim module.
+        from pathlib import Path
+        scad_path = Path(folder) / f"{mode}.scad"
+        scad_text = scad_path.read_text(encoding="utf-8")
+        reference = "use <../scad_reference/rounded_face.scad>;"
+        if reference in scad_text:
+            rim_source = (Path(folder).parent / "scad_reference/rounded_face.scad").read_text(encoding="utf-8")
+            scad_path.write_text(scad_text.replace(reference, rim_source), encoding="utf-8")
+        if kwargs.get("generate_stl", False):
+            from pathlib import Path
+            from render_plates import mesh_source
+            mesh_source(part, Path(folder), mode)
         if kwargs.get("generate_png", False) and save_type != "all":
             import shutil
             import subprocess
@@ -267,14 +279,17 @@ def make_scad_generic(part):
             ], check=True)
         
 
-    if kwargs.get("generate_dxf", True) and kwargs.get("piece", "face") == "face":
+    if kwargs.get("generate_dxf", True) and kwargs.get("piece", "face") in ("pair", "face"):
         # Only the flat face is laser-cuttable; the base has blind pockets.
         # save_type="laser" exports only the 2D file, not the intermediate solid.
-        depth = kwargs.get("depth", 3)
-        z = kwargs.get("pos", [0, 0, 0])[2]
+        face = copy.deepcopy(thing)
+        face["components"] = []
+        face_kwargs = dict(kwargs, piece="face", depth=3, pos=[0,0,0], flat_face=True)
+        working_scad.draw_plate(face, oobb, **face_kwargs)
+        depth, z = 3, 0
         oobb.opsc_make_object(
-            f"{folder}/laser.scad", thing["components"], mode="laser",
-            save_type="laser", overwrite=overwrite, layers=1, start=z + depth / 2,
+            f"{folder}/face_laser.scad", face["components"], mode="laser",
+            save_type="laser", resolution=100, overwrite=overwrite, layers=1, start=z + depth / 2,
         )
         cleanup_raw_scad_artifacts(folder)
 

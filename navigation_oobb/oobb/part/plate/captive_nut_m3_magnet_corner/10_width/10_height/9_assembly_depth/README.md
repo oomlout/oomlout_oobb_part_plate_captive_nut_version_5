@@ -4,5 +4,4 @@
 
 [Parent category](../)
 
-- [base](base/)
-- [face](face/)
+- [pair](pair/)

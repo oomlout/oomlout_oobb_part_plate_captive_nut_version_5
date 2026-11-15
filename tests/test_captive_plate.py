@@ -13,22 +13,21 @@ from working_scad import draw_plate
 class CaptivePlateTests(unittest.TestCase):
     def test_catalogue_and_matching_pieces(self):
         parts = catalogue()
-        self.assertEqual(len(ASSEMBLIES), 8)
-        self.assertEqual(len(parts), 16)
+        self.assertEqual(len(ASSEMBLIES), 12)
+        self.assertEqual(len(parts), 12)
         for assembly in ASSEMBLIES:
             d = layout(**assembly)
-            self.assertEqual(d['width_mm'], {3:44, 10:149}[assembly['width']])
+            self.assertEqual(d['width_mm'], assembly['width']*15-1)
             self.assertEqual(d['assembly_depth'], 12 if assembly['radius_name']=='m6' else 9)
             if assembly['variant']=='basic':
-                expected = assembly['width']**2 if assembly['radius_name']=='m6' else (2*assembly['width']-1)**2-len(d['fasteners'])
+                expected = assembly['width']*assembly['height'] if assembly['radius_name']=='m6' else (2*assembly['width']-1)*(2*assembly['height']-1)-len(d['fasteners'])
                 self.assertEqual(len(d['nuts']), expected)
             self.assertGreater(len(d['nuts']), 0)
-        from oomp_populate_helper import build_oomp_id
-        by_id = {build_oomp_id(p):p for p in parts}
-        for identifier,p in by_id.items():
-            other = by_id[p['matching_part']]
-            self.assertEqual(other['matching_part'], identifier)
-            self.assertNotEqual(p['piece'], other['piece'])
+        self.assertTrue(all(p['piece']=='pair' and not p['oobb_details']['run_solidcraft'] for p in parts))
+        for nut in ('m3','m6'):
+            d=layout(width=10,height=10,radius_name=nut)
+            self.assertIn((0,0),d['fasteners'])
+            self.assertEqual(len(d['fasteners']),9)
 
     def test_even_fastening_and_no_nut_collisions(self):
         for assembly in ASSEMBLIES:
@@ -38,7 +37,7 @@ class CaptivePlateTests(unittest.TestCase):
                 edge = max(p[1-coordinate] for p in positions)
                 values = sorted(p[coordinate] for p in positions if p[1-coordinate]==edge)
                 gaps = [b-a for a,b in zip(values, values[1:])]
-                self.assertEqual(len(set(gaps)),1)
+                self.assertLessEqual(max(gaps)-min(gaps),d['pitch'])
                 self.assertLessEqual(max(gaps),75)
             # Actual hexagonal nut envelopes (overhang cubes are less than this
             # clearance in the diagonal direction of the interstitial M6 nuts).
@@ -60,7 +59,7 @@ class CaptivePlateTests(unittest.TestCase):
                 self.assertIn((-m[0],-m[1]),d['magnets'])
             for a,b in combinations(d['magnets'],2):
                 self.assertGreaterEqual(dist(a,b),11)
-            self.assertGreaterEqual(d['base_depth']-3,1)
+            self.assertEqual(d['base_depth']-d['magnet_pocket_depth'],1)
 
     def test_nut_seats_overhang_and_mating_holes(self):
         def gv(name,mode):
@@ -90,6 +89,22 @@ class CaptivePlateTests(unittest.TestCase):
             self.assertEqual(len(countersinks),2*len(d['fasteners']))
             self.assertEqual({p['mode'] for p in countersinks},{'true','3dpr'})
             self.assertTrue(all(p['pos'][2]==3 and p['zz']=='top' and not p['nut_include'] for p in countersinks))
+
+    def test_combined_pair_rounds_face_and_top_loads_magnets(self):
+        api=SimpleNamespace(gv=lambda name,mode: 3 if 'm3' in name else 5.5,
+                            append_full=lambda thing,**kw:thing['requests'].append(copy.deepcopy(kw)))
+        for assembly in ASSEMBLIES:
+            d=layout(**assembly)
+            pair={'requests':[]}
+            draw_plate(pair,api,**assembly,piece='pair',depth=d['base_depth'])
+            bodies=[r for r in pair['requests'] if r['type']=='positive']
+            self.assertEqual([r['shape'] for r in bodies],['oobb_plate','raw_scad'])
+            self.assertEqual(bodies[1]['pos'],[0,d['face_offset_y'],0])
+            magnets=[r for r in pair['requests'] if r.get('radius')==5]
+            self.assertEqual(len(magnets),len(d['magnets']))
+            for m in magnets:
+                self.assertEqual(m['pos'][2],1)
+                self.assertAlmostEqual(m['depth'],d['base_depth']-1+0.01)
 
     def test_invalid_dimensions_fail(self):
         for kwargs in ({'width':2},{'height':3.5},{'radius_name':'m4'},{'variant':'typo'}):

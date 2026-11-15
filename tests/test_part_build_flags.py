@@ -26,12 +26,12 @@ class PartBuildFlagsTests(unittest.TestCase):
         for scad,solidcraft in ((True,True),(False,True),(True,False),(False,False)):
             option={'width':3,'height':3,'radius_name':'m6','piece':'base','variant':'basic','run_scad':scad,'run_solidcraft':solidcraft}
             population.apply_taxonomy(option)
-            self.assertIs(option['oobb_details']['run_scad'],scad)
-            self.assertIs(option['oobb_details']['run_solidcraft'],solidcraft)
+            self.assertIs(option['oobb_details']['run_scad'],True)
+            self.assertIs(option['oobb_details']['run_solidcraft'],False)
         option=dict(width=3,height=3,radius_name="m6",piece="base",variant="basic")
         population.apply_taxonomy(option)
         self.assertTrue(option['oobb_details']['run_scad'])
-        self.assertTrue(option['oobb_details']['run_solidcraft'])
+        self.assertFalse(option['oobb_details']['run_solidcraft'])
 
     def test_scad_selector_uses_details_and_does_not_forward_flags_to_geometry(self):
         with patch.dict(sys.modules, {'oobb':SimpleNamespace(),'scad_help':SimpleNamespace()}):

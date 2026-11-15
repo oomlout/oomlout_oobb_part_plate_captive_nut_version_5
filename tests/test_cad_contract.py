@@ -31,7 +31,7 @@ class CadContractTests(unittest.TestCase):
         for option in options:
             self.assertEqual(option['oobb_details']['oobb_type'],'plate')
             self.assertIs(option['oobb_details']['run_scad'],True)
-            self.assertIs(option['oobb_details']['run_solidcraft'],True)
+            self.assertIs(option['oobb_details']['run_solidcraft'],False)
 
     def test_scad_dispatches_type_instead_of_variant_and_skips_disabled(self):
         selected=Mock(side_effect=RuntimeError('selected type'))

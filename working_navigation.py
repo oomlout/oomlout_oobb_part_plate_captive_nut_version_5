@@ -54,12 +54,19 @@ def part_page(part, source, page, navigation):
     title = part.get("name_proper", part.get("name", part_id))
     lines = [f"# {text(title)}", "", NOTICE, "", "## Summary", "",
              "A removable-face OOBB captive-nut plate. The base holds the working nuts and underside M3 fastening nuts; "
-             "a separate 3 mm face retains the working nuts. Each piece is supplied as editable CAD and a printable mesh.",
+             "a separate 3 mm face retains the working nuts. Both pieces are laid out together in each editable OpenSCAD file and printable STL, with a 10 mm gap.",
              "", ORIGIN, ""]
-    for name in ("3dpr_presentation.png", "3dpr_solidcraft.png", "3dpr.png", "true_solidcraft.png", "initial_generated.png"):
+    for name in ("3dpr_presentation.png", "3dpr.png", "initial_generated.png"):
         if (source / name).is_file():
             lines += [f"![AI-generated CAD preview of {text(title)}]({link(source / name, page)})", ""]
             break
+    downloads=[]
+    for mode,label in (("3dpr","Print STL"),("true","Nominal STL")):
+        mesh=source/f"{mode}.stl"
+        if mesh.exists(): downloads.append(f"[{label}]({link(mesh,page)})")
+    scad=source/"3dpr.scad"
+    if scad.exists(): downloads.append(f"[OpenSCAD source]({link(scad,page)})")
+    if downloads: lines += [" | ".join(downloads), ""]
     lines += ["## Details", "", f"**Full OOMP ID:** `{part_id}`", "",
               f"[Part folder]({link(source, page)}/) · "
               f"[OOBB navigation]({link(navigation, page)}/)", "",
@@ -82,22 +89,23 @@ def part_page(part, source, page, navigation):
                 ("Working nuts", len(data["nuts"])), ("M3 face fasteners", len(data["fasteners"])),
                 ("10 x 3 mm magnets", len(data["magnets"])), ("Omitted grid positions", len(data["omitted"]))):
             lines.append(f"| {label} | {value} |")
-        other = source.parent / part["matching_part"]
-        lines += ["", f"[Matching {('face' if part['piece'] == 'base' else 'base')}]({link(other, page)}/)", ""]
+        lines += ["", "Base and face are included in this file. The face has 1.5 mm outer edge rounds; the base has unrounded top/bottom edges.", ""]
     taxonomy = [str(part[f"taxonomy_{i}"]) for i in range(1, 16) if part.get(f"taxonomy_{i}")]
     lines += [f"| Taxonomy | {text(' / '.join(taxonomy))} |"]
     metadata = yaml.safe_dump(part, sort_keys=False, allow_unicode=True).rstrip()
     fence = "`" * max(3, max((len(m[0]) + 1 for m in re.finditer(r"`+", metadata)), default=3))
     lines += ["", "<details>", "<summary>Full part details: all working.yaml fields</summary>",
               "", f"{fence}yaml", metadata, fence, "", "</details>", ""]
+    if part.get("cad_export_note"):
+        lines += [part["cad_export_note"], ""]
     data = part.get("plate_layout", {})
-    lines += ["## Parts", "", "Print one base and its matching face. Nominal and print-adjusted models are alternatives.", ""]
+    lines += ["## Parts", "", "Print the combined file once to obtain one base and one face. Nominal and print-adjusted models are alternatives.", ""]
     if data:
         lines += [f"Use {len(data['nuts'])} {part['radius_name'].upper()} working nuts, "
                   f"{len(data['fasteners'])} M3 underside nuts and the same number of M3 countersunk screws. "
                   f"Suggested screw length: {'12' if data['assembly_depth'] == 12 else '10'} mm overall, including the countersunk head; check actual hardware engagement.", ""]
         if data["magnets"]:
-            lines += [f"Fit {len(data['magnets'])} magnets, nominal 10 mm diameter x 3 mm deep, into the underside pockets. "
+            lines += [f"Fit {len(data['magnets'])} magnets, nominal 10 mm diameter x 3 mm deep, from the nut side into the base pockets. The pocket floor is exactly 1 mm above the underside; pockets are 8 mm deep on M6 bases and 5 mm on M3 bases. "
                       "Check polarity before securing them. Pockets use nominal dimensions; trial-fit your magnets.", ""]
     lines += ["## Assembly", "", "Print both pieces flat with their bottoms on the bed. Seat the working nuts in the base's top hex pockets, "
               "place the face on top, and fasten it into M3 nuts inserted from underneath. "
@@ -167,7 +175,7 @@ def generate_navigation(folder="parts", sort=None):
             lines.append("No active parts have been generated.")
         pages[relative / "README.md"] = "\n".join(lines) + "\n"
 
-    examples = sorted(leaves.values(), key=lambda item: (item[0].name != "oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_base_9_depth", item[0].name))
+    examples = sorted(leaves.values(), key=lambda item: (item[0].name != "oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth", item[0].name))
     discovery = Path(".")
     while discovery not in leaves:
         children = [p for p in directories if p != Path(".") and p.parent == discovery]
@@ -180,40 +188,40 @@ def generate_navigation(folder="parts", sort=None):
     for source, part in examples:
         preview = source / "3dpr_presentation.png"
         if not preview.is_file():
-            preview = source / "3dpr_solidcraft.png"
+            preview = source / "3dpr.png"
         if preview.is_file():
             hero = [f"![AI-generated CAD preview of an OOBB plate]({link(preview, project / 'README.md')})", "",
                     f"Representative plate: [{text(source.name)}]({link(source, project / 'README.md')}/).", ""]
             break
     root_lines = ["# OOBB captive-nut plates", "", NOTICE, "", "## Summary", "",
                   "Parametric two-piece OOBB plates with captive M6 or M3 nuts and removable faces. "
-                  "This repository includes editable SolidCraft and OpenSCAD sources, print-adjusted STL files and laser-cut outlines.",
+                  "Each file contains both pieces. The repository includes editable OpenSCAD sources, print-adjusted STL files and flat face DXFs.",
                   "", ORIGIN, "", *hero, "## Details", "",
                   f"The current generated catalogue contains **{len(leaves)} {'part' if len(leaves) == 1 else 'parts'}**. "
                   f"[Browse OOBB navigation by size]({discovery_url}).", "",
                   "Run `python action_make_all.py` to rebuild the configured selection. "
                   "Run `python working_navigation.py` to refresh only documentation and navigation.", "",
-                  "OpenSCAD STL export is disabled in make-all; printable meshes come from SolidCraft. "
+                  "All printable meshes come from OpenSCAD. SolidCraft code is retained but is not used by the generation pipeline. "
                   "Navigation contains Markdown and OOMP ID text files linking to the canonical files in `parts`.", "",
                   "Run `python render_plates.py` to refresh the studio renders and documentation. "
                   "Unchanged meshes reuse their existing renders."]
-    root_lines += ["", "Eight one-line definitions in `working_oomp_populate.py` expand to sixteen base/face parts. "
-                   "Sizes 3x3 and 10x10 are 44x44 mm and 149x149 mm, including the M3 half-grid version. "
+    root_lines += ["", "Twelve one-line definitions in `working_oomp_populate.py` generate twelve combined base/face pairs. "
+                   "Sizes 3x3, 10x10 and 15x7 are 44x44 mm, 149x149 mm and 224x104 mm, including the M3 half-grid versions. "
                    "M6 uses a 15 mm grid and a 9+3 mm assembly; M3 uses a 7.5 mm grid and a 6+3 mm assembly. "
                    "Working nut tops are 3 mm below the assembled face. All nuts enable OOBB overhang geometry.", "",
-                   "Face fasteners are spaced equally around the perimeter with gaps no greater than 75 mm (five OOBB units). "
+                   "Face fasteners form a symmetric grid with gaps no greater than 75 mm (five OOBB units), including internal joiners. Both 10x10 versions have nine fixings, including one at the centre. Intervals differ by at most one hole pitch when an exact division is impossible. "
                    "M6 fasteners sit between the outer grid rows, avoiding the working nuts. "
                    "M3 fasteners replace working-nut positions and receive their nuts from underneath. On the 3x3 M3 magnet variant, the retaining rectangle moves one half-grid step inward to leave the actual corners for magnets.", "",
                    "`basic` retains the full working grid except M3 fastening positions. `magnet_corner` packs nominal "
-                   "10x3 mm underside pockets into 22 mm corner zones, using the largest symmetric subset of a two-row layout. "
+                   "10 mm diameter pockets for 3 mm thick magnets into 22 mm corner zones, using the largest symmetric subset of a two-row layout. "
                    "There is at least 1 mm between pockets, neighbouring features and the outline. Conflicting working holes "
-                   "and nuts are omitted from both pieces. M6 has four magnets in either size; M3 has four at 3x3 and twelve at 10x10. "
+                   "and nuts are omitted from both pieces. Magnets load from the working-nut side; all pocket floors leave exactly 1 mm of material above the underside. Pocket depth is 8 mm for M6 and 5 mm for M3. "
                    "This is a deterministic corner packing, not a claim of globally optimal circle packing.", "", "## Parts", "",
-                   "Choose a matching base and face. Each part page lists working nuts, M3 assembly hardware and magnets, "
-                   "links its partner and includes complete coordinates in the metadata.", "", "## Assembly", "",
+                   "Each printable file contains both pieces laid flat, separated by 10 mm along Y. The face has the previous 1.5 mm top/bottom rim rounds; the base retains square top/bottom edges. Both keep R5 plan corners. Each part page lists working nuts, M3 assembly hardware and magnets, "
+                   "and includes complete coordinates in the metadata.", "", "## Assembly", "",
                    "Seat working nuts from above, cover with the 3 mm face and secure with M3 countersunk screws into underside nuts. "
                    "Use nominal 12 mm M3 screws for M6 assemblies or 10 mm for M3 assemblies; the latter protrude about 1 mm underneath. Check actual engagement. "
-                   "Insert magnets from below and verify polarity before securing them. Trial-print a small pair to confirm fit.", ""]
+                   "Insert magnets from above before fitting the face and verify polarity before securing them. Trial-print a small pair to confirm fit.", ""]
     canonical_pages[project / "README.md"] = generated_markdown(project / "README.md", "\n".join(root_lines))
 
     # Stage all pages, then synchronize in place: Windows can keep the root

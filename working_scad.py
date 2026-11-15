@@ -3,10 +3,7 @@ import yaml
 import os
 
 def main(**kwargs):
-    import oobb
-    from working_solidcraft import finite_hole_arrays
-    with finite_hole_arrays(oobb):
-        make_scad(**kwargs)
+    make_scad(**kwargs)
 
 def make_scad(**kwargs):
     import scad_help
@@ -35,8 +32,7 @@ def make_scad(**kwargs):
         scad_help.generate_navigation(sort=sort)
 
 def get_parts(kwargs, oomp_mode):
-    from working_solidcraft import build_policy
-    policy = build_policy()
+    import working_cad as policy
     parts = []    
 
     #load parts from parts/folder/working.yaml
@@ -91,9 +87,18 @@ def draw_plate(thing, api, **kwargs):
     """Shared recipe: OpenSCAD primitives also drive the native CAD adapter."""
     from plate_layout import layout
     data = layout(**kwargs)
-    # Native CAD can subtract the independent pockets in one supported operation.
+    # Native CAD groups pocket cuts; the local adapter bounds each batch.
     thing["compound_cuts"] = True
     piece = kwargs.get("piece", "base")
+    if piece == "pair":
+        for child in ("base", "face"):
+            request = dict(kwargs, piece=child, depth=data[f"{child}_depth"])
+            pos = list(kwargs.get("pos", [0, 0, 0]))
+            if child == "face":
+                pos[1] += data["face_offset_y"]
+            request["pos"] = pos
+            draw_plate(thing, api, **request)
+        return thing
     if piece not in ("base", "face"):
         raise ValueError("piece must be base or face")
     depth = data[f"{piece}_depth"]
@@ -103,12 +108,26 @@ def draw_plate(thing, api, **kwargs):
     def add(shape, xy=(0, 0), z=0, **parameters):
         api.append_full(thing, shape=shape,
                         pos=[pos[0]+xy[0], pos[1]+xy[1], pos[2]+z], **parameters)
-    add("oobb_plate", type="positive", width=data["width"], height=data["height"],
-        depth=depth, holes=False, r=5)
+    if piece == "face" and not kwargs.get("flat_face", False):
+        # Convex hull of four toroidal rims: R5 plan corners with R1.5
+        # top/bottom outer edge rounds. Hole edges are cut afterward.
+        source = '''module rounded_face(width, height) {
+          hull() for(x=[-width/2+5,width/2-5])
+            for(y=[-height/2+5,height/2-5])
+              translate([x,y,1.5]) rotate_extrude($fn=100)
+                translate([3.5,0]) circle(r=1.5,$fn=32);
+        }'''
+        add("raw_scad", type="positive", source=source, module="rounded_face",
+            module_kwargs=dict(width=data['width_mm'], height=data['height_mm']))
+    else:
+        add("oobb_plate", type="positive", width=data["width"], height=data["height"],
+            depth=depth, holes=False, r=5)
+    # Fractional OOBB locations retain the M3 half-grid and named array intent.
     for point in data["holes"]:
         add("oobb_hole", point, -0.01, type="negative", radius_name=data["radius_name"], depth=depth+0.02)
     for point in data["fasteners"]:
-        add("oobb_hole", point, -0.01, type="negative", radius_name="m3", depth=depth+0.02)
+        add("oobb_hole", point, -0.01, type="negative", radius_name="m3", depth=depth+0.02,
+            mode="laser" if piece == "face" else "all")
     if piece == "face":
         # The head's top is flush with Z=3; retain a cylindrical shaft below.
         # Laser DXFs contain pilot holes only and need countersinking afterward.
@@ -117,7 +136,7 @@ def draw_plate(thing, api, **kwargs):
                 continue
             for point in data["fasteners"]:
                 add("oobb_screw_countersunk", point, depth, type="negative", radius_name="m3",
-                    depth=depth, zz="top", hole=False, nut_include=False, overhang=True, mode=mode)
+                    depth=depth+0.01, zz="top", hole=True, nut_include=False, overhang=True, mode=mode)
     if piece == "base":
         # Explicit per-mode depths avoid the legacy nut primitive reusing the
         # first mode's depth. Nut tops meet the underside of the 3 mm face.
@@ -130,7 +149,8 @@ def draw_plate(thing, api, **kwargs):
                 add("oobb_nut", point, type="negative", radius_name="m3",
                     depth=api.gv("nut_depth_m3", mode), zz="bottom", overhang=True, mode=mode)
         for point in data["magnets"]:
-            add("oobb_hole", point, -0.01, type="negative", radius=5, depth=3.01)
+            add("oobb_hole", point, data["magnet_floor"], type="negative", radius=5,
+                depth=data["magnet_pocket_depth"]+0.01)
     return thing
 
 

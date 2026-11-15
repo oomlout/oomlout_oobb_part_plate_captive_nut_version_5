@@ -1,0 +1,35 @@
+assembly_depth: 12
+depth: 9
+height: 3
+item_specific: captive_nut_m6_basic
+oobb_details:
+  assembly_depth: 12
+  depth: 9
+  height: 3
+  oobb_name: captive_nut_m6_basic
+  oobb_type: plate
+  piece: pair
+  radius_name: m6
+  run_scad: true
+  run_solidcraft: false
+  variant: basic
+  width: 3
+piece: pair
+radius_name: m6
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: plate
+taxonomy_4: captive_nut_m6_basic
+taxonomy_5: 3_width
+taxonomy_6: 3_height
+taxonomy_7: 12_assembly_depth
+taxonomy_8: pair
+taxonomy_9: 9_depth
+variant: basic
+width: 3

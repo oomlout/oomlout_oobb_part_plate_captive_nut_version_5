@@ -1,4 +1,4 @@
-"""One line per assembly; each expands to a matching base and face plate."""
+"""One line per assembly; base and face share one printable file."""
 import copy
 from oomp_populate_helper import build_oomp_id, write_extras
 
@@ -16,6 +16,10 @@ ASSEMBLIES = [
     plate(10, 10, "m6", "magnet_corner"),
     plate(3, 3, "m3", "magnet_corner"),
     plate(10, 10, "m3", "magnet_corner"),
+    plate(15, 7, "m6", "basic"),
+    plate(15, 7, "m3", "basic"),
+    plate(15, 7, "m6", "magnet_corner"),
+    plate(15, 7, "m3", "magnet_corner"),
 ]
 
 
@@ -23,7 +27,7 @@ def apply_taxonomy(option):
     from plate_layout import layout
     geometry = layout(**option)
     option["assembly_depth"] = geometry["assembly_depth"]
-    option["depth"] = geometry[f"{option['piece']}_depth"]
+    option["depth"] = geometry["base_depth"]
     option["item_specific"] = f"captive_nut_{option['radius_name']}_{option['variant']}"
     values = ["oobb", "part", "plate", option["item_specific"],
               f"{option['width']}_width", f"{option['height']}_height",
@@ -32,20 +36,15 @@ def apply_taxonomy(option):
     option["oobb_details"] = {key: option[key] for key in
         ("width", "height", "depth", "assembly_depth", "radius_name", "variant", "piece")}
     option["oobb_details"].update(oobb_type="plate", oobb_name=option["item_specific"],
-                                  run_scad=option.get("run_scad", True), run_solidcraft=option.get("run_solidcraft", True))
+                                  run_scad=True, run_solidcraft=False)
 
 
 def catalogue():
     options = []
     for assembly in ASSEMBLIES:
-        pair = []
-        for piece in ("base", "face"):
-            option = dict(copy.deepcopy(assembly), piece=piece)
-            apply_taxonomy(option)
-            pair.append(option)
-        for option, other in (pair, pair[::-1]):
-            option["matching_part"] = build_oomp_id(other)
-        options.extend(pair)
+        option = dict(copy.deepcopy(assembly), piece="pair")
+        apply_taxonomy(option)
+        options.append(option)
     return options
 
 

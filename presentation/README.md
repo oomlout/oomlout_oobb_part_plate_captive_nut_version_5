@@ -1,24 +1,42 @@
-# Captive-nut plate catalogue presentation
+# Combined captive-nut plate presentation
 
-Run `python render_plates.py` after native STL publication, or use
-`python action_make_all.py` for the complete pipeline. The eight assemblies
-produce sixteen separately printable base/face parts, each in nominal and
-print-adjusted geometry. All 32 presentation sheets have angled, top and underside views.
+`python action_make_all.py` populates the twelve one-line definitions, materializes
+OOMP metadata, generates OpenSCAD sources/STLs/previews and flat face DXFs, then
+renders and documents the catalogue. SolidCraft is disabled throughout this path.
+Its source code and configuration remain for reference; generated native CAD,
+STEP, previews and native build caches have been removed.
 
-The unchanged production STL is rendered using the inherited Blender studio:
-satin teal PLA, orthographic cameras, soft lighting and warm white background.
-Sheets are 1600x1000 pixels, identify the nut size, OOBB size, variant and piece,
-and report measured mesh dimensions. Parts and navigation show these sheets.
-No fasteners are drawn as though included in the printable files.
+Each nominal/print-adjusted SCAD and STL contains both the base and countersunk
+3 mm face laid flat, with a 10 mm Y gap. The 3x3, 10x10 and 15x7 assemblies are
+44x44, 149x149 and 224x104 mm. Their combined printing footprints are 44x98,
+149x308 and 224x218 mm. Split/rearrange the two shells in a slicer if needed.
 
-Blender is discovered from PATH or its standard Windows install location;
-`BLENDER_EXE` and `--blender` override this. `--workers 1` limits concurrency.
-Source/image hashes, renderer hash and Blender version are in `catalogue.json`.
-Unchanged renders are reused. `--force` refreshes lighting-dependent output.
-Raw views and logs stay in ignored `build/presentation/`.
+The face uses 1.5 mm outer edge rounds, while the base's top/bottom edges remain
+unrounded. Both retain R5 plan corners. Magnet pockets open beside the working
+nuts and end 1 mm above the bottom. The 10x10 joining grid includes its centre.
+All nut cutters retain OOBB overhangs. DXFs provide flat face profiles and pilot
+holes; edge rounding and countersinking require subsequent machining.
 
-Run `python presentation/scripts/verify_plates.py` to verify hashes, image
-sizes and README links and generate contact sheets in `build/presentation/qa/`.
-Run `python presentation/scripts/verify_geometry.py` to check watertightness,
-bounds, single-solid topology, hole/pocket locations and published CAD hashes.
-A digital build does not establish physical nut, screw or magnet fit.
+`python render_plates.py` refreshes 24 presentation sheets (72 views) directly
+from the OpenSCAD meshes. The inherited Blender studio uses satin teal PLA,
+orthographic cameras and a warm white background. Each 1600x1000 sheet includes
+angled, top and underside views of both pieces and their measured footprint.
+No renderer bevels or other geometry modifications are applied.
+
+`presentation/catalogue.json` retains mesh/image hashes and renderer provenance.
+Export manifests beside the parts retain self-contained SCAD and STL hashes.
+Unchanged exports and renders are reused. `--force` refreshes renders;
+`--workers 1` limits Blender concurrency. Blender is found on PATH or in its
+Windows install directory; `BLENDER_EXE` or `--blender` can override it.
+
+```powershell
+python -m unittest discover -s tests
+python presentation/scripts/verify_geometry.py
+python presentation/scripts/verify_plates.py
+```
+
+The geometry audit requires two separate watertight shells per mesh and probes
+holes, nut seats, magnet floors/openings, countersinks and face/base edge shapes.
+The presentation audit verifies hashes, dimensions and README links, and creates
+review contact sheets under ignored `build/presentation/qa/`.
+See [the validation record](VALIDATION.md). Physical hardware fit is untested.

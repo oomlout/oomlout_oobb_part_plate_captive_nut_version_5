@@ -73,8 +73,13 @@ def publish(summary):
 
 
 def worker(part_filter, modes, *, export_stl=False, export_extras=False, verify_solidcraft=False):
-    return launch_support().worker(part_filter, modes, project_dir=PROJECT,
-        export_stl=export_stl, export_extras=export_extras, verify_solidcraft=verify_solidcraft)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("_nut_bridge_reuse", PROJECT / "components/nut_bridge_reuse/working.py")
+    reuse = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(reuse)
+    with reuse.native_bridge_reuse():
+        return launch_support().worker(part_filter, modes, project_dir=PROJECT,
+            export_stl=export_stl, export_extras=export_extras, verify_solidcraft=verify_solidcraft)
 
 
 if __name__ == "__main__":

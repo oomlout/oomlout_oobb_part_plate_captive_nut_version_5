@@ -1,4 +1,4 @@
-"""Render the two native plate variants using the OOBB catalogue studio style."""
+"""Render nominal and print-adjusted plates using the OOBB catalogue studio."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -15,7 +15,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent
 WORKER = ROOT / "presentation/scripts/render_catalogue.py"
 VARIANTS = (("3dpr", "Print-adjusted"), ("true", "Nominal"))
-SHEET_VERSION = 5
+SHEET_VERSION = 8
 
 
 def sha(path):
@@ -72,7 +72,7 @@ def sheet(cache, destination, label, size):
     draw.text((48, 780), "Angled view", fill="#3b4b4b", font=font(26))
     draw.text((582, 780), "Top view", fill="#3b4b4b", font=font(26))
     draw.text((1116, 780), "Underside", fill="#3b4b4b", font=font(26))
-    extent = " × ".join(f"{v:g}" for v in size)
+    extent = " x ".join(f"{v:g}" for v in size)
     draw.text((48, 904), f"Mesh envelope  {extent} mm", fill="#243a3b", font=font(26))
     draw.text((48, 955), "AI-generated CAD illustration. Errors possible.", fill="#616966", font=font(21))
     temporary = destination.with_suffix(".tmp")
@@ -97,6 +97,30 @@ def reusable(record, previous, root):
             and previous.get("image_sha256") == sha(root / record["image"]))
 
 
+def mesh_source(part, folder, mode):
+    """Export/cache OpenSCAD meshes; never select a native CAD artifact."""
+    source, target = folder / f"{mode}.scad", folder / f"{mode}.stl"
+    manifest_path = folder / f"{mode}_scad_stl_manifest.json"
+    source_hash = sha(source)
+    previous = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    if target.exists() and previous.get("scad_sha256")==source_hash and previous.get("stl_sha256")==sha(target):
+        return target
+    executable = shutil.which("openscad.com") or shutil.which("openscad")
+    if not executable:
+        raise FileNotFoundError("OpenSCAD is required to export this part's mesh")
+    temporary = folder / f"{mode}_export.tmp.stl"
+    try:
+        subprocess.run([executable, "--backend=Manifold", "--export-format", "binstl", "-o", str(temporary), str(source)],
+                       check=True, capture_output=True, text=True)
+        dimensions(temporary)
+        os.replace(temporary, target)
+    finally:
+        temporary.unlink(missing_ok=True)
+    write_json(manifest_path, dict(backend="openscad", scad=source.name, stl=target.name,
+        scad_sha256=source_hash, stl_sha256=sha(target), export_format="binary STL", geometry_engine="Manifold"))
+    return target
+
+
 def main(part_filter="", force=False, blender=None, root=ROOT, workers=2):
     root = Path(root).resolve()
     executable = find_blender(blender)
@@ -117,12 +141,12 @@ def main(part_filter="", force=False, blender=None, root=ROOT, workers=2):
         if part["id"] != metadata.parent.name:
             raise ValueError(f"Part ID does not match folder: {metadata}")
         for mode, variant in VARIANTS:
-            source = metadata.parent / f"{mode}_solidcraft.stl"
+            source = mesh_source(part, metadata.parent, mode)
             source_hash = sha(source)
             key = hashlib.sha256((source_hash + worker_hash + version).encode()).hexdigest()[:24]
             destination = metadata.parent / f"{mode}_presentation.png"
-            label = f"{part['radius_name'].upper()} {part['width']}x{part['height']} {part['variant']} {part['piece']} | {variant}"
-            record = dict(id=part["id"], variant=mode, source=source.relative_to(root).as_posix(),
+            label = f"{part['radius_name'].upper()} {part['width']}x{part['height']} {part['variant']} base + face | {variant}"
+            record = dict(id=part["id"], variant=mode, source_backend="openscad", source=source.relative_to(root).as_posix(),
                           source_sha256=source_hash, image=destination.relative_to(root).as_posix(),
                           dimensions_mm=dimensions(source), key=key, sheet_version=SHEET_VERSION,
                           renderer_sha256=worker_hash, blender=version)

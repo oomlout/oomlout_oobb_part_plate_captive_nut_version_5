@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 PROJECT = Path(__file__).resolve().parents[1]
-PART = "oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_base_9_depth"
+PART = "oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth"
 
 
 def load(name):
@@ -42,7 +42,7 @@ class PilotSelectionTests(unittest.TestCase):
         }):
             module = load("working_oomp")
         with tempfile.TemporaryDirectory() as directory:
-            for name in (PART, "oobb_part_plate_captive_nut_m3_basic_3_width_3_height_9_assembly_depth_base_6_depth"):
+            for name in (PART, "oobb_part_plate_captive_nut_m3_basic_3_width_3_height_9_assembly_depth_pair_6_depth"):
                 source = Path(directory) / "parts_source" / name
                 source.mkdir(parents=True)
                 (source / "working.yaml").write_text("depth: 3\n")

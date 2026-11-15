@@ -1,7 +1,7 @@
 """Backend-independent dimensions and symmetric captive-nut plate layouts."""
 import json
 from itertools import combinations, product
-from math import dist
+from math import ceil, dist
 
 PITCH = 15
 FACE_DEPTH = 3
@@ -18,11 +18,14 @@ def axis(span, pitch):
 
 
 def fastening_axis(span, pitch):
-    """Equal intervals on the selected grid, never more than 75 mm apart."""
+    """Symmetric, near-equal grid intervals, never more than 75 mm apart."""
     steps = round(span / pitch)
-    divisions = next(n for n in range(1, steps + 1)
-                     if steps % n == 0 and steps / n * pitch <= 75)
-    return axis(span, span / divisions)
+    divisions = ceil(span / 75)
+    # Round symmetric halves together; do not drift off the nut/hole grid.
+    indices = [round(i * steps / divisions) for i in range(divisions + 1)]
+    for i in range((divisions + 1)//2):
+        indices[-i-1] = steps-indices[i]
+    return [round(-span/2 + i*pitch, 6) for i in indices]
 
 
 def layout(width=3, height=3, radius_name="m6", variant="basic", **_):
@@ -41,9 +44,7 @@ def layout(width=3, height=3, radius_name="m6", variant="basic", **_):
     if radius_name == "m3" and variant == "magnet_corner":
         fx -= 15 if width == 3 else 0
         fy -= 15 if height == 3 else 0
-    fasteners = sorted(set(
-        [(x, y) for x in fastening_axis(fx, pitch) for y in (-fy / 2, fy / 2)] +
-        [(x, y) for y in fastening_axis(fy, pitch) for x in (-fx / 2, fx / 2)]))
+    fasteners = list(product(fastening_axis(fx, pitch), fastening_axis(fy, pitch)))
     magnets = []
     if variant == "magnet_corner":
         # 22 mm corner zones. Maximal symmetric subset of a two-row packing.
@@ -67,6 +68,8 @@ def layout(width=3, height=3, radius_name="m6", variant="basic", **_):
     return dict(width=width, height=height, width_mm=width*15-1, height_mm=height*15-1,
                 radius_name=radius_name, variant=variant, assembly_depth=depth,
                 base_depth=depth-FACE_DEPTH, face_depth=FACE_DEPTH, pitch=pitch,
+                face_offset_y=height*15-1+10, print_gap=10, magnet_floor=1,
+                magnet_pocket_depth=depth-FACE_DEPTH-1, face_edge_radius=1.5,
                 grid=grid, holes=nuts, nuts=nuts, fasteners=fasteners,
                 magnets=magnets, omitted=omitted)
 
@@ -74,4 +77,5 @@ def layout(width=3, height=3, radius_name="m6", variant="basic", **_):
 def describe_part(part):
     data = layout(**part["oobb_details"])
     return json.loads(json.dumps({key: data[key] for key in ("width_mm", "height_mm", "assembly_depth", "base_depth",
-            "face_depth", "pitch", "holes", "nuts", "fasteners", "magnets", "omitted")}))
+            "face_depth", "pitch", "holes", "nuts", "fasteners", "magnets", "omitted",
+            "face_offset_y", "print_gap", "magnet_floor", "magnet_pocket_depth", "face_edge_radius")}))

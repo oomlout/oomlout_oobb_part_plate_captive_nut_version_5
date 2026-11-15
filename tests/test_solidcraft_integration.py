@@ -12,20 +12,18 @@ import working_solidcraft
 
 
 class IntegrationTests(unittest.TestCase):
-    def test_make_all_selects_full_catalogue_for_both_backends(self):
+    def test_make_all_selects_full_catalogue_for_openscad(self):
         with patch.object(working, "run") as run:
             action_make_all.main()
         options = run.call_args.kwargs
         self.assertTrue(options["run_scad"])
-        self.assertTrue(options["run_solidcraft"])
+        self.assertFalse(options["run_solidcraft"])
         self.assertEqual(options["filter"], "")
-        self.assertEqual(options["solidcraft_context"]["part_filter"], "")
-        self.assertFalse(options["generate_stl"])
-        self.assertTrue(options["export_extras"])
-        self.assertTrue(options["export_stl"])
-        self.assertFalse(options["verify_solidcraft"])
+        self.assertTrue(options["generate_stl"])
+        self.assertTrue(options["run_presentation"])
+        self.assertEqual(options["modes"],["true","3dpr"])
 
-    def test_population_finishes_and_native_runs_after_actions(self):
+    def test_population_finishes_and_native_is_not_called(self):
         events = []
         def module(name):
             return SimpleNamespace(main=lambda **kw: events.append((name, kw)))
@@ -34,16 +32,15 @@ class IntegrationTests(unittest.TestCase):
         modules["working_navigation"] = SimpleNamespace(generate_navigation=lambda: events.append(("navigation", {})))
         with patch.dict(sys.modules, modules):
             working.run(run_oomp_populate=True, run_oomp=True, run_scad=True, run_svg=True, run_action=True, run_solidcraft=True, solidcraft_context={"part_filter": "sample"})
-        self.assertEqual([name for name, _ in events], [*names, "navigation"])
-        for name, options in events[:-2]:
+        self.assertEqual([name for name, _ in events], [*names[:-1], "navigation"])
+        for name, options in events[:-1]:
             self.assertNotIn("solidcraft_context", options)
             self.assertTrue(options["wait_for_completion"])
-        self.assertEqual(events[-2][1], {"solidcraft_context": {"part_filter": "sample", "export_extras": False, "export_stl": False, "verify_solidcraft": False}})
-
-    def test_native_failure_is_not_silently_ignored(self):
-        with patch.dict(sys.modules, {"working_solidcraft": SimpleNamespace(main=Mock(side_effect=RuntimeError("build failed")))}):
-            with self.assertRaisesRegex(RuntimeError, "build failed"):
-                working.run(run_solidcraft=True)
+    def test_stale_native_flag_does_not_launch_native(self):
+        native=Mock(side_effect=RuntimeError("must not launch"))
+        with patch.dict(sys.modules, {"working_solidcraft": SimpleNamespace(main=native)}):
+            working.run(run_solidcraft=True)
+        native.assert_not_called()
 
     def test_scad_only_does_not_invoke_native(self):
         native = Mock()

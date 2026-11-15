@@ -3,6 +3,8 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import math
+import yaml
 from urllib.parse import unquote
 
 from PIL import Image, ImageDraw, ImageFont
@@ -46,15 +48,17 @@ def main():
         assert {p.name for p in identifier.parent.iterdir()} == {"README.md", "oomp_id.txt"}
     qa = ROOT / "build/presentation/qa"
     qa.mkdir(exist_ok=True)
+    metadata_by_id={p.parent.name:yaml.safe_load(p.read_text(encoding="utf-8")) for p in parts}
     # Both variants, ordered in pairs; only derived review thumbnails live here.
     for start in range(0, len(records), 48):
-        canvas = Image.new("RGB", (1536, 1488), "white")
+        canvas = Image.new("RGB", (1536, math.ceil(len(records[start:start+48])/6)*186), "white")
         draw = ImageDraw.Draw(canvas)
         for i, record in enumerate(records[start:start + 48]):
             x, y = (i % 6) * 256, (i // 6) * 186
             with Image.open(ROOT / record["image"]) as source:
                 canvas.paste(source.resize((256, 160), Image.Resampling.LANCZOS), (x, y))
-            label = record["id"].removeprefix("oobb_part_plate_captive_nut_")
+            part=metadata_by_id[record["id"]]
+            label=f"{part['radius_name'].upper()} {part['width']}x{part['height']} {part['variant'].replace('magnet_corner','magnet')} {part['piece']}"
             draw.text((x + 4, y + 160), label, fill="black", font=ImageFont.load_default(size=10))
             draw.text((x + 4, y + 172), record["variant"], fill="black", font=ImageFont.load_default(size=10))
         canvas.save(qa / f"contact-{start // 48 + 1:02}.jpg", quality=90)

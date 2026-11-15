@@ -1,0 +1,35 @@
+assembly_depth: 9
+depth: 6
+height: 7
+item_specific: captive_nut_m3_basic
+oobb_details:
+  assembly_depth: 9
+  depth: 6
+  height: 7
+  oobb_name: captive_nut_m3_basic
+  oobb_type: plate
+  piece: pair
+  radius_name: m3
+  run_scad: true
+  run_solidcraft: false
+  variant: basic
+  width: 15
+piece: pair
+radius_name: m3
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: plate
+taxonomy_4: captive_nut_m3_basic
+taxonomy_5: 15_width
+taxonomy_6: 7_height
+taxonomy_7: 9_assembly_depth
+taxonomy_8: pair
+taxonomy_9: 6_depth
+variant: basic
+width: 15

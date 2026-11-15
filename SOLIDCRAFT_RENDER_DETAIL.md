@@ -1,3 +1,5 @@
+> Historical native-backend notes. SolidCraft generation is disabled; current outputs use OpenSCAD. See [current pipeline](SOLIDCRAFT_MIGRATION.md).
+
 # Optional rendering detail
 
 Near the top of working_solidcraft.py:
