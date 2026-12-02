@@ -1,0 +1,172 @@
+"""Build illustrated, signature-padded books for the captive-nut assemblies."""
+from concurrent.futures import ThreadPoolExecutor
+import csv
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+import numpy as np
+import trimesh
+import yaml
+from PIL import Image
+from plate_layout import layout
+sys.path.insert(0,str(Path(__file__).resolve().parent / "components"))
+from plate_assembly import assembly_booklet, assembly_viewer
+
+ROOT=Path(__file__).resolve().parent
+TOOLS=ROOT/'components/plate_assembly'
+CACHE=ROOT/'build/plate_assembly'
+URL='https://github.com/oomlout/oomlout_oobb_part_plate_captive_nut_version_5'
+NOTICE='AI-generated CAD images and instructions. Errors possible.'
+
+
+def records():
+    for path in sorted((ROOT/'parts').glob('*/working.yaml')):
+        data=yaml.safe_load(path.read_bytes())
+        if (data.get('oobb_details') or {}).get('piece')=='pair':yield path.parent,data
+
+
+def hardware_code(identity):
+    n=int(hashlib.md5(identity.encode()).hexdigest()[:6],16);chars='0123456789abcdefghijklmnopqrstuvwxyz';result=''
+    while n:result=chars[n%36]+result;n//=36
+    return result or '0'
+
+
+def annulus(outer, inner, height, sections=6):
+    mesh=trimesh.creation.annulus(r_min=inner,r_max=outer,height=height,sections=sections)
+    mesh.apply_translation([0,0,height/2]);return mesh
+
+
+def screw(length):
+    # Countersunk M3: 3 mm shank and a nominal 6 mm head, overall length.
+    profile=np.array([[0,0],[1.5,0],[1.5,length-1.6],[3,length],[0,length]])
+    return trimesh.creation.revolve(profile,sections=32)
+
+
+def combined(mesh,points,z):
+    copies=[]
+    for x,y in points:
+        part=mesh.copy();part.apply_translation([x,y,z]);copies.append(part)
+    return trimesh.util.concatenate(copies)
+
+
+def prepare(part_filter=""):
+    CACHE.mkdir(parents=True,exist_ok=True)
+    jobs=[]; books=[]
+    def job(target,objects):
+        target.parent.mkdir(parents=True,exist_ok=True)
+        jobs.append(dict(target=str(target.resolve()),objects=objects,eye=[1.15,-1.55,1.35],size=820))
+    def inst(path,role):return [str(path.resolve()),role,[0,0,0],[0,0,0]]
+    for folder,part in records():
+        if part_filter not in folder.name:continue
+        d=layout(**part['oobb_details']);name=folder.name;stage=CACHE/name;stage.mkdir(parents=True,exist_ok=True)
+        output=folder/'assembly';raw=output/'render/raw';raw.mkdir(parents=True,exist_ok=True)
+        pair=trimesh.load_mesh(folder/'3dpr.stl');base,face=sorted(pair.split(),key=lambda mesh:mesh.extents[2],reverse=True)
+        face.apply_translation([0,-(face.bounds[0,1]+face.bounds[1,1])/2,d['base_depth']])
+        sources={}
+        for key,mesh in [('base',base),('face',face)]:
+            path=stage/(key+'.stl');mesh.export(path);sources[key]=path
+        nutheight=5 if d['radius_name']=='m6' else 2.4
+        worknut=annulus((10 if d['radius_name']=='m6' else 5.5)/np.sqrt(3),3.2 if d['radius_name']=='m6' else 1.6,nutheight)
+        joinnut=annulus(5.5/np.sqrt(3),1.6,2.4);length=12 if d['radius_name']=='m6' else 10
+        fastener=screw(length);magnet=trimesh.creation.cylinder(radius=5,height=3,sections=32);magnet.apply_translation([0,0,1.5])
+        hardware={'working_nut':worknut,'joining_nut':joinnut,'screw':fastener,'magnet':magnet}
+        for key,mesh in hardware.items():
+            path=stage/(key+'.stl');mesh.export(path);sources[key]=path
+        for key,mesh,points,z in [('working_group',worknut,d['nuts'],d['base_depth']-nutheight),
+                                  ('joining_group',joinnut,d['fasteners'],0),
+                                  ('screw_group',fastener,d['fasteners'],d['assembly_depth']-length),
+                                  ('magnet_group',magnet,d['magnets'],d['magnet_floor'])]:
+            if points:
+                path=stage/(key+'.stl');combined(mesh,points,z).export(path);sources[key]=path
+        parts={
+            'base':dict(key='base',id=name,name='Printed base',quantity=1),
+            'face':dict(key='face',id=name,name='Printed face',quantity=1),
+        }
+        entries=[('working_nut',f"{d['radius_name'].upper()} working nut",'hardware_nut_'+d['radius_name'],len(d['nuts'])),
+                 ('joining_nut','M3 joining nut','hardware_nut_m3',len(d['fasteners'])),
+                 ('screw',f'M3 × {length} countersunk',f'hardware_screw_countersunk_hex_head_black_m3_diameter_{length}_mm_length',len(d['fasteners']))]
+        for key,label,identity,quantity in entries:
+            code=hardware_code(identity)
+            parts[key]=dict(key=key,id=identity,name=label,quantity=quantity,md5_6_alpha=code,
+                            short_url='https://oom.lt/a/'+code,short_label='oom.lt/a/'+code)
+        if d['magnets']:
+            parts['magnet']=dict(key='magnet',id='unregistered magnet, 10 × 3 mm',name='Magnet 10 × 3 mm',quantity=len(d['magnets']))
+        groups=[{'base':1},{'working_nut':len(d['nuts']),'joining_nut':len(d['fasteners'])}, {'face':1},{'screw':len(d['fasteners'])}]
+        if d['magnets']:groups[1]['magnet']=len(d['magnets'])
+        actions=['Place the printed base with its nut pockets facing up.',
+                 'Seat the working nuts in the top pockets and fit the M3 joining nuts from underneath.'+(' Insert the magnets and check polarity.' if d['magnets'] else ''),
+                 'Align and place the printed face on the base.',
+                 f"Fit {len(d['fasteners'])} M3 × {length} mm countersunk screws and check engagement."+(' The nominal 10 mm screws protrude about 1 mm below the M3 base.' if length==10 else '')]
+        steps=[dict(key=f'step_{i:02d}',title=action,action=action,loose_parts=group) for i,(action,group) in enumerate(zip(actions,groups),1)]
+        state1=[inst(sources['base'],'teal')]
+        state2=state1+[inst(sources[k],'steel') for k in ('working_group','joining_group','magnet_group') if k in sources]
+        state3=state2+[inst(sources['face'],'teal')]
+        state4=state3+[inst(sources['screw_group'],'steel')]
+        for i,state in enumerate((state1,state2,state3,state4),1):job(raw/f'step_{i:02d}.png',state)
+        job(raw/'book_cover.png',state4)
+        for key in parts:job(raw/('part_'+key+'.png'),[inst(sources[key],'teal' if key in ('base','face') else 'steel')])
+        details=[f"{d['width_mm']} × {d['height_mm']} mm; {d['assembly_depth']} mm assembled thickness.",
+                 f"Two-piece assembly uses {len(d['nuts'])} {d['radius_name'].upper()} working nuts and {len(d['fasteners'])} M3 joining nuts and screws.",
+                 'The alternate one-piece print requires a slicer pause before the layer above the marked height.',
+                 'Physical print and hardware fit have not been verified.',NOTICE]
+        if d['magnets']:details.insert(2,f"Fit {len(d['magnets'])} nominal 10 × 3 mm magnets; verify their polarity.")
+        book=dict(cover_title='Captive-nut plate',cover_subtitle=f"{d['radius_name'].upper()} / {d['width']} × {d['height']} / {part['variant'].replace('_',' ')}",
+                  logo_svg='source_file/oomlout_logo_unshaded_original.svg',logo_symbol_subpaths=3,project_url=URL,
+                  project_name=name,details_title='Dimensions and preparation',details=details,summary_title='Printed parts',
+                  hardware_title='Hardware',summary_step=True,summary_view='book_cover',signature_pages=4,
+                  viewer_layout='a4-landscape-four-step',viewer_start='page-01')
+        data=dict(style=json.loads((TOOLS/'style.json').read_bytes()),parts=parts,printed_keys=['base','face'],
+                  configuration_title=book['cover_subtitle'],steps=steps,physical_item_count=sum(item['quantity'] for item in parts.values()),
+                  source_sha256={(folder/'3dpr.stl').relative_to(ROOT).as_posix():hashlib.sha256((folder/'3dpr.stl').read_bytes()).hexdigest()},book=book)
+        books.append((output,data))
+    return jobs,books
+
+
+def main(**kwargs):
+    jobs,books=prepare(kwargs.get("filter", ""))
+    executable=shutil.which('blender')
+    if not executable:raise FileNotFoundError('Blender is required for assembly illustrations')
+    hashfile=CACHE/'render_hashes.json'
+    previous=json.loads(hashfile.read_bytes()) if hashfile.exists() else {}
+    worker_hash=hashlib.sha256((TOOLS/'render.py').read_bytes()).hexdigest()
+    def signature(job):
+        sources=[hashlib.sha256(Path(item[0]).read_bytes()).hexdigest() for item in job['objects']]
+        return hashlib.sha256((worker_hash+json.dumps(job,sort_keys=True)+json.dumps(sources)).encode()).hexdigest()
+    hashes={job['target']:signature(job) for job in jobs}
+    pending=[job for job in jobs if previous.get(job['target'])!=hashes[job['target']] or not Path(job['target']).is_file()]
+    def run(batch):
+        selected=pending[batch::2]
+        if not selected:return
+        jobfile=CACHE/f'jobs_{batch}.json';jobfile.write_text(json.dumps(selected),encoding='utf-8')
+        with (CACHE/f'blender_{batch}.log').open('w') as log:
+            subprocess.run([executable,'--background','--python-exit-code','1','--python',str(TOOLS/'render.py'),'--',str(jobfile)],stdout=log,stderr=subprocess.STDOUT,check=True)
+    with ThreadPoolExecutor(max_workers=2) as pool:list(pool.map(run,range(2)))
+    if kwargs.get('filter'):previous.update(hashes);hashes=previous
+    hashfile.write_text(json.dumps(hashes,indent=2),encoding='utf-8')
+    for output,data in books:
+        with (output/'parts.csv').open('w',newline='',encoding='utf-8') as stream:
+            writer=csv.writer(stream);writer.writerow(['part','quantity','identity','hardware_url'])
+            for item in data['parts'].values():writer.writerow([item['name'],item['quantity'],item['id'],item.get('short_url','')])
+        assembly_booklet.publish(output=output,data=data)
+        assembly_booklet.review_outputs(output=output,data=data)
+        assembly_viewer.publish(output=output,data=data)
+        thumbnails=output/'thumbnails';thumbnails.mkdir(exist_ok=True)
+        for index in range(1,len(data['steps'])+1):
+            with Image.open(output/'cards'/f'step_{index:02d}.png') as source:
+                picture=source.convert('RGB');picture.thumbnail((480,480),Image.Resampling.LANCZOS)
+                picture.save(thumbnails/f'step_{index:02d}.png')
+        with Image.open(output/'render/raw/book_cover.png') as source:
+            picture=source.convert('RGBA');picture.thumbnail((360,360),Image.Resampling.LANCZOS)
+            sheet=Image.new('RGB',picture.size,'white');sheet.paste(picture,mask=picture.getchannel('A'))
+            sheet.save(output/'thumbnail.png')
+    print(f'Published {len(books)} assembly books',flush=True)
+
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--filter',default='')
+    main(**vars(parser.parse_args()))

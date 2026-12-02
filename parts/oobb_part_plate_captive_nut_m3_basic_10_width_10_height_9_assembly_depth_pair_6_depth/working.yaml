@@ -144,9 +144,11 @@ oomlout_ai_roboclick_1:
       plate_layout:
         assembly_depth: 9
         base_depth: 6
+        face_bottom_radius: 0
         face_depth: 3
         face_edge_radius: 1.5
         face_offset_y: 159
+        face_top_radius: 1.5
         fasteners:
         - - -67.5
           - -67.5
@@ -1615,9 +1617,11 @@ piece: pair
 plate_layout:
   assembly_depth: 9
   base_depth: 6
+  face_bottom_radius: 0
   face_depth: 3
   face_edge_radius: 1.5
   face_offset_y: 159
+  face_top_radius: 1.5
   fasteners:
   - - -67.5
     - -67.5

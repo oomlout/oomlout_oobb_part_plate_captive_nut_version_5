@@ -6,432 +6,432 @@
       "variant": "3dpr",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m3_basic_10_width_10_height_9_assembly_depth_pair_6_depth/3dpr.stl",
-      "source_sha256": "7daa64ea85c313de65e300ad0fb80d1ecf392e0d4f6b0661b0b6f432f25b175e",
+      "source_sha256": "c73971ef257f3331c4b25e1271fe0ee327931f058c181a0fe54c85eda57124b4",
       "image": "parts/oobb_part_plate_captive_nut_m3_basic_10_width_10_height_9_assembly_depth_pair_6_depth/3dpr_presentation.png",
       "dimensions_mm": [
         149.0,
         308.0,
         6.0
       ],
-      "key": "6238232e0911767d17c1d1fb",
+      "key": "08a16e5f3f48036ba78ebe83",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "71be61bf47d06dfc7dd3b355161ed3fa8d8754a5a9ae1e083f064fee37518556"
+      "image_sha256": "bdbb48b4ee68405d4339215ca652ba03f982d36a89c39bd3226e36e0bfed2327"
     },
     {
       "id": "oobb_part_plate_captive_nut_m3_basic_10_width_10_height_9_assembly_depth_pair_6_depth",
       "variant": "true",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m3_basic_10_width_10_height_9_assembly_depth_pair_6_depth/true.stl",
-      "source_sha256": "6f698464dc6ff0101b624b60a320c8d39888385c27d570c23c476fa90ad18f8d",
+      "source_sha256": "7dfa342b131b7e174b38c929a74efd7b1936da31024099000bce1ff45f4dd1e0",
       "image": "parts/oobb_part_plate_captive_nut_m3_basic_10_width_10_height_9_assembly_depth_pair_6_depth/true_presentation.png",
       "dimensions_mm": [
         149.0,
         308.0,
         6.0
       ],
-      "key": "80e47af58610eef52881dc2e",
+      "key": "9dcfeebfd196524232d40cf6",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "de3b93a6d0c2cc0af267268d83a2c1d129bba130790fe527d60d5c94321c05ff"
+      "image_sha256": "30db6550f1cefe17d70e8e4c319c1e8cddda3aa13bf021e6b7725e7cc3afd4e7"
     },
     {
       "id": "oobb_part_plate_captive_nut_m3_basic_15_width_7_height_9_assembly_depth_pair_6_depth",
       "variant": "3dpr",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m3_basic_15_width_7_height_9_assembly_depth_pair_6_depth/3dpr.stl",
-      "source_sha256": "0a5c26dcb9d09711884b7b0f94987276d9f25eaf7e080429a4f670637ebe7f1a",
+      "source_sha256": "0f3acc37ae8bac3ddcd4a2e1ba01e5c83feb544c423e7e8aa2eaaa8281814f3f",
       "image": "parts/oobb_part_plate_captive_nut_m3_basic_15_width_7_height_9_assembly_depth_pair_6_depth/3dpr_presentation.png",
       "dimensions_mm": [
         224.0,
         218.0,
         6.0
       ],
-      "key": "e140aad6c49c6ec51fa227c3",
+      "key": "3ce0f63def47eddc9bb9ac09",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "aab441de1d6b638682322c006a627d9a295a61d8a919e9ca565286cab9df7f38"
+      "image_sha256": "fa9071af4e6863612df0a783b27acf1fbde99d53700b322889d7e65b54dc4a07"
     },
     {
       "id": "oobb_part_plate_captive_nut_m3_basic_15_width_7_height_9_assembly_depth_pair_6_depth",
       "variant": "true",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m3_basic_15_width_7_height_9_assembly_depth_pair_6_depth/true.stl",
-      "source_sha256": "68417996086d8b37a454d64d447dcf32c9f81abc8ef2fe193bcf49414edac93d",
+      "source_sha256": "94a6f21193b15caca1c5a9ddaa827d061bfbbe6be9d84359a6e99cc9da9f9958",
       "image": "parts/oobb_part_plate_captive_nut_m3_basic_15_width_7_height_9_assembly_depth_pair_6_depth/true_presentation.png",
       "dimensions_mm": [
         224.0,
         218.0,
         6.0
       ],
-      "key": "946ccbde07d3ab635124e328",
+      "key": "8aeb3ab01adf54b4413395e7",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "33f3f4187e373573463a3462cd3ec04157b1360ee7d41cea0595c8b180c795f4"
+      "image_sha256": "33a4fe51955ea6ed0c5b8f8d41050b5cd34d692c960e63a38c3d7f153ef2ea8d"
     },
     {
       "id": "oobb_part_plate_captive_nut_m3_basic_3_width_3_height_9_assembly_depth_pair_6_depth",
       "variant": "3dpr",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m3_basic_3_width_3_height_9_assembly_depth_pair_6_depth/3dpr.stl",
-      "source_sha256": "c42c98319535d7012e3bd1ca35873531c15d228ee198e2574e6d044ca7f3ccbf",
+      "source_sha256": "18bc905f2e335e9ef31892138f8405904fa883587b946dfdaa9a1b26c0d00ddf",
       "image": "parts/oobb_part_plate_captive_nut_m3_basic_3_width_3_height_9_assembly_depth_pair_6_depth/3dpr_presentation.png",
       "dimensions_mm": [
         44.0,
         98.0,
         6.0
       ],
-      "key": "6d86ed2c2648a8d603140540",
+      "key": "4af52bcf658010c1fa7fe083",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "54bbac289995106ef5a031798ea4664fbb86fa34ddffd169026abafe74e5a926"
+      "image_sha256": "2e8eda2c69a7da63c80bad6d8a03516b4f3f5fa838492d4ea0072c223f4df5a2"
     },
     {
       "id": "oobb_part_plate_captive_nut_m3_basic_3_width_3_height_9_assembly_depth_pair_6_depth",
       "variant": "true",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m3_basic_3_width_3_height_9_assembly_depth_pair_6_depth/true.stl",
-      "source_sha256": "a95c1217443a169712e80758163ef5b1336b86e26614955e3f53f8612c1f0bf1",
+      "source_sha256": "10409b93e88009ee3e6a1076d80c14d067e93c61657a2a3876183be9d00db9a3",
       "image": "parts/oobb_part_plate_captive_nut_m3_basic_3_width_3_height_9_assembly_depth_pair_6_depth/true_presentation.png",
       "dimensions_mm": [
         44.0,
         98.0,
         6.0
       ],
-      "key": "350e3c65cfada3978a49652d",
+      "key": "1325b2bbfe8707f3e3383848",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "3a1ff863401f403dc5295a0d2ddc81d571a953f2677457a41415f2f0c3508994"
+      "image_sha256": "8311ffffd95f2094fcf84941d267d037e4118a936df0f98628daab3faeaa15ec"
     },
     {
       "id": "oobb_part_plate_captive_nut_m3_magnet_corner_10_width_10_height_9_assembly_depth_pair_6_depth",
       "variant": "3dpr",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m3_magnet_corner_10_width_10_height_9_assembly_depth_pair_6_depth/3dpr.stl",
-      "source_sha256": "18e633fb72c4cf343bc4b61fb7a2632beddfac1be9f1b24c565ca3794a97fd30",
+      "source_sha256": "60661a4aa7349cde1b9b9873cff88a6c16c393f1fa3c842ffb97963a7f64446e",
       "image": "parts/oobb_part_plate_captive_nut_m3_magnet_corner_10_width_10_height_9_assembly_depth_pair_6_depth/3dpr_presentation.png",
       "dimensions_mm": [
         149.0,
         308.0,
         6.0
       ],
-      "key": "0be08a16d4e699929d9c6b6c",
+      "key": "d9f3a3a6ba79ac77c7cd7b85",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "9ef835a4d9496a71d72c80fed917d7612ee377bcbb1eaeeae6d468df5be41f60"
+      "image_sha256": "e8ae3260567641555fef9013540c7988252c3ea629a5a76aae4cf81b35ec207c"
     },
     {
       "id": "oobb_part_plate_captive_nut_m3_magnet_corner_10_width_10_height_9_assembly_depth_pair_6_depth",
       "variant": "true",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m3_magnet_corner_10_width_10_height_9_assembly_depth_pair_6_depth/true.stl",
-      "source_sha256": "202e8d86f5988ed901c339104b3fe1e17d6a6ed551f8aa80590908076c7ae266",
+      "source_sha256": "cb22b922a905a6595ed061f758d200dd9eae3f4d583cc22d924e4c9895ea7ddd",
       "image": "parts/oobb_part_plate_captive_nut_m3_magnet_corner_10_width_10_height_9_assembly_depth_pair_6_depth/true_presentation.png",
       "dimensions_mm": [
         149.0,
         308.0,
         6.0
       ],
-      "key": "3a970192f7ee8b7441e23aae",
+      "key": "5970f3de71cc623c0f636956",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "7a660d46ff9ebc299774edf7969a81fe4992f11d16ea1b1125b686a0d34d092c"
+      "image_sha256": "a0092356c17dd18bff70406564255c0cf0a34ec36dece5c4eac19e4d27ad9473"
     },
     {
       "id": "oobb_part_plate_captive_nut_m3_magnet_corner_15_width_7_height_9_assembly_depth_pair_6_depth",
       "variant": "3dpr",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m3_magnet_corner_15_width_7_height_9_assembly_depth_pair_6_depth/3dpr.stl",
-      "source_sha256": "31f00131b92e07150d3108fb07b969cf1ce43f8c189c5abb0eb9ff26aa5b71ae",
+      "source_sha256": "bdb069dbc889d156e8890d957991ca25c41fb8018a3372ea2090975296efa0b0",
       "image": "parts/oobb_part_plate_captive_nut_m3_magnet_corner_15_width_7_height_9_assembly_depth_pair_6_depth/3dpr_presentation.png",
       "dimensions_mm": [
         224.0,
         218.0,
         6.0
       ],
-      "key": "26acc7632fe59932cb490185",
+      "key": "9a665f89db7257c90e894448",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "c47c0fdd281e24735b6c28511f0c667ef1175556eba7b385dad15938212dc602"
+      "image_sha256": "e0d83251c4c7db07cb03037debb0885513eb77f0009f690b5f971bdd831753e4"
     },
     {
       "id": "oobb_part_plate_captive_nut_m3_magnet_corner_15_width_7_height_9_assembly_depth_pair_6_depth",
       "variant": "true",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m3_magnet_corner_15_width_7_height_9_assembly_depth_pair_6_depth/true.stl",
-      "source_sha256": "d159efa21ebb3423c5c6f1b859659a9972ea6a6c769613bee42ee016a89ae32f",
+      "source_sha256": "e12f258da534415311b1594d11b36e08e0a5b45a119df5ec39e904e3add22bde",
       "image": "parts/oobb_part_plate_captive_nut_m3_magnet_corner_15_width_7_height_9_assembly_depth_pair_6_depth/true_presentation.png",
       "dimensions_mm": [
         224.0,
         218.0,
         6.0
       ],
-      "key": "039fccd0ebd48574a5889788",
+      "key": "0caa2d30287b70e5d7676da6",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "9b60df2c74cddb4aa4ec8ba7fc667aa6bf9cbccb0226e8268326e3af3757f824"
+      "image_sha256": "0b34a4d8b1b56e1819aad97851b4704ba6d5668c4eb44af053bc5fe243ab3f7c"
     },
     {
       "id": "oobb_part_plate_captive_nut_m3_magnet_corner_3_width_3_height_9_assembly_depth_pair_6_depth",
       "variant": "3dpr",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m3_magnet_corner_3_width_3_height_9_assembly_depth_pair_6_depth/3dpr.stl",
-      "source_sha256": "ee47fec6b1333d79fbcbda5ab367a7ff40490f7ad141d45e4303314195038696",
+      "source_sha256": "344023ba06ae3dacd93e68664bb7f81ed9756485e224d9115c73f24b24c57b76",
       "image": "parts/oobb_part_plate_captive_nut_m3_magnet_corner_3_width_3_height_9_assembly_depth_pair_6_depth/3dpr_presentation.png",
       "dimensions_mm": [
         44.0,
         98.0,
         6.0
       ],
-      "key": "404b8cfcc074649c453eafcc",
+      "key": "f3ffef223b940ac44739d15a",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "f204efbc0d42fadb2eea5592f899c5b59d80d07f6ac2c70650a2b7edb358bd44"
+      "image_sha256": "ed802cc8b3464bd1a19c45d135bcabc79f488ca792e1aebce4e7881c7d3aa847"
     },
     {
       "id": "oobb_part_plate_captive_nut_m3_magnet_corner_3_width_3_height_9_assembly_depth_pair_6_depth",
       "variant": "true",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m3_magnet_corner_3_width_3_height_9_assembly_depth_pair_6_depth/true.stl",
-      "source_sha256": "12c1ad6c2d2dae46c8ce0023a1dbe7d370f5006c255924a795217a3fc9e0db0b",
+      "source_sha256": "0556d88be0cbc0a97e88baac667730965ffd9d1d180e23e92aa40074c2531b77",
       "image": "parts/oobb_part_plate_captive_nut_m3_magnet_corner_3_width_3_height_9_assembly_depth_pair_6_depth/true_presentation.png",
       "dimensions_mm": [
         44.0,
         98.0,
         6.0
       ],
-      "key": "3ec09243aa210b064e45c5ea",
+      "key": "b26fde65f449134bbb7f200a",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "02b88f292d90744fed0a1b45eea5b86a1268e39fedb1911112931bd74b976a71"
+      "image_sha256": "785870acacaae9d18bf83726759bf5ead19930ffb32ad0c3fd7c5af85d2c432c"
     },
     {
       "id": "oobb_part_plate_captive_nut_m6_basic_10_width_10_height_12_assembly_depth_pair_9_depth",
       "variant": "3dpr",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m6_basic_10_width_10_height_12_assembly_depth_pair_9_depth/3dpr.stl",
-      "source_sha256": "40c39d53960ded3d4b202b8320c5a2f52fb36bc604d53e668ea03e1a03a6049f",
+      "source_sha256": "0da18bdfe1850cafa975b20093348a1dd0fe28db4d9ee2b98407bef3a494eb6c",
       "image": "parts/oobb_part_plate_captive_nut_m6_basic_10_width_10_height_12_assembly_depth_pair_9_depth/3dpr_presentation.png",
       "dimensions_mm": [
         149.0,
         308.0,
         9.0
       ],
-      "key": "08b1bee5e3965991e781dc45",
+      "key": "77def7be076d53973676bba7",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "e29db17152344f8a201e397c12383cfa976c18c91cb28f126255c3042817f852"
+      "image_sha256": "a0034d2d75220737b7d3d835d58b8cb711a610dc6bfa8f0fda4f2a2d3b102f6e"
     },
     {
       "id": "oobb_part_plate_captive_nut_m6_basic_10_width_10_height_12_assembly_depth_pair_9_depth",
       "variant": "true",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m6_basic_10_width_10_height_12_assembly_depth_pair_9_depth/true.stl",
-      "source_sha256": "52ccc9a52e71ab32f3ee8b1e6718457a22d47dd0daa3c583798ae0a2e44c5010",
+      "source_sha256": "4be74c9b29c57b9ac88347c8c122d332b51f24d97dc9500d538246644414bb4c",
       "image": "parts/oobb_part_plate_captive_nut_m6_basic_10_width_10_height_12_assembly_depth_pair_9_depth/true_presentation.png",
       "dimensions_mm": [
         149.0,
         308.0,
         9.0
       ],
-      "key": "3d62eea66c673c6717df6591",
+      "key": "31b0b737addf728c88c6b725",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "30165d86f7b408bbb085abbf7c666ed07876747aadd367993af74e5fad411918"
+      "image_sha256": "47dfbe6223e1f1d50a7dee442ffc0aab0a9c199d1df9eaf3c23098e0379a2ab6"
     },
     {
       "id": "oobb_part_plate_captive_nut_m6_basic_15_width_7_height_12_assembly_depth_pair_9_depth",
       "variant": "3dpr",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m6_basic_15_width_7_height_12_assembly_depth_pair_9_depth/3dpr.stl",
-      "source_sha256": "1adeee2bbac66cacd51702eeebd62e86de4c8fae86e23f91a99b9ef93b56e99e",
+      "source_sha256": "2a9e362d9800cc21c340f1a41c9ca3428478eb01e0c366889622abe51920703a",
       "image": "parts/oobb_part_plate_captive_nut_m6_basic_15_width_7_height_12_assembly_depth_pair_9_depth/3dpr_presentation.png",
       "dimensions_mm": [
         224.0,
         218.0,
         9.0
       ],
-      "key": "85507a589b10b77f81d022bc",
+      "key": "584d7bfdd5f9b93b5328dadd",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "56c18db32fafb268fc2610681b16e192c68dd5bce37f8a75867a57bc0035a380"
+      "image_sha256": "10419bc3112818f3d0f1540f04d1329f19b4e02bf1646f103d79c2b04cbd9470"
     },
     {
       "id": "oobb_part_plate_captive_nut_m6_basic_15_width_7_height_12_assembly_depth_pair_9_depth",
       "variant": "true",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m6_basic_15_width_7_height_12_assembly_depth_pair_9_depth/true.stl",
-      "source_sha256": "9d3219ca95e9ff49471f509509e73839338a66c9cbd69fd1c16ae0728e05906c",
+      "source_sha256": "31a5411a8deeec8a6dad656644499a6d26f914ebfac93dd466f929a4ca570324",
       "image": "parts/oobb_part_plate_captive_nut_m6_basic_15_width_7_height_12_assembly_depth_pair_9_depth/true_presentation.png",
       "dimensions_mm": [
         224.0,
         218.0,
         9.0
       ],
-      "key": "929d365cf2badfed557fb8de",
+      "key": "c9d017401a6b7b9369dd5df2",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "3fa36c3de19c33df97df70dbbb639ab8b66277c598da6c9cc6321f711437c560"
+      "image_sha256": "536cbc25b12cb12ad4e940d12fd4aa646c7a9210487b1abc4dd817c3cbcf3642"
     },
     {
       "id": "oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth",
       "variant": "3dpr",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth/3dpr.stl",
-      "source_sha256": "036432791291099c902b02af51993d0edaa1c2f134911213fc630b5f818535bf",
+      "source_sha256": "10dd21d94ca2ca4608951e6a2b633bc8be26c505b2322746a98c00b9fb018d89",
       "image": "parts/oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth/3dpr_presentation.png",
       "dimensions_mm": [
         44.0,
         98.0,
         9.0
       ],
-      "key": "02341a260f3d1d66cb204bed",
+      "key": "f8b3749f23829413b3048639",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "6461415c8ae33dfc4209c30d3f83f8117bc5d1768eb282bcf509b937918d6fbb"
+      "image_sha256": "e92d5aef402bdff0d7140927e066915c33df7223cab2371f210773bbb819e9f5"
     },
     {
       "id": "oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth",
       "variant": "true",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth/true.stl",
-      "source_sha256": "e9a12af7c34ceff718ab8dc93701d836619b9779e744eedb42b857d5df31b353",
+      "source_sha256": "7fcb30a88531a858f1798cae1ac8aa877f395c8c9494e11867b0ab8cd608edaa",
       "image": "parts/oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth/true_presentation.png",
       "dimensions_mm": [
         44.0,
         98.0,
         9.0
       ],
-      "key": "d0067097c1625c79e6336437",
+      "key": "04f4505d1d24b09a07a27230",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "fd5c2011c420ef15716ba3e7de59e23b0319e811798a50296a16cf0082f54295"
+      "image_sha256": "add6a89bb7358c6075fce1ed3ecc692e2a586594001453ecdc80f37ad457bd26"
     },
     {
       "id": "oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth",
       "variant": "3dpr",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth/3dpr.stl",
-      "source_sha256": "cf312c5846abcd39207b09ef4dbcec03a7fc7c474e26b1a9388fdaaeb4e0552b",
+      "source_sha256": "39770bb9dd49a01bd98523b53f4c41fb8c8f35b7c6c5e29d225293fe95af30da",
       "image": "parts/oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth/3dpr_presentation.png",
       "dimensions_mm": [
         149.0,
         308.0,
         9.0
       ],
-      "key": "a2d1cb426a19323335e54666",
+      "key": "57f8e6b8e7b412a11849ef17",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "60312f52827a85c537e02356eb3dc41d7fd15908ac5a454c0a3cb9292eee423e"
+      "image_sha256": "183d4ec8e6f4d41d74ccbf507f5b7ce71f25eeaebe0e816a4fa68d9eead3fb76"
     },
     {
       "id": "oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth",
       "variant": "true",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth/true.stl",
-      "source_sha256": "851b26418913410018d809fafd7b9a109bb9ad93320f69ca536dad65734b5edc",
+      "source_sha256": "cdd7f95eb487a3f65ddd30c945378cfb2581ceed12549f3a579c9f1c9c7ea5c3",
       "image": "parts/oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth/true_presentation.png",
       "dimensions_mm": [
         149.0,
         308.0,
         9.0
       ],
-      "key": "5f66e5d4a14c4b6f010cf9f2",
+      "key": "f4ac705f36f0ae4985bbdcdf",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "6405aa40508ac25af2ab2dc7b520cf38d2ba7400be9f59b2555b3d5ef97885fa"
+      "image_sha256": "e7b2f1ea87a65cd56e98a18876d063340fb585da2f6474cf8d87d25d7ae9a172"
     },
     {
       "id": "oobb_part_plate_captive_nut_m6_magnet_corner_15_width_7_height_12_assembly_depth_pair_9_depth",
       "variant": "3dpr",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m6_magnet_corner_15_width_7_height_12_assembly_depth_pair_9_depth/3dpr.stl",
-      "source_sha256": "1a62e4efad28ca987d037625c5510782ff7c7b1bbf002f5c71e6b311236d084f",
+      "source_sha256": "979a0ab683748761cf220fcf35de55ecf97cc7c02bbf4051531c3b601d8117d3",
       "image": "parts/oobb_part_plate_captive_nut_m6_magnet_corner_15_width_7_height_12_assembly_depth_pair_9_depth/3dpr_presentation.png",
       "dimensions_mm": [
         224.0,
         218.0,
         9.0
       ],
-      "key": "68b9066463016740fd86a9b0",
+      "key": "b26a8c2da281b5a85b8a8e28",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "ee71eb4e1dc3f67461280a3a1b10a61598882f970dee154ab72330194ccf7d19"
+      "image_sha256": "8e5700038d7fa7d8b58e10de60425e53945c94252c111fe033c0755e613a5ed3"
     },
     {
       "id": "oobb_part_plate_captive_nut_m6_magnet_corner_15_width_7_height_12_assembly_depth_pair_9_depth",
       "variant": "true",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m6_magnet_corner_15_width_7_height_12_assembly_depth_pair_9_depth/true.stl",
-      "source_sha256": "d63f346ba1a744c923d12661a3ca1175dad25d1ba4925311808d4b9f8745379f",
+      "source_sha256": "6f79b3c276a3b48d87793320adaf3d2b1fbf0ed8f0e79eeb4a5618682729e1f0",
       "image": "parts/oobb_part_plate_captive_nut_m6_magnet_corner_15_width_7_height_12_assembly_depth_pair_9_depth/true_presentation.png",
       "dimensions_mm": [
         224.0,
         218.0,
         9.0
       ],
-      "key": "05567c00ce340f70522eb968",
+      "key": "c383596701dd308f58cbe20e",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "211646c84e16e1d51619e6070a44b09fecc43cf0d594e5cc4d4081bc0c982cdf"
+      "image_sha256": "08047b2ae96e75c9c8f329fc68bc4357dc39f6726628c3c82e2f85031ece9f0e"
     },
     {
       "id": "oobb_part_plate_captive_nut_m6_magnet_corner_3_width_3_height_12_assembly_depth_pair_9_depth",
       "variant": "3dpr",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m6_magnet_corner_3_width_3_height_12_assembly_depth_pair_9_depth/3dpr.stl",
-      "source_sha256": "0878eacbc79a086eb96eec01d27b0da435444d68dc958c5234f3dfab0340d754",
+      "source_sha256": "5dc4ea0182aa4a40bfa0bdd350221e7fff1b5ad00b3e9d9136e983d58ef72bae",
       "image": "parts/oobb_part_plate_captive_nut_m6_magnet_corner_3_width_3_height_12_assembly_depth_pair_9_depth/3dpr_presentation.png",
       "dimensions_mm": [
         44.0,
         98.0,
         9.0
       ],
-      "key": "4e3d3b8caee63a29eabd12aa",
+      "key": "41ec38e0c16107c6bb0b1ff0",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "d5ff8627cacf6f9dcef146575bd260c8c3946930135f1107b87686d7a7f76b7d"
+      "image_sha256": "0c7e1824fba4dc4dc5b1d7aca020437c556427345eec677afc1ec7151f692517"
     },
     {
       "id": "oobb_part_plate_captive_nut_m6_magnet_corner_3_width_3_height_12_assembly_depth_pair_9_depth",
       "variant": "true",
       "source_backend": "openscad",
       "source": "parts/oobb_part_plate_captive_nut_m6_magnet_corner_3_width_3_height_12_assembly_depth_pair_9_depth/true.stl",
-      "source_sha256": "65d4508f16b8b89ab8c8d77b1e1d14471dce178a7b6aa737866294763a53f9f4",
+      "source_sha256": "b7b8e00f9ddf4bba68ba00ed036b2ef5f3958e1bb2d9315e0e76b213e4836a75",
       "image": "parts/oobb_part_plate_captive_nut_m6_magnet_corner_3_width_3_height_12_assembly_depth_pair_9_depth/true_presentation.png",
       "dimensions_mm": [
         44.0,
         98.0,
         9.0
       ],
-      "key": "07b5703bf9097a6b92601f80",
+      "key": "8ab66c7ff7f453de6ae3f717",
       "sheet_version": 8,
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
-      "image_sha256": "2c2723fbebc5a9aa5b0e9b61f9c98e38dde00a334ed76de6042f7fbc23cd4c1c"
+      "image_sha256": "dfa1146d6f9e8b536a2f388d15a27f139b301b1a76e3e1a5c46cd9db0ac306ae"
     }
   ]
 }

@@ -86,16 +86,21 @@ def get_parts(kwargs, oomp_mode):
 def draw_plate(thing, api, **kwargs):
     """Shared recipe: OpenSCAD primitives also drive the native CAD adapter."""
     from plate_layout import layout
+    if kwargs.get("piece") == "assembled":
+        kwargs = dict(kwargs, joining=False)
     data = layout(**kwargs)
     # Native CAD groups pocket cuts; the local adapter bounds each batch.
     thing["compound_cuts"] = True
     piece = kwargs.get("piece", "base")
-    if piece == "pair":
+    if piece in ("pair", "assembled"):
         for child in ("base", "face"):
             request = dict(kwargs, piece=child, depth=data[f"{child}_depth"])
             pos = list(kwargs.get("pos", [0, 0, 0]))
             if child == "face":
-                pos[1] += data["face_offset_y"]
+                if piece == "assembled":
+                    pos[2] += data["base_depth"]
+                else:
+                    pos[1] += data["face_offset_y"]
             request["pos"] = pos
             draw_plate(thing, api, **request)
         return thing
@@ -109,16 +114,9 @@ def draw_plate(thing, api, **kwargs):
         api.append_full(thing, shape=shape,
                         pos=[pos[0]+xy[0], pos[1]+xy[1], pos[2]+z], **parameters)
     if piece == "face" and not kwargs.get("flat_face", False):
-        # Convex hull of four toroidal rims: R5 plan corners with R1.5
-        # top/bottom outer edge rounds. Hole edges are cut afterward.
-        source = '''module rounded_face(width, height) {
-          hull() for(x=[-width/2+5,width/2-5])
-            for(y=[-height/2+5,height/2-5])
-              translate([x,y,1.5]) rotate_extrude($fn=100)
-                translate([3.5,0]) circle(r=1.5,$fn=32);
-        }'''
-        add("raw_scad", type="positive", source=source, module="rounded_face",
-            module_kwargs=dict(width=data['width_mm'], height=data['height_mm']))
+        add("oobb_rounded_rectangle_rounded", type="positive",
+            size=[data['width_mm'], data['height_mm'], depth], radius=5,
+            radius_top=data['face_top_radius'], radius_bottom=data['face_bottom_radius'])
     else:
         add("oobb_plate", type="positive", width=data["width"], height=data["height"],
             depth=depth, holes=False, r=5)

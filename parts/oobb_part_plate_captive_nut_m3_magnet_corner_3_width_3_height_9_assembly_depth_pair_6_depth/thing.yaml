@@ -144,9 +144,11 @@ oomlout_ai_roboclick_1:
       plate_layout:
         assembly_depth: 9
         base_depth: 6
+        face_bottom_radius: 0
         face_depth: 3
         face_edge_radius: 1.5
         face_offset_y: 54
+        face_top_radius: 1.5
         fasteners:
         - - -7.5
           - -7.5
@@ -265,9 +267,11 @@ piece: pair
 plate_layout:
   assembly_depth: 9
   base_depth: 6
+  face_bottom_radius: 0
   face_depth: 3
   face_edge_radius: 1.5
   face_offset_y: 54
+  face_top_radius: 1.5
   fasteners:
   - - -7.5
     - -7.5
@@ -4265,20 +4269,40 @@ thing:
       r: 5
       shape: cylinder
       type: negative
-  - - module: rounded_face
-      module_kwargs:
-        height: 44
-        width: 44
+  - - objects:
+      - module: oobb_rounded_rectangle_edges
+        module_kwargs:
+          radius: 5
+          radius_bottom: 0
+          radius_top: 1.5
+          size:
+          - 44
+          - 44
+          - 3
+        pos:
+        - 0
+        - 0
+        - 0
+        shape: raw_scad
+        source: "module oobb_rounded_rectangle_edges(size, radius, radius_top, radius_bottom)\
+          \ {\n      rt=radius_top; rb=radius_bottom; depth=size[2]; n=16;\n     \
+          \ lower=rb==0 ? [[radius,0]] :\n        [for(i=[0:n]) let(a=-90+90*i/n)\
+          \ [radius-rb+rb*cos(a),rb+rb*sin(a)]];\n      upper=rt==0 ? [[radius,depth]]\
+          \ :\n        [for(i=[0:n]) let(a=90*i/n) [radius-rt+rt*cos(a),depth-rt+rt*sin(a)]];\n\
+          \      hull() for(x=[-size[0]/2+radius,size[0]/2-radius])\n        for(y=[-size[1]/2+radius,size[1]/2-radius])\n\
+          \          translate([x,y,0]) rotate_extrude()\n            polygon(concat([[0,0]],lower,upper,[[0,depth]]));\n\
+          \    }"
+        type: positive
       pos:
       - 0
       - 54
       - 0
-      shape: raw_scad
-      source: "module rounded_face(width, height) {\n          hull() for(x=[-width/2+5,width/2-5])\n\
-        \            for(y=[-height/2+5,height/2-5])\n              translate([x,y,1.5])\
-        \ rotate_extrude($fn=100)\n                translate([3.5,0]) circle(r=1.5,$fn=32);\n\
-        \        }"
-      type: positive
+      rot:
+      - 0
+      - 0
+      - 0
+      type: rotation
+      typetype: positive
   - - depth: 3.02
       h: 3.02
       inclusion: laser
@@ -5426,19 +5450,18 @@ thing:
     radius: 5
     shape: oobb_hole
     type: negative
-  - module: rounded_face
-    module_kwargs:
-      height: 44
-      width: 44
-    pos:
+  - pos:
     - 0
     - 54
     - 0
-    shape: raw_scad
-    source: "module rounded_face(width, height) {\n          hull() for(x=[-width/2+5,width/2-5])\n\
-      \            for(y=[-height/2+5,height/2-5])\n              translate([x,y,1.5])\
-      \ rotate_extrude($fn=100)\n                translate([3.5,0]) circle(r=1.5,$fn=32);\n\
-      \        }"
+    radius: 5
+    radius_bottom: 0
+    radius_top: 1.5
+    shape: oobb_rounded_rectangle_rounded
+    size:
+    - 44
+    - 44
+    - 3
     type: positive
   - depth: 3.02
     pos:
@@ -5710,17 +5733,7 @@ thing:
   - oobb_hole_shape_negative_type_5.01_depth_-16.0_16.0_1_pos_5_radius
   - oobb_hole_shape_negative_type_5.01_depth_16.0_-16.0_1_pos_5_radius
   - oobb_hole_shape_negative_type_5.01_depth_16.0_16.0_1_pos_5_radius
-  - 'raw_scad_shape_positive_type_0_54_0_pos_modulerounded_face(width_height){
-
-    hull()for(x=-width/2+5_width/2-5)
-
-    for(y=-height/2+5_height/2-5)
-
-    translate(x_y_1.5)rotate_extrude($fn=100)
-
-    translate(3.5_0)circle(r=1.5_$fn=32);
-
-    }_source_rounded_face_module_{''width'':44_''height'':44}_module_kwargs'
+  - oobb_rounded_rectangle_rounded_shape_positive_type_0_54_0_pos_44_44_3_size_5_radius_1.5_radius_top_0_radius_bottom
   - oobb_hole_shape_negative_type_m3_radius_name_3.02_depth_-15.0_54.0_-0.01_pos
   - oobb_hole_shape_negative_type_m3_radius_name_3.02_depth_-7.5_54.0_-0.01_pos
   - oobb_hole_shape_negative_type_m3_radius_name_3.02_depth_0.0_39.0_-0.01_pos
@@ -5866,9 +5879,11 @@ thing:
         plate_layout:
           assembly_depth: 9
           base_depth: 6
+          face_bottom_radius: 0
           face_depth: 3
           face_edge_radius: 1.5
           face_offset_y: 54
+          face_top_radius: 1.5
           fasteners:
           - - -7.5
             - -7.5
@@ -5988,9 +6003,11 @@ thing:
   plate_layout:
     assembly_depth: 9
     base_depth: 6
+    face_bottom_radius: 0
     face_depth: 3
     face_edge_radius: 1.5
     face_offset_y: 54
+    face_top_radius: 1.5
     fasteners:
     - - -7.5
       - -7.5

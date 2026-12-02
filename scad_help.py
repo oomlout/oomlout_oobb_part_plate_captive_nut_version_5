@@ -258,15 +258,15 @@ def make_scad_generic(part):
         # Publish a self-contained SCAD file, including the local rim module.
         from pathlib import Path
         scad_path = Path(folder) / f"{mode}.scad"
-        scad_text = scad_path.read_text(encoding="utf-8")
-        reference = "use <../scad_reference/rounded_face.scad>;"
-        if reference in scad_text:
-            rim_source = (Path(folder).parent / "scad_reference/rounded_face.scad").read_text(encoding="utf-8")
-            scad_path.write_text(scad_text.replace(reference, rim_source), encoding="utf-8")
+        from scad_sources import inline_rim
+        inline_rim(scad_path)
         if kwargs.get("generate_stl", False):
             from pathlib import Path
             from render_plates import mesh_source
             mesh_source(part, Path(folder), mode)
+            if mode == "3dpr" and part.get("piece") == "pair":
+                from pause_print import export as export_pause_print
+                export_pause_print(part, folder)
         if kwargs.get("generate_png", False) and save_type != "all":
             import shutil
             import subprocess

@@ -61,11 +61,18 @@ def run(**kwargs):
     if presentation:
         import render_plates
         render_plates.main(part_filter=kwargs.get("filter", ""))
+        if kwargs.get("generate_stl", False):
+            import working_assembly
+            working_assembly.main(filter=kwargs.get("filter", ""))
 
     if kwargs.get("run_scad", False) and kwargs.get("navigation", True):
         # Refresh after CAD exports and presentation so every download is listed.
         import working_navigation
         working_navigation.generate_navigation()
+
+    if kwargs.get("run_scad", False) and kwargs.get("generate_stl", False) and presentation:
+        import working_3mf
+        working_3mf.main(filter=kwargs.get("filter", ""), slice_profiles=kwargs.get("slice_profiles", False))
 
 
 

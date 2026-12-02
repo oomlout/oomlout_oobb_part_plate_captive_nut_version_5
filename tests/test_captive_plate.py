@@ -98,9 +98,10 @@ class CaptivePlateTests(unittest.TestCase):
             pair={'requests':[]}
             draw_plate(pair,api,**assembly,piece='pair',depth=d['base_depth'])
             bodies=[r for r in pair['requests'] if r['type']=='positive']
-            self.assertEqual([r['shape'] for r in bodies],['oobb_plate','raw_scad'])
+            self.assertEqual([r['shape'] for r in bodies],['oobb_plate','oobb_rounded_rectangle_rounded'])
             self.assertEqual(bodies[1]['pos'],[0,d['face_offset_y'],0])
-            magnets=[r for r in pair['requests'] if r.get('radius')==5]
+            self.assertEqual((bodies[1]['radius_top'],bodies[1]['radius_bottom']),(1.5,0))
+            magnets=[r for r in pair['requests'] if r['shape']=='oobb_hole' and r.get('radius')==5]
             self.assertEqual(len(magnets),len(d['magnets']))
             for m in magnets:
                 self.assertEqual(m['pos'][2],1)

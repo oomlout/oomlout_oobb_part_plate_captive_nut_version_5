@@ -1,0 +1,97 @@
+project: oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 3
+files:
+- file: working.3mf
+  sha256: 73170447228083dd4ecaadf852e3c7b7cba2291578cfa0c546cb7e2fbeb88ddc
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth
+    name: M6 10 × 10 · magnet corner · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - 39770bb9dd49a01bd98523b53f4c41fb8c8f35b7c6c5e29d225293fe95af30da
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Insert
+      magnets with matching polarity before closing.
+  - plate: 2
+    catalogue_plate: 2
+    part_id: oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth
+    name: M6 10 × 10 · magnet corner · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - 39770bb9dd49a01bd98523b53f4c41fb8c8f35b7c6c5e29d225293fe95af30da
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Insert
+      magnets with matching polarity before closing.
+  - plate: 3
+    catalogue_plate: 3
+    part_id: oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth
+    name: M6 10 × 10 · magnet corner · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth/3dpr_pause_print_at9mm.stl
+    source_sha256:
+    - 26d39ce433e322a66412034aca2d772e7c8b63f324066509e0fd80a1874a18c9
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Set a slicer pause after 9 mm, then insert the nuts and magnets before
+      resuming. The file does not add the pause automatically.
+print_setup:
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 1
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#000000'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 2
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: true
+    support_type: tree(auto)
+format: oobb-print-projects-v1
+scope: part
+template: source_file/print_profiles/default.3mf
+template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
+slice_validation:
+- file: working.3mf
+  sha256: 73170447228083dd4ecaadf852e3c7b7cba2291578cfa0c546cb7e2fbeb88ddc
+  slicer: Bambu Studio 02.09.02.62
+  plates:
+  - plate: 1
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 8787643
+    warnings: ''
+  - plate: 2
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 2408120
+    warnings: ''
+  - plate: 3
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 11229560
+    warnings: ''

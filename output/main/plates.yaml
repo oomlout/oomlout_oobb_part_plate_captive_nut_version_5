@@ -1,0 +1,671 @@
+project: OOBB captive-nut plates
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 28
+files:
+- file: working.3mf
+  sha256: 7557efc7f0823aecc4bd0f15f843ddcee52b2682b26b606d97c31fdc3ba1a0f1
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_plate_captive_nut_m3_basic_10_width_10_height_9_assembly_depth_pair_6_depth
+    name: M3 10 × 10 · basic · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_basic_10_width_10_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - c73971ef257f3331c4b25e1271fe0ee327931f058c181a0fe54c85eda57124b4
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware.
+  - plate: 2
+    catalogue_plate: 2
+    part_id: oobb_part_plate_captive_nut_m3_basic_10_width_10_height_9_assembly_depth_pair_6_depth
+    name: M3 10 × 10 · basic · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_basic_10_width_10_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - c73971ef257f3331c4b25e1271fe0ee327931f058c181a0fe54c85eda57124b4
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware.
+  - plate: 3
+    catalogue_plate: 3
+    part_id: oobb_part_plate_captive_nut_m3_basic_10_width_10_height_9_assembly_depth_pair_6_depth
+    name: M3 10 × 10 · basic · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_basic_10_width_10_height_9_assembly_depth_pair_6_depth/3dpr_pause_print_at6mm.stl
+    source_sha256:
+    - 67c45a290c567e06c1945f3af16754cfba68362c88b0988092f15420b313469b
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Set a slicer pause after 6 mm, then insert the nuts before resuming. The
+      file does not add the pause automatically.
+  - plate: 4
+    catalogue_plate: 4
+    part_id: oobb_part_plate_captive_nut_m3_basic_15_width_7_height_9_assembly_depth_pair_6_depth
+    name: M3 15 × 7 · basic · Base and face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_basic_15_width_7_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - 0f3acc37ae8bac3ddcd4a2e1ba01e5c83feb544c423e7e8aa2eaaa8281814f3f
+    objects:
+    - name: Base
+      filament: 1
+    - name: Face
+      filament: 1
+    printed_pieces: 2
+    notes: Insert the working nuts; fit the face and secure with M3 hardware.
+  - plate: 5
+    catalogue_plate: 5
+    part_id: oobb_part_plate_captive_nut_m3_basic_15_width_7_height_9_assembly_depth_pair_6_depth
+    name: M3 15 × 7 · basic · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_basic_15_width_7_height_9_assembly_depth_pair_6_depth/3dpr_pause_print_at6mm.stl
+    source_sha256:
+    - 93d2f37f500bbf21b601e7bd50127037a93da3554d71f2b983bb34df356e72c6
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Set a slicer pause after 6 mm, then insert the nuts before resuming. The
+      file does not add the pause automatically.
+  - plate: 6
+    catalogue_plate: 6
+    part_id: oobb_part_plate_captive_nut_m3_basic_3_width_3_height_9_assembly_depth_pair_6_depth
+    name: M3 3 × 3 · basic · Base and face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_basic_3_width_3_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - 18bc905f2e335e9ef31892138f8405904fa883587b946dfdaa9a1b26c0d00ddf
+    objects:
+    - name: Base
+      filament: 1
+    - name: Face
+      filament: 1
+    printed_pieces: 2
+    notes: Insert the working nuts; fit the face and secure with M3 hardware.
+  - plate: 7
+    catalogue_plate: 7
+    part_id: oobb_part_plate_captive_nut_m3_basic_3_width_3_height_9_assembly_depth_pair_6_depth
+    name: M3 3 × 3 · basic · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_basic_3_width_3_height_9_assembly_depth_pair_6_depth/3dpr_pause_print_at6mm.stl
+    source_sha256:
+    - 55a26d581edc8ae69f25c5828434a399cc13d6e8479c94adad4981271ebcdc83
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Set a slicer pause after 6 mm, then insert the nuts before resuming. The
+      file does not add the pause automatically.
+  - plate: 8
+    catalogue_plate: 8
+    part_id: oobb_part_plate_captive_nut_m3_magnet_corner_10_width_10_height_9_assembly_depth_pair_6_depth
+    name: M3 10 × 10 · magnet corner · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_magnet_corner_10_width_10_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - 60661a4aa7349cde1b9b9873cff88a6c16c393f1fa3c842ffb97963a7f64446e
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Insert
+      magnets with matching polarity before closing.
+  - plate: 9
+    catalogue_plate: 9
+    part_id: oobb_part_plate_captive_nut_m3_magnet_corner_10_width_10_height_9_assembly_depth_pair_6_depth
+    name: M3 10 × 10 · magnet corner · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_magnet_corner_10_width_10_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - 60661a4aa7349cde1b9b9873cff88a6c16c393f1fa3c842ffb97963a7f64446e
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Insert
+      magnets with matching polarity before closing.
+- file: working_2.3mf
+  sha256: 7e7921ac166f163320952920b710ce8c559009eb98045769f6451f1066677b69
+  plates:
+  - plate: 1
+    catalogue_plate: 10
+    part_id: oobb_part_plate_captive_nut_m3_magnet_corner_10_width_10_height_9_assembly_depth_pair_6_depth
+    name: M3 10 × 10 · magnet corner · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_magnet_corner_10_width_10_height_9_assembly_depth_pair_6_depth/3dpr_pause_print_at6mm.stl
+    source_sha256:
+    - c02c933177767e588998948a2ff7f82b504f0bfc4f7528df7218df6a52e14a44
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Set a slicer pause after 6 mm, then insert the nuts and magnets before
+      resuming. The file does not add the pause automatically.
+  - plate: 2
+    catalogue_plate: 11
+    part_id: oobb_part_plate_captive_nut_m3_magnet_corner_15_width_7_height_9_assembly_depth_pair_6_depth
+    name: M3 15 × 7 · magnet corner · Base and face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_magnet_corner_15_width_7_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - bdb069dbc889d156e8890d957991ca25c41fb8018a3372ea2090975296efa0b0
+    objects:
+    - name: Base
+      filament: 1
+    - name: Face
+      filament: 1
+    printed_pieces: 2
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Insert
+      magnets with matching polarity before closing.
+  - plate: 3
+    catalogue_plate: 12
+    part_id: oobb_part_plate_captive_nut_m3_magnet_corner_15_width_7_height_9_assembly_depth_pair_6_depth
+    name: M3 15 × 7 · magnet corner · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_magnet_corner_15_width_7_height_9_assembly_depth_pair_6_depth/3dpr_pause_print_at6mm.stl
+    source_sha256:
+    - 361462d7147269289af7ca48379433c54aacf1c2a4467347f0573ab144b51c44
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Set a slicer pause after 6 mm, then insert the nuts and magnets before
+      resuming. The file does not add the pause automatically.
+  - plate: 4
+    catalogue_plate: 13
+    part_id: oobb_part_plate_captive_nut_m3_magnet_corner_3_width_3_height_9_assembly_depth_pair_6_depth
+    name: M3 3 × 3 · magnet corner · Base and face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_magnet_corner_3_width_3_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - 344023ba06ae3dacd93e68664bb7f81ed9756485e224d9115c73f24b24c57b76
+    objects:
+    - name: Base
+      filament: 1
+    - name: Face
+      filament: 1
+    printed_pieces: 2
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Insert
+      magnets with matching polarity before closing.
+  - plate: 5
+    catalogue_plate: 14
+    part_id: oobb_part_plate_captive_nut_m3_magnet_corner_3_width_3_height_9_assembly_depth_pair_6_depth
+    name: M3 3 × 3 · magnet corner · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_magnet_corner_3_width_3_height_9_assembly_depth_pair_6_depth/3dpr_pause_print_at6mm.stl
+    source_sha256:
+    - fbceccb6171eed5d20a9df30093e0f46ea62c1580919aa000182efa236299ee5
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Set a slicer pause after 6 mm, then insert the nuts and magnets before
+      resuming. The file does not add the pause automatically.
+  - plate: 6
+    catalogue_plate: 15
+    part_id: oobb_part_plate_captive_nut_m6_basic_10_width_10_height_12_assembly_depth_pair_9_depth
+    name: M6 10 × 10 · basic · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_basic_10_width_10_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - 0da18bdfe1850cafa975b20093348a1dd0fe28db4d9ee2b98407bef3a494eb6c
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware.
+  - plate: 7
+    catalogue_plate: 16
+    part_id: oobb_part_plate_captive_nut_m6_basic_10_width_10_height_12_assembly_depth_pair_9_depth
+    name: M6 10 × 10 · basic · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_basic_10_width_10_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - 0da18bdfe1850cafa975b20093348a1dd0fe28db4d9ee2b98407bef3a494eb6c
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware.
+  - plate: 8
+    catalogue_plate: 17
+    part_id: oobb_part_plate_captive_nut_m6_basic_10_width_10_height_12_assembly_depth_pair_9_depth
+    name: M6 10 × 10 · basic · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_basic_10_width_10_height_12_assembly_depth_pair_9_depth/3dpr_pause_print_at9mm.stl
+    source_sha256:
+    - a0b4d6fb60e20a90040da2bfa7c86149a658a237ee83cd82cd6c1693c649a346
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Set a slicer pause after 9 mm, then insert the nuts before resuming. The
+      file does not add the pause automatically.
+  - plate: 9
+    catalogue_plate: 18
+    part_id: oobb_part_plate_captive_nut_m6_basic_15_width_7_height_12_assembly_depth_pair_9_depth
+    name: M6 15 × 7 · basic · Base and face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_basic_15_width_7_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - 2a9e362d9800cc21c340f1a41c9ca3428478eb01e0c366889622abe51920703a
+    objects:
+    - name: Base
+      filament: 1
+    - name: Face
+      filament: 1
+    printed_pieces: 2
+    notes: Insert the working nuts; fit the face and secure with M3 hardware.
+- file: working_3.3mf
+  sha256: afa093a3935467eb1f8d9627926256cca2c283041349730501190bcb49fc3434
+  plates:
+  - plate: 1
+    catalogue_plate: 19
+    part_id: oobb_part_plate_captive_nut_m6_basic_15_width_7_height_12_assembly_depth_pair_9_depth
+    name: M6 15 × 7 · basic · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_basic_15_width_7_height_12_assembly_depth_pair_9_depth/3dpr_pause_print_at9mm.stl
+    source_sha256:
+    - 042635bc6f44d843f2dc0cdae1551d7cc0990c32b6e32c5f57348570ee1322eb
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Set a slicer pause after 9 mm, then insert the nuts before resuming. The
+      file does not add the pause automatically.
+  - plate: 2
+    catalogue_plate: 20
+    part_id: oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth
+    name: M6 3 × 3 · basic · Base and face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - 10dd21d94ca2ca4608951e6a2b633bc8be26c505b2322746a98c00b9fb018d89
+    objects:
+    - name: Base
+      filament: 1
+    - name: Face
+      filament: 1
+    printed_pieces: 2
+    notes: Insert the working nuts; fit the face and secure with M3 hardware.
+  - plate: 3
+    catalogue_plate: 21
+    part_id: oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth
+    name: M6 3 × 3 · basic · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth/3dpr_pause_print_at9mm.stl
+    source_sha256:
+    - e71d1d488f0c99d312c92c648f3113019c2dde86bf9a26c70c9ecbe3f5f9259a
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Set a slicer pause after 9 mm, then insert the nuts before resuming. The
+      file does not add the pause automatically.
+  - plate: 4
+    catalogue_plate: 22
+    part_id: oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth
+    name: M6 10 × 10 · magnet corner · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - 39770bb9dd49a01bd98523b53f4c41fb8c8f35b7c6c5e29d225293fe95af30da
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Insert
+      magnets with matching polarity before closing.
+  - plate: 5
+    catalogue_plate: 23
+    part_id: oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth
+    name: M6 10 × 10 · magnet corner · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - 39770bb9dd49a01bd98523b53f4c41fb8c8f35b7c6c5e29d225293fe95af30da
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Insert
+      magnets with matching polarity before closing.
+  - plate: 6
+    catalogue_plate: 24
+    part_id: oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth
+    name: M6 10 × 10 · magnet corner · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth/3dpr_pause_print_at9mm.stl
+    source_sha256:
+    - 26d39ce433e322a66412034aca2d772e7c8b63f324066509e0fd80a1874a18c9
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Set a slicer pause after 9 mm, then insert the nuts and magnets before
+      resuming. The file does not add the pause automatically.
+  - plate: 7
+    catalogue_plate: 25
+    part_id: oobb_part_plate_captive_nut_m6_magnet_corner_15_width_7_height_12_assembly_depth_pair_9_depth
+    name: M6 15 × 7 · magnet corner · Base and face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_magnet_corner_15_width_7_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - 979a0ab683748761cf220fcf35de55ecf97cc7c02bbf4051531c3b601d8117d3
+    objects:
+    - name: Base
+      filament: 1
+    - name: Face
+      filament: 1
+    printed_pieces: 2
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Insert
+      magnets with matching polarity before closing.
+  - plate: 8
+    catalogue_plate: 26
+    part_id: oobb_part_plate_captive_nut_m6_magnet_corner_15_width_7_height_12_assembly_depth_pair_9_depth
+    name: M6 15 × 7 · magnet corner · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_magnet_corner_15_width_7_height_12_assembly_depth_pair_9_depth/3dpr_pause_print_at9mm.stl
+    source_sha256:
+    - 9e1ea6a61600f1af7b39195e96cf8ba9094486ca3613257d28fc6f66bc00338c
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Set a slicer pause after 9 mm, then insert the nuts and magnets before
+      resuming. The file does not add the pause automatically.
+  - plate: 9
+    catalogue_plate: 27
+    part_id: oobb_part_plate_captive_nut_m6_magnet_corner_3_width_3_height_12_assembly_depth_pair_9_depth
+    name: M6 3 × 3 · magnet corner · Base and face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_magnet_corner_3_width_3_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - 5dc4ea0182aa4a40bfa0bdd350221e7fff1b5ad00b3e9d9136e983d58ef72bae
+    objects:
+    - name: Base
+      filament: 1
+    - name: Face
+      filament: 1
+    printed_pieces: 2
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Insert
+      magnets with matching polarity before closing.
+- file: working_4.3mf
+  sha256: c9df0d35d99cab82464ee19b0eb2a8e5a5e756319e33f7a4300531ebe0de034d
+  plates:
+  - plate: 1
+    catalogue_plate: 28
+    part_id: oobb_part_plate_captive_nut_m6_magnet_corner_3_width_3_height_12_assembly_depth_pair_9_depth
+    name: M6 3 × 3 · magnet corner · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_magnet_corner_3_width_3_height_12_assembly_depth_pair_9_depth/3dpr_pause_print_at9mm.stl
+    source_sha256:
+    - ede3eea71d90079e364fba5657bd7cd12d6c8128d58a224c0ce5b807955f4519
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Set a slicer pause after 9 mm, then insert the nuts and magnets before
+      resuming. The file does not add the pause automatically.
+makerworld:
+  design_type: Original
+  model_name: OOBB captive-nut plates
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 1
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#000000'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 2
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: true
+    support_type: tree(auto)
+  material: PLA
+  print_profiles:
+  - file: working.3mf
+    name: OOBB captive-nut plates · 1–9
+    description: Catalogue plates 1–9. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
+      infill.
+  - file: working_2.3mf
+    name: OOBB captive-nut plates · 10–18
+    description: Catalogue plates 10–18. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
+      infill.
+  - file: working_3.3mf
+    name: OOBB captive-nut plates · 19–27
+    description: Catalogue plates 19–27. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
+      infill.
+  - file: working_4.3mf
+    name: OOBB captive-nut plates · 28
+    description: Catalogue plate 28. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
+      infill.
+format: oobb-print-projects-v1
+scope: catalogue
+template: source_file/print_profiles/default.3mf
+template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
+slice_validation:
+- file: working.3mf
+  sha256: 7557efc7f0823aecc4bd0f15f843ddcee52b2682b26b606d97c31fdc3ba1a0f1
+  slicer: Bambu Studio 02.09.02.62
+  plates:
+  - plate: 1
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 15250492
+    warnings: ''
+  - plate: 2
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 6553702
+    warnings: ''
+  - plate: 3
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 24142223
+    warnings: ''
+  - plate: 4
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 22591771
+    warnings: ''
+  - plate: 5
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 25277894
+    warnings: ''
+  - plate: 6
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 1783883
+    warnings: ''
+  - plate: 7
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 1956396
+    warnings: ''
+  - plate: 8
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 14785117
+    warnings: ''
+  - plate: 9
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 6005888
+    warnings: ''
+- file: working_2.3mf
+  sha256: 7e7921ac166f163320952920b710ce8c559009eb98045769f6451f1066677b69
+  slicer: Bambu Studio 02.09.02.62
+  plates:
+  - plate: 1
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 22987025
+    warnings: ''
+  - plate: 2
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 21655284
+    warnings: ''
+  - plate: 3
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 24150508
+    warnings: ''
+  - plate: 4
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 1441833
+    warnings: ''
+  - plate: 5
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 1486797
+    warnings: ''
+  - plate: 6
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 8556820
+    warnings: ''
+  - plate: 7
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 2493778
+    warnings: ''
+  - plate: 8
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 11155131
+    warnings: ''
+  - plate: 9
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 11274449
+    warnings: ''
+- file: working_3.3mf
+  sha256: afa093a3935467eb1f8d9627926256cca2c283041349730501190bcb49fc3434
+  slicer: Bambu Studio 02.09.02.62
+  plates:
+  - plate: 1
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 11632129
+    warnings: ''
+  - plate: 2
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 1636045
+    warnings: ''
+  - plate: 3
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 1385823
+    warnings: ''
+  - plate: 4
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 8786697
+    warnings: ''
+  - plate: 5
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 2408093
+    warnings: ''
+  - plate: 6
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 11230359
+    warnings: ''
+  - plate: 7
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 11446887
+    warnings: ''
+  - plate: 8
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 11772095
+    warnings: ''
+  - plate: 9
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 1722650
+    warnings: ''
+- file: working_4.3mf
+  sha256: c9df0d35d99cab82464ee19b0eb2a8e5a5e756319e33f7a4300531ebe0de034d
+  slicer: Bambu Studio 02.09.02.62
+  plates:
+  - plate: 1
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 1456364
+    warnings: ''

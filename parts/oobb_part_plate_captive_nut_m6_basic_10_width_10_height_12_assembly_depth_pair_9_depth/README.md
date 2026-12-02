@@ -9,7 +9,7 @@ A removable-face OOBB captive-nut plate. The base holds the working nuts and und
 
 This is an entirely AI-generated coding project. The generated outputs are included and usually work, but the main purpose of publishing it is to give others a starting point for modifying the project with their own AI tools.
 
-![AI-generated CAD preview of Oobb Part Plate Captive Nut M6 Basic 10 Width 10 Height 12 Assembly Depth Pair 9 Depth](3dpr_presentation.png)
+[![AI-generated CAD preview of Oobb Part Plate Captive Nut M6 Basic 10 Width 10 Height 12 Assembly Depth Pair 9 Depth](3dpr_presentation.png)](./)
 
 [Print STL](3dpr.stl) | [Nominal STL](true.stl) | [OpenSCAD source](3dpr.scad)
 
@@ -38,7 +38,7 @@ This is an entirely AI-generated coding project. The generated outputs are inclu
 | 10 x 3 mm magnets | 0 |
 | Omitted grid positions | 0 |
 
-Base and face are included in this file. The face has 1.5 mm outer edge rounds; the base has unrounded top/bottom edges.
+Base and face are included in this file. The face has a 1.5 mm top outer edge round and a flat underside; the base has unrounded top/bottom edges.
 
 | Taxonomy | oobb / part / plate / captive_nut_m6_basic / 10_width / 10_height / 12_assembly_depth / pair / 9_depth |
 
@@ -192,9 +192,11 @@ oomlout_ai_roboclick_1:
       plate_layout:
         assembly_depth: 12
         base_depth: 9
+        face_bottom_radius: 0
         face_depth: 3
         face_edge_radius: 1.5
         face_offset_y: 159
+        face_top_radius: 1.5
         fasteners:
         - - -60.0
           - -60.0
@@ -655,9 +657,11 @@ piece: pair
 plate_layout:
   assembly_depth: 12
   base_depth: 9
+  face_bottom_radius: 0
   face_depth: 3
   face_edge_radius: 1.5
   face_offset_y: 159
+  face_top_radius: 1.5
   fasteners:
   - - -60.0
     - -60.0
@@ -1249,7 +1253,41 @@ Print the combined file once to obtain one base and one face. Nominal and print-
 
 Use 100 M6 working nuts, 9 M3 underside nuts and the same number of M3 countersunk screws. Suggested screw length: 12 mm overall, including the countersunk head; check actual hardware engagement.
 
+<!-- oobb-print-projects:start -->
+### Print plates
+
+Bambu Lab P1S · 0.4 mm nozzle · PLA
+
+**[working.3mf](working.3mf)**
+
+| Plate | Design | Pieces | Print notes |
+| --- | --- | --- | --- |
+| 1 | M6 10 × 10 · basic · Base | 1 | Insert the working nuts; fit the face and secure with M3 hardware. |
+| 2 | M6 10 × 10 · basic · Face | 1 | Insert the working nuts; fit the face and secure with M3 hardware. |
+| 3 | M6 10 × 10 · basic · Pause print | 1 | Set a slicer pause after 9 mm, then insert the nuts before resuming. The file does not add the pause automatically. |
+
+[Plate details (YAML)](plates.yaml)
+<!-- oobb-print-projects:end -->
+
 ## Assembly
 
 Print both pieces flat with their bottoms on the bed. Seat the working nuts in the base's top hex pockets, place the face on top, and fasten it into M3 nuts inserted from underneath. The working nuts sit directly below the face, 3 mm below the assembled top surface. All nut primitives enable overhang geometry; clear any bridging before assembly. The 3 mm face has M3 countersunk attachment holes, with 1.7 mm nominal or 1.9 mm print-adjusted head recesses. Laser-cut faces need a separate countersinking operation. Physical print and fit testing remains necessary.
+
+[Hosted assembly viewer](https://oomlout.github.io/oomlout_oobb_part_plate_captive_nut_version_5/parts/oobb_part_plate_captive_nut_m6_basic_10_width_10_height_12_assembly_depth_pair_9_depth/assembly/assembly_instructions.html) · [Printable booklet](assembly/assembly_instructions.pdf)
+
+### 1. Place the printed base with its nut pockets facing up.
+
+[![Assembly step 1](assembly/thumbnails/step_01.png)](assembly/cards/step_01.png)
+
+### 2. Seat the working nuts in the top pockets and fit the M3 joining nuts from underneath.
+
+[![Assembly step 2](assembly/thumbnails/step_02.png)](assembly/cards/step_02.png)
+
+### 3. Align and place the printed face on the base.
+
+[![Assembly step 3](assembly/thumbnails/step_03.png)](assembly/cards/step_03.png)
+
+### 4. Fit 9 M3 × 12 mm countersunk screws and check engagement.
+
+[![Assembly step 4](assembly/thumbnails/step_04.png)](assembly/cards/step_04.png)
 <!-- oobb-presentation:end -->

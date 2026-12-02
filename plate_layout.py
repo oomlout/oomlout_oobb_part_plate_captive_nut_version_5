@@ -28,7 +28,7 @@ def fastening_axis(span, pitch):
     return [round(-span/2 + i*pitch, 6) for i in indices]
 
 
-def layout(width=3, height=3, radius_name="m6", variant="basic", **_):
+def layout(width=3, height=3, radius_name="m6", variant="basic", joining=True, **_):
     if any(type(n) is not int or n < 3 for n in (width, height)):
         raise ValueError("Plate width and height must be integer OOBB sizes of at least 3")
     if radius_name not in ("m3", "m6") or variant not in ("basic", "magnet_corner"):
@@ -64,12 +64,17 @@ def layout(width=3, height=3, radius_name="m6", variant="basic", **_):
         magnets = max(candidates, key=len)
     omitted = [p for p in grid if any(dist(p, m) < MAGNET_RADIUS + NUT_ENVELOPE[radius_name] + MIN_WALL
                                      for m in magnets)]
+    # Keep the established magnet packing; pause prints restore working nuts
+    # at M3 joining positions and omit all dedicated assembly hardware.
+    if not joining:
+        fasteners = []
     nuts = [p for p in grid if p not in omitted and p not in fasteners]
     return dict(width=width, height=height, width_mm=width*15-1, height_mm=height*15-1,
                 radius_name=radius_name, variant=variant, assembly_depth=depth,
                 base_depth=depth-FACE_DEPTH, face_depth=FACE_DEPTH, pitch=pitch,
                 face_offset_y=height*15-1+10, print_gap=10, magnet_floor=1,
                 magnet_pocket_depth=depth-FACE_DEPTH-1, face_edge_radius=1.5,
+                face_top_radius=1.5, face_bottom_radius=0,
                 grid=grid, holes=nuts, nuts=nuts, fasteners=fasteners,
                 magnets=magnets, omitted=omitted)
 
@@ -78,4 +83,5 @@ def describe_part(part):
     data = layout(**part["oobb_details"])
     return json.loads(json.dumps({key: data[key] for key in ("width_mm", "height_mm", "assembly_depth", "base_depth",
             "face_depth", "pitch", "holes", "nuts", "fasteners", "magnets", "omitted",
-            "face_offset_y", "print_gap", "magnet_floor", "magnet_pocket_depth", "face_edge_radius")}))
+            "face_offset_y", "print_gap", "magnet_floor", "magnet_pocket_depth", "face_edge_radius",
+            "face_top_radius", "face_bottom_radius")}))

@@ -21,8 +21,8 @@ the face is shifted along Y by the plate height plus 10 mm. Nominal and
 print-adjusted variants each contain the complete pair.
 
 OOBB primitives provide plates, holes, nuts and countersunk screws. Every nut
-uses `overhang=True`. A small inline SCAD module supplies the face's R1.5 rim
-rounding; the base retains unrounded top/bottom edges. Joining screws form a
+uses `overhang=True`. The shared OOBB rounded-rectangle primitive supplies the face's R1.5 top rim
+rounding and flat underside; the base retains unrounded top/bottom edges. Joining screws form a
 symmetric grid with intervals at most 75 mm, including the 10x10 centre.
 
 Magnets load from the working-nut side into diameter-10 mm blind pockets,

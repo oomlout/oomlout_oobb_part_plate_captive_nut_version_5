@@ -60,7 +60,7 @@ def main(part_filter=''):
                         probe((x+2.1,y),2.9,False,'countersunk head')
                         probe((x+2.1,y),0.5,True,'countersink lower land')
                 rim=(d['width_mm']/2-0.2,0)
-                probe(rim,0.1,name=='base','bottom rim treatment')
+                probe(rim,0.1,True,'flat bottom rim')
                 probe(rim,depth-0.1,name=='base','top rim treatment')
                 probe(rim,1.5,True,'outer mid-rim material')
                 actual=np.concatenate([solid.contains(np.array(points[i:i+64])) for i in range(0,len(points),64)])

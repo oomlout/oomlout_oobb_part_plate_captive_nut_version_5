@@ -1,5 +1,6 @@
 """Generate Markdown navigation and OOMP ID text files from active parts only."""
 import os
+import json
 from pathlib import Path
 import re
 import tempfile
@@ -58,7 +59,7 @@ def part_page(part, source, page, navigation):
              "", ORIGIN, ""]
     for name in ("3dpr_presentation.png", "3dpr.png", "initial_generated.png"):
         if (source / name).is_file():
-            lines += [f"![AI-generated CAD preview of {text(title)}]({link(source / name, page)})", ""]
+            lines += [f"[![AI-generated CAD preview of {text(title)}]({link(source / name, page)})]({link(source, page)}/)", ""]
             break
     downloads=[]
     for mode,label in (("3dpr","Print STL"),("true","Nominal STL")):
@@ -89,7 +90,7 @@ def part_page(part, source, page, navigation):
                 ("Working nuts", len(data["nuts"])), ("M3 face fasteners", len(data["fasteners"])),
                 ("10 x 3 mm magnets", len(data["magnets"])), ("Omitted grid positions", len(data["omitted"]))):
             lines.append(f"| {label} | {value} |")
-        lines += ["", "Base and face are included in this file. The face has 1.5 mm outer edge rounds; the base has unrounded top/bottom edges.", ""]
+        lines += ["", "Base and face are included in this file. The face has a 1.5 mm top outer edge round and a flat underside; the base has unrounded top/bottom edges.", ""]
     taxonomy = [str(part[f"taxonomy_{i}"]) for i in range(1, 16) if part.get(f"taxonomy_{i}")]
     lines += [f"| Taxonomy | {text(' / '.join(taxonomy))} |"]
     metadata = yaml.safe_dump(part, sort_keys=False, allow_unicode=True).rstrip()
@@ -107,11 +108,25 @@ def part_page(part, source, page, navigation):
         if data["magnets"]:
             lines += [f"Fit {len(data['magnets'])} magnets, nominal 10 mm diameter x 3 mm deep, from the nut side into the base pockets. The pocket floor is exactly 1 mm above the underside; pockets are 8 mm deep on M6 bases and 5 mm on M3 bases. "
                       "Check polarity before securing them. Pockets use nominal dimensions; trial-fit your magnets.", ""]
+    if (source / "reference/working-p1p-original.3mf").is_file():
+        lines += [f"[Original P1P print project]({link(source / 'reference', page)}/)", ""]
+    if (source / "working_pause_captive.3mf").is_file():
+        lines += [f"[Earlier pause-print project]({link(source / 'working_pause_captive.3mf', page)})", ""]
     lines += ["## Assembly", "", "Print both pieces flat with their bottoms on the bed. Seat the working nuts in the base's top hex pockets, "
               "place the face on top, and fasten it into M3 nuts inserted from underneath. "
               "The working nuts sit directly below the face, 3 mm below the assembled top surface. "
               "All nut primitives enable overhang geometry; clear any bridging before assembly. "
               "The 3 mm face has M3 countersunk attachment holes, with 1.7 mm nominal or 1.9 mm print-adjusted head recesses. Laser-cut faces need a separate countersinking operation. Physical print and fit testing remains necessary.", ""]
+    manifest=source / "assembly/assembly_manifest.json"
+    if manifest.is_file():
+        info=json.loads(manifest.read_bytes())
+        base=os.environ.get("OOBB_ASSEMBLY_VIEWER_BASE", "https://oomlout.github.io/oomlout_oobb_part_plate_captive_nut_version_5").rstrip("/")
+        viewer=f"[Hosted assembly viewer]({base}/parts/{quote(part_id,safe='')}/assembly/assembly_instructions.html) · " if base else ""
+        lines += [viewer+f"[Printable booklet]({link(source / 'assembly/assembly_instructions.pdf',page)})", ""]
+        for number,step in enumerate(info['steps'],1):
+            thumb=source/'assembly'/'thumbnails'/f'step_{number:02d}.png'
+            full=source/'assembly'/'cards'/f'step_{number:02d}.png'
+            lines += [f"### {number}. {text(step['action'])}", "", f"[![Assembly step {number}]({link(thumb,page)})]({link(full,page)})", ""]
     return "\n".join(lines)
 
 
@@ -158,6 +173,9 @@ def generate_navigation(folder="parts", sort=None):
         directories.update(relative.parents)
         pages[relative / "README.md"] = part_page(part, source, navigation / relative / "README.md", navigation)
         pages[relative / "oomp_id.txt"] = part.get("id", source.name) + "\n"
+        mesh=source/"3dpr.stl"
+        if not mesh.is_file():raise FileNotFoundError(f"Missing production STL: {mesh}")
+        pages[relative / "3dpr.stl"] = mesh.read_bytes()
         canonical = source / "README.md"
         canonical_pages[canonical] = generated_markdown(canonical, part_page(part, source, canonical, navigation))
     for relative in sorted(directories, key=str):
@@ -190,19 +208,19 @@ def generate_navigation(folder="parts", sort=None):
         if not preview.is_file():
             preview = source / "3dpr.png"
         if preview.is_file():
-            hero = [f"![AI-generated CAD preview of an OOBB plate]({link(preview, project / 'README.md')})", "",
+            hero = [f"[![AI-generated CAD preview of an OOBB plate]({link(preview, project / 'README.md')})]({link(source, project / 'README.md')}/)", "",
                     f"Representative plate: [{text(source.name)}]({link(source, project / 'README.md')}/).", ""]
             break
-    root_lines = ["# OOBB captive-nut plates", "", NOTICE, "", "## Summary", "",
+    root_lines = ["# OOBB captive-nut plates", "",
                   "Parametric two-piece OOBB plates with captive M6 or M3 nuts and removable faces. "
                   "Each file contains both pieces. The repository includes editable OpenSCAD sources, print-adjusted STL files and flat face DXFs.",
-                  "", ORIGIN, "", *hero, "## Details", "",
+                  "", "This is an entirely AI-generated coding project. The source code is largely unreadable by humans, but usable generated files are included. It is published so others can use their own AI tools to understand, modify and regenerate the design.", "", NOTICE, "", *hero, "## Details", "",
                   f"The current generated catalogue contains **{len(leaves)} {'part' if len(leaves) == 1 else 'parts'}**. "
                   f"[Browse OOBB navigation by size]({discovery_url}).", "",
                   "Run `python action_make_all.py` to rebuild the configured selection. "
                   "Run `python working_navigation.py` to refresh only documentation and navigation.", "",
                   "All printable meshes come from OpenSCAD. SolidCraft code is retained but is not used by the generation pipeline. "
-                  "Navigation contains Markdown and OOMP ID text files linking to the canonical files in `parts`.", "",
+                  "Navigation leaves contain byte-verified production STL copies beside their README and OOMP ID.", "",
                   "Run `python render_plates.py` to refresh the studio renders and documentation. "
                   "Unchanged meshes reuse their existing renders."]
     root_lines += ["", "Twelve one-line definitions in `working_oomp_populate.py` generate twelve combined base/face pairs. "
@@ -217,11 +235,20 @@ def generate_navigation(folder="parts", sort=None):
                    "There is at least 1 mm between pockets, neighbouring features and the outline. Conflicting working holes "
                    "and nuts are omitted from both pieces. Magnets load from the working-nut side; all pocket floors leave exactly 1 mm of material above the underside. Pocket depth is 8 mm for M6 and 5 mm for M3. "
                    "This is a deterministic corner packing, not a claim of globally optimal circle packing.", "", "## Parts", "",
-                   "Each printable file contains both pieces laid flat, separated by 10 mm along Y. The face has the previous 1.5 mm top/bottom rim rounds; the base retains square top/bottom edges. Both keep R5 plan corners. Each part page lists working nuts, M3 assembly hardware and magnets, "
-                   "and includes complete coordinates in the metadata.", "", "## Assembly", "",
+                   "The two-piece source STL contains both pieces laid flat, separated by 10 mm along Y. The alternate pause-print STL contains the assembled form and requires a manual slicer pause. The face has a 1.5 mm top rim round and a flat underside; the base retains square top/bottom edges. Both keep R5 plan corners. Each part page lists working nuts, M3 assembly hardware and magnets, "
+                   "and includes complete coordinates in the metadata. [Assembly and print build guide](BUILD_ASSEMBLY.md) · [Pause-print details](PAUSE_PRINT.md).", "", "## Assembly", "",
                    "Seat working nuts from above, cover with the 3 mm face and secure with M3 countersunk screws into underside nuts. "
                    "Use nominal 12 mm M3 screws for M6 assemblies or 10 mm for M3 assemblies; the latter protrude about 1 mm underneath. Check actual engagement. "
                    "Insert magnets from above before fitting the face and verify polarity before securing them. Trial-print a small pair to confirm fit.", ""]
+    guides=[]
+    for _, (source,part) in sorted(leaves.items(),key=lambda entry:str(entry[0])):
+        folder=source/'assembly'
+        if not (folder/'assembly_manifest.json').is_file():continue
+        identity=part['id'];title=part.get('name_proper',identity)
+        base=os.environ.get('OOBB_ASSEMBLY_VIEWER_BASE','https://oomlout.github.io/oomlout_oobb_part_plate_captive_nut_version_5').rstrip('/')
+        viewer=f"[Hosted viewer]({base}/parts/{quote(identity,safe='')}/assembly/assembly_instructions.html)" if base else 'Unavailable for this private repository'
+        guides.append(f"| [![{text(title)}]({link(folder/'thumbnail.png',project/'README.md')})]({link(source,project/'README.md')}/) | [{text(title)}]({link(source,project/'README.md')}/) | {viewer} | [PDF]({link(folder/'assembly_instructions.pdf',project/'README.md')}) |")
+    if guides:root_lines += ["", "| Preview | Plate | Assembly viewer | Booklet |", "| --- | --- | --- | --- |", *guides, ""]
     canonical_pages[project / "README.md"] = generated_markdown(project / "README.md", "\n".join(root_lines))
 
     # Stage all pages, then synchronize in place: Windows can keep the root
@@ -233,7 +260,8 @@ def generate_navigation(folder="parts", sort=None):
         for relative, content in pages.items():
             target = replacement / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(content, encoding="utf-8")
+            if isinstance(content,bytes):target.write_bytes(content)
+            else:target.write_text(content, encoding="utf-8")
         assert navigation.parent == project and stage.parent == project
         for target, content in canonical_pages.items():
             target.write_text(content, encoding="utf-8")
@@ -242,6 +270,7 @@ def generate_navigation(folder="parts", sort=None):
             target = navigation / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             os.replace(replacement / relative, target)
+            if isinstance(pages[relative],bytes) and target.read_bytes()!=pages[relative]:raise ValueError(f"Navigation mesh differs: {target}")
         for target in navigation.rglob("*"):
             if target.is_file() and target.relative_to(navigation) not in pages:
                 assert target.resolve().is_relative_to(navigation)
@@ -250,6 +279,12 @@ def generate_navigation(folder="parts", sort=None):
             if not any(target.iterdir()):
                 assert target.resolve().is_relative_to(navigation)
                 target.rmdir()
+    main_index=project/'output/main/plates.yaml'
+    if main_index.is_file():
+        import sys
+        sys.path.insert(0,str(project/'components/print_profiles'))
+        from print_project_readmes import update_print_links
+        update_print_links(project,[*project.glob('parts/*/plates.yaml'),main_index])
     result = {"parts": len(leaves), "navigation_files": len(pages),
               "navigation_bytes": sum(p.stat().st_size for p in navigation.rglob("*") if p.is_file())}
     print(f"Generated OOBB navigation: {result}")
