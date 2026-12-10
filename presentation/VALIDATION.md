@@ -1,5 +1,40 @@
 # Combined plate validation
 
+## Catalogue expansion on 2026-12-10
+
+The catalogue contains 44 designs across eleven footprints, two nut sizes and
+two variants. It includes 3x3, 5x5 through 13x13 and 15x7. Each design
+provides its pair as `3dpr.stl` and its one-piece print as `3dpr_pause.stl`.
+
+| Check | Result |
+| --- | --- |
+| Project tests | 45 passed |
+| Nominal and print-adjusted pair meshes | 88 files, 176 watertight pieces |
+| Pair probing | 101,256 checks and 176 source/mesh hashes |
+| One-piece pause meshes | 44 files with one physical solid each |
+| Pause probing | 57,808 checks and 88 source/mesh hashes |
+| Catalogue renders | 88 sheets from production geometry |
+| Assembly guides | 44 booklets with matching offline viewers and step images |
+| Navigation and documentation | 44 byte-identical STL copies, 276 pages and 2,629 local links checked |
+| Individual Bambu Studio projects | 44 archives and 112 sliced plates |
+| Individual pause commands | 22 after 6 mm and 22 after 9 mm, with no support toolpaths on pause plates |
+| Combined Bambu Studio collection | 13 archives and 112 sliced plates with the same 44 pauses |
+
+All 224 plates sliced without plate warnings. The individual and combined
+indexes record the results against the SHA-256 of each delivered 3MF.
+
+The pause STL retains the working nut seats and corner magnet cavities. The
+Bambu Studio pause plate adds a pause after the 6 mm layer for M3 and the 9 mm
+layer for M6. The pause-print object has support generation disabled to keep
+the insertion pockets clear. The 12x12 and 13x13 pair projects use separate
+base and face plates on the P1S.
+
+The assembly guide links point to the local offline viewers. A published
+GitHub Pages URL can be configured through `OOBB_ASSEMBLY_VIEWER_BASE`.
+The rebuilt designs have been checked digitally. Physical fit is untested.
+
+## Top-edge and screw-free revision on 2026-11-15
+
 Verified on 2026-11-15 after introducing top-only face rounding and screw-free pause prints.
 Twelve one-line definitions cover M3/M6, 3x3/10x10/15x7 and basic/magnet_corner.
 Each nominal and print-adjusted file contains both a base and countersunk face.

@@ -13,8 +13,8 @@ from working_scad import draw_plate
 class CaptivePlateTests(unittest.TestCase):
     def test_catalogue_and_matching_pieces(self):
         parts = catalogue()
-        self.assertEqual(len(ASSEMBLIES), 12)
-        self.assertEqual(len(parts), 12)
+        self.assertEqual(len(ASSEMBLIES), 44)
+        self.assertEqual(len(parts), 44)
         for assembly in ASSEMBLIES:
             d = layout(**assembly)
             self.assertEqual(d['width_mm'], assembly['width']*15-1)
@@ -33,6 +33,7 @@ class CaptivePlateTests(unittest.TestCase):
         for assembly in ASSEMBLIES:
             d = layout(**assembly)
             positions = d['fasteners']
+            self.assertEqual(set(positions), {(-x, -y) for x, y in positions})
             for coordinate in (0,1):
                 edge = max(p[1-coordinate] for p in positions)
                 values = sorted(p[coordinate] for p in positions if p[1-coordinate]==edge)

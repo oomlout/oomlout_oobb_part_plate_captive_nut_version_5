@@ -4,7 +4,7 @@ max_plates_per_file: 9
 total_plates: 2
 files:
 - file: working.3mf
-  sha256: 210cfff665d23f982e6b012eaf6414ce596635e5c4b93ff65137ad0f071ef3d7
+  sha256: 41fe416517f6e1f0b013f7d6f2e3507a3f73aaaf802baedbdc2caad5a93dc79c
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -26,15 +26,15 @@ files:
     part_id: oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth
     name: M6 3 × 3 · basic · Pause print
     source_stls:
-    - parts/oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth/3dpr_pause_print_at9mm.stl
+    - parts/oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth/3dpr_pause.stl
     source_sha256:
     - e71d1d488f0c99d312c92c648f3113019c2dde86bf9a26c70c9ecbe3f5f9259a
     objects:
     - name: Pause-print plate
       filament: 1
     printed_pieces: 1
-    notes: Set a slicer pause after 9 mm, then insert the nuts before resuming. The
-      file does not add the pause automatically.
+    notes: Bambu Studio pauses after 9 mm. Insert the nuts before resuming.
+    pause_after_mm: 9
 print_setup:
   printer: Bambu Lab P1S
   nozzle_diameter_mm: 0.4
@@ -58,20 +58,23 @@ template: source_file/print_profiles/default.3mf
 template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
 slice_validation:
 - file: working.3mf
-  sha256: 210cfff665d23f982e6b012eaf6414ce596635e5c4b93ff65137ad0f071ef3d7
-  slicer: Bambu Studio 02.09.02.62
+  sha256: 41fe416517f6e1f0b013f7d6f2e3507a3f73aaaf802baedbdc2caad5a93dc79c
+  slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
     objects: 2
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 1636014
+    gcode_bytes: 1636069
     warnings: ''
+    pause_after_mm: []
   - plate: 2
     objects: 1
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 1386012
+    gcode_bytes: 1386035
     warnings: ''
+    pause_after_mm:
+    - 9.0

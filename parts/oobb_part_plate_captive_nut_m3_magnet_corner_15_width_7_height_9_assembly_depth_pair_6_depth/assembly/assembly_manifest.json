@@ -144,7 +144,7 @@
       "224 \u00d7 104 mm; 9 mm assembled thickness.",
       "Two-piece assembly uses 333 M3 working nuts and 12 M3 joining nuts and screws.",
       "Fit 12 nominal 10 \u00d7 3 mm magnets; verify their polarity.",
-      "The alternate one-piece print requires a slicer pause before the layer above the marked height.",
+      "The one-piece Bambu Studio plate pauses after the base. Set the same height manually if slicing the STL.",
       "Physical print and hardware fit have not been verified.",
       "AI-generated CAD images and instructions. Errors possible."
     ],

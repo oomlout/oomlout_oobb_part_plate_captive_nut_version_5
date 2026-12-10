@@ -111,7 +111,7 @@ def prepare(part_filter=""):
         for key in parts:job(raw/('part_'+key+'.png'),[inst(sources[key],'teal' if key in ('base','face') else 'steel')])
         details=[f"{d['width_mm']} × {d['height_mm']} mm; {d['assembly_depth']} mm assembled thickness.",
                  f"Two-piece assembly uses {len(d['nuts'])} {d['radius_name'].upper()} working nuts and {len(d['fasteners'])} M3 joining nuts and screws.",
-                 'The alternate one-piece print requires a slicer pause before the layer above the marked height.',
+                 'The one-piece Bambu Studio plate pauses after the base. Set the same height manually if slicing the STL.',
                  'Physical print and hardware fit have not been verified.',NOTICE]
         if d['magnets']:details.insert(2,f"Fit {len(d['magnets'])} nominal 10 × 3 mm magnets; verify their polarity.")
         book=dict(cover_title='Captive-nut plate',cover_subtitle=f"{d['radius_name'].upper()} / {d['width']} × {d['height']} / {part['variant'].replace('_',' ')}",
@@ -133,11 +133,36 @@ def main(**kwargs):
     hashfile=CACHE/'render_hashes.json'
     previous=json.loads(hashfile.read_bytes()) if hashfile.exists() else {}
     worker_hash=hashlib.sha256((TOOLS/'render.py').read_bytes()).hexdigest()
-    def signature(job):
-        sources=[hashlib.sha256(Path(item[0]).read_bytes()).hexdigest() for item in job['objects']]
-        return hashlib.sha256((worker_hash+json.dumps(job,sort_keys=True)+json.dumps(sources)).encode()).hexdigest()
-    hashes={job['target']:signature(job) for job in jobs}
-    pending=[job for job in jobs if previous.get(job['target'])!=hashes[job['target']] or not Path(job['target']).is_file()]
+    source_hashes = {}
+    hashes = {}
+    render_groups = {}
+    for job in jobs:
+        sources = []
+        for path, *_ in job['objects']:
+            if path not in source_hashes:
+                source_hashes[path] = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+            sources.append(source_hashes[path])
+        hashes[job['target']] = hashlib.sha256(
+            (worker_hash + json.dumps(job, sort_keys=True) + json.dumps(sources)).encode()
+        ).hexdigest()
+        scene = (tuple(job['eye']), job['size'], tuple(
+            (digest, role, tuple(position), tuple(angles))
+            for digest, (_, role, position, angles) in zip(sources, job['objects'], strict=True)
+        ))
+        render_groups.setdefault(scene, []).append(job)
+    pending = []
+    copies = []
+    for group in render_groups.values():
+        cached = [job for job in group if previous.get(job['target']) == hashes[job['target']]
+                  and Path(job['target']).is_file()]
+        if cached:
+            representative = cached[0]
+        else:
+            representative = group[0]
+            pending.append(representative)
+        copies.extend((representative['target'], job['target']) for job in group
+                      if job != representative and job not in cached)
+    print(f'Rendering {len(pending)} assembly views and reusing {len(copies)} identical views', flush=True)
     def run(batch):
         selected=pending[batch::2]
         if not selected:return
@@ -145,6 +170,8 @@ def main(**kwargs):
         with (CACHE/f'blender_{batch}.log').open('w') as log:
             subprocess.run([executable,'--background','--python-exit-code','1','--python',str(TOOLS/'render.py'),'--',str(jobfile)],stdout=log,stderr=subprocess.STDOUT,check=True)
     with ThreadPoolExecutor(max_workers=2) as pool:list(pool.map(run,range(2)))
+    for source, target in copies:
+        shutil.copyfile(source, target)
     if kwargs.get('filter'):previous.update(hashes);hashes=previous
     hashfile.write_text(json.dumps(hashes,indent=2),encoding='utf-8')
     for output,data in books:

@@ -42,11 +42,11 @@ class PausePrintTests(unittest.TestCase):
             part=catalogue()[0]
             with patch('pause_print.assembled_source',return_value='cube(1);'), patch('render_plates.mesh_source') as mesh:
                 pause_print.export(part,folder)
-                target=folder/(pause_print.filename(part)+'.scad')
+                target=folder/'3dpr_pause.scad'
                 before=target.stat().st_mtime_ns
                 pause_print.export(part,folder)
                 self.assertEqual(target.stat().st_mtime_ns,before)
-                self.assertEqual(mesh.call_args.args[2],'3dpr_pause_print_at9mm')
+                self.assertEqual(mesh.call_args.args[2],'3dpr_pause')
             for name,data in originals.items(): self.assertEqual((folder/name).read_bytes(),data)
 
     def test_invalid_piece_is_rejected(self):

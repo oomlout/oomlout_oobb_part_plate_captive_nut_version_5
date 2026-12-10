@@ -21,6 +21,8 @@ def fastening_axis(span, pitch):
     """Symmetric, near-equal grid intervals, never more than 75 mm apart."""
     steps = round(span / pitch)
     divisions = ceil(span / 75)
+    if steps % 2 and divisions % 2 == 0:
+        divisions += 1
     # Round symmetric halves together; do not drift off the nut/hole grid.
     indices = [round(i * steps / divisions) for i in range(divisions + 1)]
     for i in range((divisions + 1)//2):

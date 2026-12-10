@@ -4,7 +4,7 @@ max_plates_per_file: 9
 total_plates: 3
 files:
 - file: working.3mf
-  sha256: e39f8237ad6b0ca82bdae1f460689871d12187248f1ba0d8684d5a112da5b16c
+  sha256: d0cfcea6c4a31fbfc29f6db79316d6e20ece2b0945585b9700c852f7fb750e5a
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -39,15 +39,15 @@ files:
     part_id: oobb_part_plate_captive_nut_m3_magnet_corner_10_width_10_height_9_assembly_depth_pair_6_depth
     name: M3 10 × 10 · magnet corner · Pause print
     source_stls:
-    - parts/oobb_part_plate_captive_nut_m3_magnet_corner_10_width_10_height_9_assembly_depth_pair_6_depth/3dpr_pause_print_at6mm.stl
+    - parts/oobb_part_plate_captive_nut_m3_magnet_corner_10_width_10_height_9_assembly_depth_pair_6_depth/3dpr_pause.stl
     source_sha256:
-    - c02c933177767e588998948a2ff7f82b504f0bfc4f7528df7218df6a52e14a44
+    - b7f8e310cce59dffd1ff3a76d191cd21b0881bb1539076f7e16c073f19524d8e
     objects:
     - name: Pause-print plate
       filament: 1
     printed_pieces: 1
-    notes: Set a slicer pause after 6 mm, then insert the nuts and magnets before
-      resuming. The file does not add the pause automatically.
+    notes: Bambu Studio pauses after 6 mm. Insert the nuts and magnets before resuming.
+    pause_after_mm: 6
 print_setup:
   printer: Bambu Lab P1S
   nozzle_diameter_mm: 0.4
@@ -71,27 +71,31 @@ template: source_file/print_profiles/default.3mf
 template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
 slice_validation:
 - file: working.3mf
-  sha256: e39f8237ad6b0ca82bdae1f460689871d12187248f1ba0d8684d5a112da5b16c
-  slicer: Bambu Studio 02.09.02.62
+  sha256: d0cfcea6c4a31fbfc29f6db79316d6e20ece2b0945585b9700c852f7fb750e5a
+  slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
     objects: 1
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 14786096
+    gcode_bytes: 14788488
     warnings: ''
+    pause_after_mm: []
   - plate: 2
     objects: 1
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 6007580
+    gcode_bytes: 6007382
     warnings: ''
+    pause_after_mm: []
   - plate: 3
     objects: 1
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 22985777
+    gcode_bytes: 22980576
     warnings: ''
+    pause_after_mm:
+    - 6.0

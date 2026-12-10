@@ -1,7 +1,7 @@
 # OpenSCAD generation; retained SolidCraft code
 
-SolidCraft is no longer part of this project's generation pipeline. All twelve
-assembly definitions explicitly set `run_scad: true` and `run_solidcraft: false`.
+SolidCraft is no longer part of this project's generation pipeline. The assembly
+definitions explicitly set `run_scad: true` and `run_solidcraft: false`.
 `working.run` does not invoke the native backend, even with a stale native flag.
 `action_make_all.py` produces self-contained OpenSCAD, binary STL, preview PNG,
 face DXF, Blender presentation sheets and Markdown navigation.
@@ -14,7 +14,7 @@ recipe; it is not a supported output of the current project.
 
 ## Definitions and geometry
 
-Twelve one-line `plate(...)` definitions in `working_oomp_populate.py` expand to
+The one-line `plate(...)` definitions in `working_oomp_populate.py` expand to
 one catalogue record each. `working_oomp.py` records layout coordinates and
 `working_scad.py` draws the base and face into the same file. Both sit on Z=0;
 the face is shifted along Y by the plate height plus 10 mm. Nominal and

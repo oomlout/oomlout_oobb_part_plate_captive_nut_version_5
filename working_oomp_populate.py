@@ -7,20 +7,51 @@ def plate(width, height, radius_name, variant="basic"):
     return dict(width=width, height=height, radius_name=radius_name, variant=variant)
 
 
-ASSEMBLIES = [
-    plate(3, 3, "m6", "basic"),
-    plate(10, 10, "m6", "basic"),
-    plate(3, 3, "m3", "basic"),
-    plate(10, 10, "m3", "basic"),
-    plate(3, 3, "m6", "magnet_corner"),
-    plate(10, 10, "m6", "magnet_corner"),
-    plate(3, 3, "m3", "magnet_corner"),
-    plate(10, 10, "m3", "magnet_corner"),
-    plate(15, 7, "m6", "basic"),
-    plate(15, 7, "m3", "basic"),
-    plate(15, 7, "m6", "magnet_corner"),
-    plate(15, 7, "m3", "magnet_corner"),
-]
+ASSEMBLIES = []
+ASSEMBLIES.append(plate(3, 3, "m6", "basic"))
+ASSEMBLIES.append(plate(3, 3, "m6", "magnet_corner"))
+ASSEMBLIES.append(plate(3, 3, "m3", "basic"))
+ASSEMBLIES.append(plate(3, 3, "m3", "magnet_corner"))
+ASSEMBLIES.append(plate(5, 5, "m6", "basic"))
+ASSEMBLIES.append(plate(5, 5, "m6", "magnet_corner"))
+ASSEMBLIES.append(plate(5, 5, "m3", "basic"))
+ASSEMBLIES.append(plate(5, 5, "m3", "magnet_corner"))
+ASSEMBLIES.append(plate(6, 6, "m6", "basic"))
+ASSEMBLIES.append(plate(6, 6, "m6", "magnet_corner"))
+ASSEMBLIES.append(plate(6, 6, "m3", "basic"))
+ASSEMBLIES.append(plate(6, 6, "m3", "magnet_corner"))
+ASSEMBLIES.append(plate(7, 7, "m6", "basic"))
+ASSEMBLIES.append(plate(7, 7, "m6", "magnet_corner"))
+ASSEMBLIES.append(plate(7, 7, "m3", "basic"))
+ASSEMBLIES.append(plate(7, 7, "m3", "magnet_corner"))
+ASSEMBLIES.append(plate(8, 8, "m6", "basic"))
+ASSEMBLIES.append(plate(8, 8, "m6", "magnet_corner"))
+ASSEMBLIES.append(plate(8, 8, "m3", "basic"))
+ASSEMBLIES.append(plate(8, 8, "m3", "magnet_corner"))
+ASSEMBLIES.append(plate(9, 9, "m6", "basic"))
+ASSEMBLIES.append(plate(9, 9, "m6", "magnet_corner"))
+ASSEMBLIES.append(plate(9, 9, "m3", "basic"))
+ASSEMBLIES.append(plate(9, 9, "m3", "magnet_corner"))
+ASSEMBLIES.append(plate(10, 10, "m6", "basic"))
+ASSEMBLIES.append(plate(10, 10, "m6", "magnet_corner"))
+ASSEMBLIES.append(plate(10, 10, "m3", "basic"))
+ASSEMBLIES.append(plate(10, 10, "m3", "magnet_corner"))
+ASSEMBLIES.append(plate(11, 11, "m6", "basic"))
+ASSEMBLIES.append(plate(11, 11, "m6", "magnet_corner"))
+ASSEMBLIES.append(plate(11, 11, "m3", "basic"))
+ASSEMBLIES.append(plate(11, 11, "m3", "magnet_corner"))
+ASSEMBLIES.append(plate(12, 12, "m6", "basic"))
+ASSEMBLIES.append(plate(12, 12, "m6", "magnet_corner"))
+ASSEMBLIES.append(plate(12, 12, "m3", "basic"))
+ASSEMBLIES.append(plate(12, 12, "m3", "magnet_corner"))
+ASSEMBLIES.append(plate(13, 13, "m6", "basic"))
+ASSEMBLIES.append(plate(13, 13, "m6", "magnet_corner"))
+ASSEMBLIES.append(plate(13, 13, "m3", "basic"))
+ASSEMBLIES.append(plate(13, 13, "m3", "magnet_corner"))
+ASSEMBLIES.append(plate(15, 7, "m6", "basic"))
+ASSEMBLIES.append(plate(15, 7, "m6", "magnet_corner"))
+ASSEMBLIES.append(plate(15, 7, "m3", "basic"))
+ASSEMBLIES.append(plate(15, 7, "m3", "magnet_corner"))
 
 
 def apply_taxonomy(option):

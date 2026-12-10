@@ -1,17 +1,17 @@
 <!-- oobb-presentation:start -->
-# Oobb Part Plate Captive Nut M6 Magnet Corner 10 Width 10 Height 12 Assembly Depth Pair 9 Depth
+# M6 10 × 10 captive-nut plate (magnet corner)
 
-AI-generated images and instructions. Errors possible.
+AI-generated CAD images and instructions. Errors possible.
 
 ## Summary
 
 A removable-face OOBB captive-nut plate. The base holds the working nuts and underside M3 fastening nuts; a separate 3 mm face retains the working nuts. Both pieces are laid out together in each editable OpenSCAD file and printable STL, with a 10 mm gap.
 
-This is an entirely AI-generated coding project. The generated outputs are included and usually work, but the main purpose of publishing it is to give others a starting point for modifying the project with their own AI tools.
+This is an entirely AI-generated coding project. The source code is largely unreadable by humans, but usable generated files are included. It is published so others can use their own AI tools to understand, modify and regenerate the design.
 
-[![AI-generated CAD preview of Oobb Part Plate Captive Nut M6 Magnet Corner 10 Width 10 Height 12 Assembly Depth Pair 9 Depth](3dpr_presentation.png)](./)
+[![AI-generated CAD preview of M6 10 × 10 captive-nut plate (magnet corner)](3dpr_presentation.png)](./)
 
-[Print STL](3dpr.stl) | [Nominal STL](true.stl) | [OpenSCAD source](3dpr.scad)
+[Two-piece STL](3dpr.stl) | [One-piece STL](3dpr_pause.stl) | [Nominal STL](true.stl) | [OpenSCAD source](3dpr.scad)
 
 ## Details
 
@@ -38,7 +38,9 @@ This is an entirely AI-generated coding project. The generated outputs are inclu
 | 10 x 3 mm magnets | 4 |
 | Omitted grid positions | 4 |
 
-Base and face are included in this file. The face has a 1.5 mm top outer edge round and a flat underside; the base has unrounded top/bottom edges.
+The face has a 1.5 mm top edge round and a flat underside.
+
+The one-piece print takes 96 M6 nuts. Insert the nuts and magnets at the pause after 9 mm. Use the pause plate in the Bambu Studio project or set that height when slicing the STL.
 
 | Taxonomy | oobb / part / plate / captive_nut_m6_magnet_corner / 10_width / 10_height / 12_assembly_depth / pair / 9_depth |
 
@@ -159,6 +161,7 @@ oobb_details:
   width: 10
 oobb_name: captive_nut_m6_magnet_corner
 oomlout_ai_roboclick_1:
+  action_name: step_0_jinja_template_label_oomp.svg
   actions:
   - command: text_jinja_template
     convert_to_pdf: false
@@ -1266,7 +1269,7 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 | --- | --- | --- | --- |
 | 1 | M6 10 × 10 · magnet corner · Base | 1 | Insert the working nuts; fit the face and secure with M3 hardware. Insert magnets with matching polarity before closing. |
 | 2 | M6 10 × 10 · magnet corner · Face | 1 | Insert the working nuts; fit the face and secure with M3 hardware. Insert magnets with matching polarity before closing. |
-| 3 | M6 10 × 10 · magnet corner · Pause print | 1 | Set a slicer pause after 9 mm, then insert the nuts and magnets before resuming. The file does not add the pause automatically. |
+| 3 | M6 10 × 10 · magnet corner · Pause print | 1 | Bambu Studio pauses after 9 mm. Insert the nuts and magnets before resuming. |
 
 [Plate details (YAML)](plates.yaml)
 <!-- oobb-print-projects:end -->
@@ -1275,7 +1278,7 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 Print both pieces flat with their bottoms on the bed. Seat the working nuts in the base's top hex pockets, place the face on top, and fasten it into M3 nuts inserted from underneath. The working nuts sit directly below the face, 3 mm below the assembled top surface. All nut primitives enable overhang geometry; clear any bridging before assembly. The 3 mm face has M3 countersunk attachment holes, with 1.7 mm nominal or 1.9 mm print-adjusted head recesses. Laser-cut faces need a separate countersinking operation. Physical print and fit testing remains necessary.
 
-[Hosted assembly viewer](https://oomlout.github.io/oomlout_oobb_part_plate_captive_nut_version_5/parts/oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth/assembly/assembly_instructions.html) · [Printable booklet](assembly/assembly_instructions.pdf)
+[Offline assembly viewer](assembly/assembly_instructions.html) · [Printable booklet](assembly/assembly_instructions.pdf)
 
 ### 1. Place the printed base with its nut pockets facing up.
 

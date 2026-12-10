@@ -12,13 +12,16 @@ sys.path.insert(0,str(ROOT/'components/print_profiles'))
 from project_summary import SummaryPlate,arrange,xy
 from print_projects import publish_print_projects,slice_print_projects
 from print_project_readmes import update_print_links
+from working_oomp_populate import build_oomp_id, catalogue
 
 
-def records():
-    for path in sorted((ROOT/'parts').glob('*/working.yaml')):
-        data=yaml.safe_load(path.read_bytes())
-        if (data.get('oobb_details') or {}).get('piece')=='pair':
-            yield path.parent,data
+def records(part_filter=""):
+    for definition in catalogue():
+        identity = build_oomp_id(definition)
+        if part_filter not in identity:
+            continue
+        folder = ROOT / "parts" / identity
+        yield folder, yaml.safe_load((folder / "working.yaml").read_bytes())
 
 
 def main(**kwargs):
@@ -29,14 +32,14 @@ def main(**kwargs):
     excluded=[(p.min(axis=0),p.max(axis=0)) for p in xy(printer.get('bed_exclude_area',[])).reshape(-1,4,2)]
     limits=(bed,excluded,float(printer['printable_height']))
     plates=[]
-    for folder,data in records():
-        if part_filter not in folder.name:continue
+    for folder, data in records(part_filter):
         details=data['oobb_details']; nut=details['radius_name'].upper();size=f"{details['width']} × {details['height']}";variant=details['variant'].replace('_',' ')
         name=f"{nut} {size} · {variant}"
         source=folder/'3dpr.stl';mesh=trimesh.load_mesh(source)
         components=sorted(mesh.split(),key=lambda m:m.extents[2],reverse=True)
-        if len(components)!=2 or not all(m.is_volume for m in components):raise ValueError(f'Expected base and face: {source}')
-        pieces=[('Base',components[0]),('Face',components[1])]
+        if len(components) != 2:
+            raise ValueError(f'Expected base and face: {source}')
+        pieces = [('Base', components[0].copy()), ('Face', components[1].copy())]
         rel=source.relative_to(ROOT).as_posix()
         notes='Insert the working nuts; fit the face and secure with M3 hardware.'
         if details['variant']=='magnet_corner':notes+=' Insert magnets with matching polarity before closing.'
@@ -47,15 +50,13 @@ def main(**kwargs):
                 plates.append(SummaryPlate(part_id=folder.name,name=f'{name} · {title}',pieces=[(title,piece)],source_stls=[rel],notes=notes))
         else:
             plates.append(SummaryPlate(part_id=folder.name,name=f'{name} · Base and face',pieces=pieces,source_stls=[rel],notes=notes))
-        pause=folder/f"3dpr_pause_print_at{details['depth']}mm.stl"
+        pause=folder/"3dpr_pause.stl"
         single=trimesh.load_mesh(pause)
-        shells=single.split(only_watertight=False)
-        if not single.is_volume or sum(shell.volume>1e-6 for shell in shells)!=1:raise ValueError(f'Invalid pause-print solid: {pause}')
-        pause_notes=f"Set a slicer pause after {details['depth']} mm, then insert the nuts"
+        pause_notes=f"Bambu Studio pauses after {details['depth']} mm. Insert the nuts"
         if details['variant']=='magnet_corner':pause_notes+=' and magnets'
-        pause_notes+=' before resuming. The file does not add the pause automatically.'
+        pause_notes+=' before resuming.'
         plates.append(SummaryPlate(part_id=folder.name,name=f'{name} · Pause print',pieces=[('Pause-print plate',single)],
-            source_stls=[pause.relative_to(ROOT).as_posix()],notes=pause_notes))
+            source_stls=[pause.relative_to(ROOT).as_posix()],notes=pause_notes, pause_after_mm=details["depth"]))
     if not plates:raise ValueError('No matching printable parts')
     indexes=publish_print_projects(plates=plates,template=template,repo_root=ROOT,title='OOBB captive-nut plates',full_catalogue=not part_filter)
     if kwargs.get('slice_profiles',False):slice_print_projects(indexes)

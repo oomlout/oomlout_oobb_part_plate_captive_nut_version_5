@@ -1,5 +1,7 @@
 """Additional assembled, pause-to-insert-nuts format; existing exports are read-only."""
+import filecmp
 from pathlib import Path
+import shutil
 from threading import RLock
 
 _SOURCE_LOCK = RLock()
@@ -47,8 +49,17 @@ def export(part, folder):
 
     folder = Path(folder)
     source = assembled_source(part)
-    stem = filename(part)
+    stem = "3dpr_pause"
     target = folder / f"{stem}.scad"
     if not target.exists() or target.read_text(encoding="utf-8") != source:
         target.write_text(source, encoding="utf-8")
-    return mesh_source(part, folder, stem)
+    mesh = mesh_source(part, folder, stem)
+    # Keep the existing height-labelled downloads in sync during migration.
+    legacy = filename(part)
+    if (folder / f"{legacy}.stl").exists():
+        for suffix in (".scad", ".stl"):
+            original, alias = folder / f"{stem}{suffix}", folder / f"{legacy}{suffix}"
+            if not alias.exists() or not filecmp.cmp(original, alias, shallow=False):
+                shutil.copyfile(original, alias)
+        mesh_source(part, folder, legacy)
+    return mesh

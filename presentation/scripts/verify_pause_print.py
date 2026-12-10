@@ -10,7 +10,6 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from pause_print import filename
 from plate_layout import layout
 
 
@@ -22,7 +21,7 @@ def main(part_filter=""):
         part = yaml.safe_load(metadata.read_text(encoding='utf-8'))
         d = layout(**part['oobb_details'], joining=False)
         original = layout(**part['oobb_details'])
-        stem = filename(part)
+        stem = "3dpr_pause"
         mesh = trimesh.load_mesh(metadata.parent / f'{stem}.stl')
         assert mesh.is_watertight and mesh.is_winding_consistent
         # Closed internal voids can have their own inward-facing mesh shells.

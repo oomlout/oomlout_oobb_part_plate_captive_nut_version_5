@@ -3,7 +3,7 @@
   "scad": "3dpr_pause_print_at9mm.scad",
   "stl": "3dpr_pause_print_at9mm.stl",
   "scad_sha256": "659ce5daca014dcde1caf9f9edff9fe0625c17c11324cffb4aafb7723ee5c68d",
-  "stl_sha256": "042635bc6f44d843f2dc0cdae1551d7cc0990c32b6e32c5f57348570ee1322eb",
+  "stl_sha256": "3017f1f5a6f4d3bea5f20a21822af1e1613af85476c78af37b21e6dd73916bc8",
   "export_format": "binary STL",
   "geometry_engine": "Manifold"
 }

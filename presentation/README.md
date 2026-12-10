@@ -1,15 +1,16 @@
 # Combined captive-nut plate presentation
 
-`python action_make_all.py` populates the twelve one-line definitions, materializes
+`python action_make_all.py` populates the 44 printable designs, materializes
 OOMP metadata, generates OpenSCAD sources/STLs/previews and flat face DXFs, then
 renders and documents the catalogue. SolidCraft is disabled throughout this path.
 Its source code and configuration remain for reference; generated native CAD,
 STEP, previews and native build caches have been removed.
 
 Each nominal/print-adjusted SCAD and STL contains both the base and countersunk
-3 mm face laid flat, with a 10 mm Y gap. The 3x3, 10x10 and 15x7 assemblies are
-44x44, 149x149 and 224x104 mm. Their combined printing footprints are 44x98,
-149x308 and 224x218 mm. Split/rearrange the two shells in a slicer if needed.
+3 mm face laid flat, with a 10 mm Y gap. The footprint of each piece is 15 mm
+per OOBB unit minus 1 mm per axis. The assembled 12x12 and 13x13 plates measure
+179x179 mm and 194x194 mm. The P1S print projects supply separate base and face
+plates whenever the pair exceeds the bed.
 
 The face uses a 1.5 mm top outer edge round and a flat underside, while the base's top/bottom edges remain
 unrounded. Both retain R5 plan corners. Magnet pockets open beside the working
@@ -17,7 +18,7 @@ nuts and end 1 mm above the bottom. The 10x10 joining grid includes its centre.
 All nut cutters retain OOBB overhangs. DXFs provide flat face profiles and pilot
 holes; edge rounding and countersinking require subsequent machining.
 
-`python render_plates.py` refreshes 24 presentation sheets (72 views) directly
+`python render_plates.py` refreshes 88 presentation sheets (264 views) directly
 from the OpenSCAD meshes. The inherited Blender studio uses satin teal PLA,
 orthographic cameras and a warm white background. Each 1600x1000 sheet includes
 angled, top and underside views of both pieces and their measured footprint.
@@ -33,6 +34,7 @@ Windows install directory; `BLENDER_EXE` or `--blender` can override it.
 python -m unittest discover -s tests
 python presentation/scripts/verify_geometry.py
 python presentation/scripts/verify_plates.py
+python presentation/scripts/verify_pause_print.py
 ```
 
 The geometry audit requires two separate watertight shells per mesh and probes
@@ -43,7 +45,8 @@ See [the validation record](VALIDATION.md). Physical hardware fit is untested.
 
 The additional pause-print files omit all joining screws, countersinks and
 underside joining-nut pockets. M3 joining positions return to the working nut
-grid. Their filenames retain the 6 mm (M3) / 9 mm (M6) pause heights. See
+grid. Each design publishes `3dpr_pause.stl`. The Bambu Studio pause plate
+stops after 6 mm (M3) or 9 mm (M6), as checked in sliced G-code. See
 [the pause-print guide](../PAUSE_PRINT.md).
 
 The shared OOBB `oobb_rounded_rectangle_rounded` primitive now accepts optional
