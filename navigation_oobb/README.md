@@ -2,4 +2,4 @@
 
 [Canonical parts](../parts/)
 
-- [oobb](oobb/)
+- [oobb](oobb/part/plate/)

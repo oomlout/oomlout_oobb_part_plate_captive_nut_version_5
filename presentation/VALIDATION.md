@@ -1,5 +1,42 @@
 # Combined plate validation
 
+## Variety B and modular catalogue on 2026-12-26
+
+The 22 new designs add four plain M6 mounting holes to each of the eleven
+footprints on both grids. The holes run through the base and face and stay
+open on the one-piece print. No magnets or captive nuts go in those holes.
+The 44 basic and magnet-corner designs retain their previous nominal,
+two-piece and pause STL files byte for byte.
+
+| Check | Result |
+| --- | --- |
+| Project, helper and web tests | 107 passed, one unused helper template skipped |
+| Variety B nominal and print-adjusted pairs | 44 meshes, 88 watertight pieces, 52,292 probes and 88 file hashes |
+| Variety B pause prints | 22 single solids, 29,940 probes and 44 file hashes |
+| Standalone OpenSCAD exports | 132 bases and faces matched their pair by volume, bounds and bed height |
+| Catalogue images | 132 presentation sheets, 396 views and 264 source and image hashes |
+| Assembly | 66 booklets and offline viewers with indexed links to all 132 pieces |
+| Navigation and documentation | 66 matching STL copies, 610 README files and 7,379 local links checked |
+| Individual P1S projects | 66 archives with 168 plates and 198 objects |
+| Combined P1S collection | 19 archives with the same 168 plates and 198 objects |
+| Slicer checks | 336 plate records with no warnings, 66 pauses after 6 mm and 66 after 9 mm across both sets |
+
+Each archive's SHA-256 matches its recorded slice check. The 44 unchanged
+individual archives retain their earlier checks. The 22 new individual
+archives and the 19 combined volumes were sliced for this release. The
+pause commands in the sliced output match the scheduled heights. For a
+standalone STL, set the pause in the slicer as described in the
+[insertion guide](../PAUSE_PRINT.md).
+
+The catalogue and the M6 7 × 7 variety B README loaded at widths of 390
+and 1100 pixels. The offline viewer for that design passed keyboard
+navigation, image, zoom and piece-link checks at both widths. Public
+short-link redirects have not been verified online.
+
+The [workshop scene](../source_file/image_main/working.blend) uses the
+production M6 7 × 7 variety B mesh. The clamps, fasteners and bench show
+an example setup. Physical fit and load capacity remain untested.
+
 ## Catalogue expansion on 2026-12-10
 
 The catalogue contains 44 designs across eleven footprints, two nut sizes and

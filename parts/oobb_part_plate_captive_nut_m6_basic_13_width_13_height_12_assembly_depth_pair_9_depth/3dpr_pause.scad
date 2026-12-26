@@ -1,5 +1,5 @@
 // Finish the base through Z=9 mm; pause before the first layer above it.
-// Insert the working nuts and magnets, then resume. Set the pause in your slicer.
+// Insert the working nuts, then resume. Set the pause in your slicer.
 // One-piece version: no joining screws, countersinks or underside joining-nut pockets.
 $fn = 100;
 

@@ -1,30 +1,10 @@
-default_family: generic
-
+default_family: plate
 families:
-  generic:
-    label: Hole cover entry
-    description: Record a manual hole cover option.
-    defaults:
-      type_name: hole_cover
+  plate:
+    label: Captive-nut plate
+    description: Create a source definition for a complete base and face.
     fields:
-      - name: diameter
-        label: Diameter
-        input_type: number
-        required: true
-        default: 40
-        placeholder: 40
-        help_text: Outer diameter in mm.
-      - name: depth
-        label: Depth
-        input_type: number
-        required: true
-        default: 15
-        placeholder: 15
-        help_text: Depth in mm.
-      - name: hole_top_diameter
-        label: Hole Top Diameter
-        input_type: number
-        required: true
-        default: 30
-        placeholder: 30
-        help_text: Top hole diameter in mm.
+      - {name: width, label: Width in OOBB units, input_type: number, required: true, default: 4}
+      - {name: height, label: Height in OOBB units, input_type: number, required: true, default: 4}
+      - {name: radius_name, label: Working nut, input_type: text, required: true, default: m6, help_text: M3 or M6}
+      - {name: variant, label: Variant, input_type: text, required: true, default: variety_b, help_text: "basic, magnet_corner or variety_b"}

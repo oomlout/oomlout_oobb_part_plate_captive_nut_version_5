@@ -4,21 +4,23 @@ AI-generated CAD images and instructions. Errors possible.
 
 ## Summary
 
-A removable-face OOBB captive-nut plate. The base holds the working nuts and underside M3 fastening nuts; a separate 3 mm face retains the working nuts. Both pieces are laid out together in each editable OpenSCAD file and printable STL, with a 10 mm gap.
+The base holds working nuts on top and M3 fastening nuts underneath. A 3 mm face retains the working nuts. The two-piece print layout leaves a 10 mm gap between the base and face.
 
 This is an entirely AI-generated coding project. The source code is largely unreadable by humans, but usable generated files are included. It is published so others can use their own AI tools to understand, modify and regenerate the design.
 
+[Source and build notes](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/README_AI.md)
+
 [![AI-generated CAD preview of M3 7 × 7 captive-nut plate (basic)](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/3dpr_presentation.png)](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/)
 
-[Two-piece STL](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/3dpr.stl) | [One-piece STL](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/3dpr_pause.stl) | [Nominal STL](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/true.stl) | [OpenSCAD source](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/3dpr.scad)
+[Two-piece STL](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/3dpr.stl) | [One-piece STL](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/3dpr_pause.stl) | [Nominal STL](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/true.stl) | [OpenSCAD source](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/3dpr.scad) | [Face DXF](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/face_laser_flat.dxf) | [Pause source](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/3dpr_pause.scad)
 
 ## Details
 
-**Full OOMP ID:** `oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth`
+**Full OOMP ID** `oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth`
 
 [Part folder](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/) · [OOBB navigation](../../../../../../../../../)
 
-`3dpr` includes printing allowances; `true` is nominal geometry.
+`3dpr` includes printing allowances. Use `true` for nominal geometry.
 
 | Field | Value |
 | --- | --- |
@@ -34,14 +36,15 @@ This is an entirely AI-generated coding project. The source code is largely unre
 | Working hole pitch (mm) | 7.5 |
 | Working nuts | 160 |
 | M3 face fasteners | 9 |
+| Plain M6 corner holes | 0 |
 | 10 x 3 mm magnets | 0 |
 | Omitted grid positions | 0 |
+| Taxonomy | oobb / part / plate / captive_nut_m3_basic / 7_width / 7_height / 9_assembly_depth / pair / 6_depth |
 
 The face has a 1.5 mm top edge round and a flat underside.
 
 The one-piece print takes 169 M3 nuts. Insert the nuts at the pause after 6 mm. Use the pause plate in the Bambu Studio project or set that height when slicing the STL.
 
-| Taxonomy | oobb / part / plate / captive_nut_m3_basic / 7_width / 7_height / 9_assembly_depth / pair / 6_depth |
 
 <details>
 <summary>Full part details: all working.yaml fields</summary>
@@ -61,6 +64,14 @@ bip_39_3_word_array:
 bip_39_3_word_no_space: hoversuccessshaft
 bip_39_3_word_space: hover success shaft
 bip_39_3_word_underscore: hover_success_shaft
+bip_39_4_word_array:
+- hover
+- success
+- shaft
+- critic
+bip_39_4_word_no_space: hoversuccessshaftcritic
+bip_39_4_word_space: hover success shaft critic
+bip_39_4_word_underscore: hover_success_shaft_critic
 bip_39_full_array:
 - hover
 - success
@@ -78,60 +89,35 @@ bip_39_full_no_space: hoversuccessshaftcriticamongveryjuiceaislecameragiggletwen
 bip_39_full_space: hover success shaft critic among very juice aisle camera giggle
   twenty exact
 bip_39_full_underscore: hover_success_shaft_critic_among_very_juice_aisle_camera_giggle_twenty_exact
+catalogue_order: 15
 depth: 6
 directory: parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth
-filter: ''
-generate_dxf: true
-generate_png: true
-generate_stl: true
+face_depth_mm: 3
+face_top_radius_mm: 1.5
+fit: OOBB 3dpr allowances. Physical fit untested.
 height: 7
+helpers: &id001
+  blender: blender/printed
+  material: material/printed_pla
 id: oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth
 id_no_class: oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth
 id_no_size: oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth
 id_no_type: oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth
-id_oobb: oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth
 item_specific: captive_nut_m3_basic
-kwargs:
-  assembly_depth: 9
-  depth: 6
-  filter: ''
-  generate_dxf: true
-  generate_png: true
-  generate_stl: true
-  height: 7
-  modes:
-  - 'true'
-  - 3dpr
-  navigation: true
-  oobb_name: captive_nut_m3_basic
-  oomp_mode: project
-  oomp_run: true
-  overwrite: true
-  piece: pair
-  radius_name: m3
-  run_action: false
-  run_oomp: true
-  run_oomp_populate: true
-  run_svg: false
-  typ: all
-  variant: basic
-  wait_for_completion: true
-  width: 7
 link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth
 link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth
 link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth
+material: PLA
 md5: 6e7b0b1399e07fe5de302d20ac3faca7
 md5_10: 6e7b0b1399
 md5_10_upper: 6E7B0B1399
 md5_5: 6e7b0
 md5_5_upper: 6E7B0
 md5_6: 6e7b0b
-md5_6_alpha: 4b6rv
-md5_6_alpha_upper: 4B6RV
+md5_6_alpha: 4b6rvb
+md5_6_alpha_legacy: 4b6rv
+md5_6_alpha_upper: 4B6RVB
 md5_6_upper: 6E7B0B
-modes:
-- 'true'
-- 3dpr
 name: Oobb Part Plate Captive Nut M3 Basic 7 Width 7 Height 9 Assembly Depth Pair
   6 Depth
 name_no_class: Oobb Part Plate Captive Nut M3 Basic 7 Width 7 Height 9 Assembly Depth
@@ -148,17 +134,51 @@ name_upper: OOBB PART PLATE CAPTIVE NUT M3 BASIC 7 WIDTH 7 HEIGHT 9 ASSEMBLY DEP
   PAIR 6 DEPTH
 oobb_details:
   assembly_depth: 9
+  catalogue_order: 15
   depth: 6
+  face_depth_mm: 3
+  face_top_radius_mm: 1.5
+  fit: OOBB 3dpr allowances. Physical fit untested.
   height: 7
+  helpers: *id001
+  item_specific: captive_nut_m3_basic
+  material: PLA
   oobb_name: captive_nut_m3_basic
   oobb_type: plate
   piece: pair
+  pitch_mm: 7.5
+  plan_radius_mm: 5
+  printed_pieces: &id004
+  - index: 1
+    name: Printed base
+    plate: 1
+    role: base
+  - index: 2
+    name: Printed face
+    plate: 1
+    role: face
   radius_name: m3
+  reference: Project brief and existing captive-nut plate recipe.
   run_scad: true
   run_solidcraft: false
+  taxonomy_1: oobb
+  taxonomy_10: ''
+  taxonomy_11: ''
+  taxonomy_12: ''
+  taxonomy_13: ''
+  taxonomy_14: ''
+  taxonomy_15: ''
+  taxonomy_2: part
+  taxonomy_3: plate
+  taxonomy_4: captive_nut_m3_basic
+  taxonomy_5: 7_width
+  taxonomy_6: 7_height
+  taxonomy_7: 9_assembly_depth
+  taxonomy_8: pair
+  taxonomy_9: 6_depth
   variant: basic
   width: 7
-oobb_name: captive_nut_m3_basic
+oobb_type: plate
 oomlout_ai_roboclick_1:
   action_name: step_0_jinja_template_label_oomp.svg
   actions:
@@ -167,10 +187,18 @@ oomlout_ai_roboclick_1:
     convert_to_png: false
     dict_data:
       assembly_depth: 9
+      catalogue_order: 15
       depth: 6
       directory: parts\oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth
+      face_depth_mm: 3
+      face_top_radius_mm: 1.5
+      fit: OOBB 3dpr allowances. Physical fit untested.
       height: 7
+      helpers: &id002
+        blender: blender/printed
+        material: material/printed_pla
       item_specific: captive_nut_m3_basic
+      material: PLA
       name: oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth
       name_proper: Oobb Part Plate Captive Nut M3 Basic 7 Width 7 Height 9 Assembly
         Depth Pair 6 Depth
@@ -180,17 +208,54 @@ oomlout_ai_roboclick_1:
         DEPTH PAIR 6 DEPTH
       oobb_details:
         assembly_depth: 9
+        catalogue_order: 15
         depth: 6
+        face_depth_mm: 3
+        face_top_radius_mm: 1.5
+        fit: OOBB 3dpr allowances. Physical fit untested.
         height: 7
+        helpers: *id002
+        item_specific: captive_nut_m3_basic
+        material: PLA
         oobb_name: captive_nut_m3_basic
         oobb_type: plate
         piece: pair
+        pitch_mm: 7.5
+        plan_radius_mm: 5
+        printed_pieces: &id003
+        - index: 1
+          name: Printed base
+          plate: 1
+          role: base
+        - index: 2
+          name: Printed face
+          plate: 1
+          role: face
         radius_name: m3
+        reference: Project brief and existing captive-nut plate recipe.
         run_scad: true
         run_solidcraft: false
+        taxonomy_1: oobb
+        taxonomy_10: ''
+        taxonomy_11: ''
+        taxonomy_12: ''
+        taxonomy_13: ''
+        taxonomy_14: ''
+        taxonomy_15: ''
+        taxonomy_2: part
+        taxonomy_3: plate
+        taxonomy_4: captive_nut_m3_basic
+        taxonomy_5: 7_width
+        taxonomy_6: 7_height
+        taxonomy_7: 9_assembly_depth
+        taxonomy_8: pair
+        taxonomy_9: 6_depth
         variant: basic
         width: 7
+      oobb_type: plate
       piece: pair
+      pitch_mm: 7.5
+      plan_radius_mm: 5
       plate_layout:
         assembly_depth: 9
         base_depth: 6
@@ -543,6 +608,7 @@ oomlout_ai_roboclick_1:
         magnet_floor: 1
         magnet_pocket_depth: 5
         magnets: []
+        mounts: []
         nuts:
         - - -45.0
           - -37.5
@@ -868,7 +934,11 @@ oomlout_ai_roboclick_1:
         pitch: 7.5
         print_gap: 10
         width_mm: 104
+      printed_pieces: *id003
       radius_name: m3
+      reference: Project brief and existing captive-nut plate recipe.
+      run_scad: true
+      run_solidcraft: false
       taxonomy_1: oobb
       taxonomy_10: ''
       taxonomy_11: ''
@@ -896,6 +966,8 @@ oomlout_ai_roboclick_1:
   retries_until_complete: 0
 oomp_key: oomp_oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth
 piece: pair
+pitch_mm: 7.5
+plan_radius_mm: 5
 plate_layout:
   assembly_depth: 9
   base_depth: 6
@@ -1248,6 +1320,7 @@ plate_layout:
   magnet_floor: 1
   magnet_pocket_depth: 5
   magnets: []
+  mounts: []
   nuts:
   - - -45.0
     - -37.5
@@ -1573,14 +1646,11 @@ plate_layout:
   pitch: 7.5
   print_gap: 10
   width_mm: 104
-project_name: C:\gh\oomlout_oobb_part_plate_captive_nut_version_5
+printed_pieces: *id004
 radius_name: m3
-run_action: false
-run_oomp: true
-run_oomp_populate: true
+reference: Project brief and existing captive-nut plate recipe.
 run_scad: true
-run_svg: false
-save_type: none
+run_solidcraft: false
 taxonomy_1: oobb
 taxonomy_10: ''
 taxonomy_11: ''
@@ -1733,15 +1803,26 @@ width: 7
 
 Print the combined file once to obtain one base and one face. Nominal and print-adjusted models are alternatives.
 
-Use 160 M3 working nuts, 9 M3 underside nuts and the same number of M3 countersunk screws. Suggested screw length: 10 mm overall, including the countersunk head; check actual hardware engagement.
+| Piece | Name | P1S plate | Label | Print files |
+| --- | --- | --- | --- | --- |
+| [<img src="../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/part_1/3dpr.png" width="100" alt="Printed base">](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/part_1/) | [Printed base](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/part_1/) | 1 | [oom.lt/a/4b6rvb_1](https://oom.lt/a/4b6rvb_1) | [STL](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/part_1/3dpr.stl) · [SCAD](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/part_1/3dpr.scad) |
+| [<img src="../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/part_2/3dpr.png" width="100" alt="Printed face">](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/part_2/) | [Printed face](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/part_2/) | 1 | [oom.lt/a/4b6rvb_2](https://oom.lt/a/4b6rvb_2) | [STL](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/part_2/3dpr.stl) · [SCAD](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/part_2/3dpr.scad) |
+
+Use 160 M3 working nuts, 9 M3 underside nuts and the same number of M3 countersunk screws. Use 10 mm screws measured over the head. Check engagement with your hardware.
+
+A 10 mm screw can project about 1 mm below this 9 mm plate. Allow clearance beneath the base.
+
+[Bambu Studio project](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/working.3mf) · [Plate details](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/plates.yaml)
 
 ## Assembly
 
-Print both pieces flat with their bottoms on the bed. Seat the working nuts in the base's top hex pockets, place the face on top, and fasten it into M3 nuts inserted from underneath. The working nuts sit directly below the face, 3 mm below the assembled top surface. All nut primitives enable overhang geometry; clear any bridging before assembly. The 3 mm face has M3 countersunk attachment holes, with 1.7 mm nominal or 1.9 mm print-adjusted head recesses. Laser-cut faces need a separate countersinking operation. Physical print and fit testing remains necessary.
+Print both pieces flat with their bottoms on the bed. Seat the working nuts in the base's top hex pockets, place the face on top, and fasten it into M3 nuts inserted from underneath. The working nuts sit directly below the face, 3 mm below the assembled top surface. Clear any bridging from the nut pockets before assembly. The 3 mm face has M3 countersunk attachment holes, with 1.7 mm nominal or 1.9 mm print-adjusted head recesses. Laser-cut faces need a separate countersinking operation. Physical print and fit testing remains necessary.
 
 [Offline assembly viewer](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/assembly/assembly_instructions.html) · [Printable booklet](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/assembly/assembly_instructions.pdf)
 
 ### 1. Place the printed base with its nut pockets facing up.
+
+[Printed base](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/part_1/) · [oom.lt/a/4b6rvb_1](https://oom.lt/a/4b6rvb_1)
 
 [![Assembly step 1](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/assembly/thumbnails/step_01.png)](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/assembly/cards/step_01.png)
 
@@ -1750,6 +1831,8 @@ Print both pieces flat with their bottoms on the bed. Seat the working nuts in t
 [![Assembly step 2](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/assembly/thumbnails/step_02.png)](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/assembly/cards/step_02.png)
 
 ### 3. Align and place the printed face on the base.
+
+[Printed face](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/part_2/) · [oom.lt/a/4b6rvb_2](https://oom.lt/a/4b6rvb_2)
 
 [![Assembly step 3](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/assembly/thumbnails/step_03.png)](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth/assembly/cards/step_03.png)
 

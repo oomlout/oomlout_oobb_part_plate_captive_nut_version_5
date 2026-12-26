@@ -6,15 +6,17 @@ from types import SimpleNamespace
 import unittest
 
 from plate_layout import layout, NUT_ENVELOPE
-from working_oomp_populate import ASSEMBLIES, catalogue
+from working_oomp_populate import catalogue, plate
+
+ASSEMBLIES = [{k: spec[k] for k in ("width","height","radius_name","variant")} for spec in catalogue()]
 from working_scad import draw_plate
 
 
 class CaptivePlateTests(unittest.TestCase):
     def test_catalogue_and_matching_pieces(self):
         parts = catalogue()
-        self.assertEqual(len(ASSEMBLIES), 44)
-        self.assertEqual(len(parts), 44)
+        self.assertEqual(len(ASSEMBLIES), 66)
+        self.assertEqual(len(parts), 66)
         for assembly in ASSEMBLIES:
             d = layout(**assembly)
             self.assertEqual(d['width_mm'], assembly['width']*15-1)
@@ -28,6 +30,24 @@ class CaptivePlateTests(unittest.TestCase):
             d=layout(width=10,height=10,radius_name=nut)
             self.assertIn((0,0),d['fasteners'])
             self.assertEqual(len(d['fasteners']),9)
+
+    def test_intake_matches_each_catalogue_plate_assignment(self):
+        for source in catalogue():
+            new = plate(source["width"], source["height"],source["radius_name"],source["variant"])
+            self.assertEqual(new["printed_pieces"],source["printed_pieces"])
+
+    def test_variety_b_replaces_only_four_corners(self):
+        entries = [a for a in ASSEMBLIES if a["variant"]=="variety_b"]
+        self.assertEqual(len(entries),22)
+        for spec in entries:
+            sx,sy = (spec["width"]-1)*7.5,(spec["height"]-1)*7.5
+            for joining in (True,False):
+                d = layout(**spec,joining=joining)
+                self.assertEqual(set(d["mounts"]),{(-sx,-sy),(-sx,sy),(sx,-sy),(sx,sy)})
+                self.assertFalse(d["magnets"] or d["omitted"])
+                remaining = set(d["grid"])-set(d["mounts"])-set(d["fasteners"])
+                self.assertEqual(set(d["nuts"]),remaining)
+                self.assertTrue(all(dist(m,f)>10 for m in d["mounts"] for f in d["fasteners"]))
 
     def test_even_fastening_and_no_nut_collisions(self):
         for assembly in ASSEMBLIES:

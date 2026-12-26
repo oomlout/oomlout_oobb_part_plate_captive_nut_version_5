@@ -12,7 +12,7 @@ pockets stay clear.
 
 1. Print until the machine pauses.
 2. Seat the working nuts fully in the pockets. For magnet-corner plates, load
-   the magnets and check their polarity.
+   the magnets and check their polarity. On variety B leave the four M6 corner holes clear.
 3. Resume printing to close the pockets under the top face.
 
 If you use `3dpr_pause.stl` in another slicer, add the pause yourself. With

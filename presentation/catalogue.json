@@ -794,6 +794,402 @@
       "image_sha256": "f4dbff32f248d3eeaeffe3b94a8ad8f95c17c08ad333de54dc51f2c5930c2c9c"
     },
     {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_10_width_10_height_9_assembly_depth_pair_6_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_10_width_10_height_9_assembly_depth_pair_6_depth/3dpr.stl",
+      "source_sha256": "231957b37b452a3c4f80619bb8f5f2087c61c907d98bfa744df9a1ecfc90222f",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_10_width_10_height_9_assembly_depth_pair_6_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        149.0,
+        308.0,
+        6.0
+      ],
+      "key": "56eea25a3dedaacc11ed7565",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "930da5df32674031608ace5d6441a03b06282b80c5af480b12c2598e17771e87"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_10_width_10_height_9_assembly_depth_pair_6_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_10_width_10_height_9_assembly_depth_pair_6_depth/true.stl",
+      "source_sha256": "7c3115f4e002492269880d9679672e9eafac2047b3cef76dd4f9eea1f0e16522",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_10_width_10_height_9_assembly_depth_pair_6_depth/true_presentation.png",
+      "dimensions_mm": [
+        149.0,
+        308.0,
+        6.0
+      ],
+      "key": "1c9f75c29db27c58843806b5",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "b22dc999f6dd43b40c0af58ab8f5655e4bb91e234df7a71da383060fa2b01a85"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_11_width_11_height_9_assembly_depth_pair_6_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_11_width_11_height_9_assembly_depth_pair_6_depth/3dpr.stl",
+      "source_sha256": "6b450dfd540f86d586053f0d035591252658b9f55ba71347d7be7ae7b85a83c1",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_11_width_11_height_9_assembly_depth_pair_6_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        164.0,
+        338.0,
+        6.0
+      ],
+      "key": "84494144b556eb07029355aa",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "4a11ab18d68b329b10876c1f7ea15c99acbcf04e25ddc0d11036e08bdb82195d"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_11_width_11_height_9_assembly_depth_pair_6_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_11_width_11_height_9_assembly_depth_pair_6_depth/true.stl",
+      "source_sha256": "f63af493370d55312ad25b879d0cae70b7113655d875c54dd0a119a29521fe83",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_11_width_11_height_9_assembly_depth_pair_6_depth/true_presentation.png",
+      "dimensions_mm": [
+        164.0,
+        338.0,
+        6.0
+      ],
+      "key": "9c8c09336786ed64ef8fe114",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "562bc497a734edd479631dcb550cd6ea843a3150eb52e44243b1193c36301ebd"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_12_width_12_height_9_assembly_depth_pair_6_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_12_width_12_height_9_assembly_depth_pair_6_depth/3dpr.stl",
+      "source_sha256": "21e64bebf52ceebfd0a4ffa24638dc80fb187698e6d68a2052223be97934a3aa",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_12_width_12_height_9_assembly_depth_pair_6_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        179.0,
+        368.0,
+        6.0
+      ],
+      "key": "6ceceda2ee35430eb8f7a15a",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "113268999a850f3fc1923e349d43bcef3b2ac40c5b66af8d645941bc4f3dd5c4"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_12_width_12_height_9_assembly_depth_pair_6_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_12_width_12_height_9_assembly_depth_pair_6_depth/true.stl",
+      "source_sha256": "18fc51ea61a2676b32386b7715f433edf44b2cd3a79191e7e104fbe20ea0f2e6",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_12_width_12_height_9_assembly_depth_pair_6_depth/true_presentation.png",
+      "dimensions_mm": [
+        179.0,
+        368.0,
+        6.0
+      ],
+      "key": "8b418f799b2f19b9311aa87e",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "6f0d237d8b098e6e4eaac97e5504a9ca612fe7be8001999a893977b4a2e1ca3b"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_13_width_13_height_9_assembly_depth_pair_6_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_13_width_13_height_9_assembly_depth_pair_6_depth/3dpr.stl",
+      "source_sha256": "91bb3d62b403a062ca05d6bd6087a95059eaf1b80f7d5b803fa34ec89af4c219",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_13_width_13_height_9_assembly_depth_pair_6_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        194.0,
+        398.0,
+        6.0
+      ],
+      "key": "781e85a0f0e7815965c36dd2",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "dd57789e5b5d971082a45b88888ee5ab8ab6390657c1027dab1ae8a1bc602fc8"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_13_width_13_height_9_assembly_depth_pair_6_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_13_width_13_height_9_assembly_depth_pair_6_depth/true.stl",
+      "source_sha256": "ed418fa81241b33cf8b93692223565d4140e8334dd2e8eaba11510d8ead7dd82",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_13_width_13_height_9_assembly_depth_pair_6_depth/true_presentation.png",
+      "dimensions_mm": [
+        194.0,
+        398.0,
+        6.0
+      ],
+      "key": "1c08abe52bae0b8d2e66b917",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "582fbceba674ecb498599cf449c94db969ce79b0827625bc6b2ff8dfbe1d68ae"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_15_width_7_height_9_assembly_depth_pair_6_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_15_width_7_height_9_assembly_depth_pair_6_depth/3dpr.stl",
+      "source_sha256": "c374218b9f6f84c8a7f82312237fce00fc9dcead1fddc1f3e38700dcde9d7d12",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_15_width_7_height_9_assembly_depth_pair_6_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        224.0,
+        218.0,
+        6.0
+      ],
+      "key": "7c2313cc1c2ffb4d6b588e17",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "7e44816b50486cd410360012ab1a89e7622ba69c54ab9b81e8977e0c09a7eddf"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_15_width_7_height_9_assembly_depth_pair_6_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_15_width_7_height_9_assembly_depth_pair_6_depth/true.stl",
+      "source_sha256": "5476eb44181077fd17d487b32c874f74f979a2c10f9683c5ae6bc4efbd3c0bd0",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_15_width_7_height_9_assembly_depth_pair_6_depth/true_presentation.png",
+      "dimensions_mm": [
+        224.0,
+        218.0,
+        6.0
+      ],
+      "key": "5878be36de96e7b0e00f9bf8",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "a2829e580a9e1659b9dc35a7505dab277695baa34b0f0f1eea359e95c3729fbd"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_3_width_3_height_9_assembly_depth_pair_6_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_3_width_3_height_9_assembly_depth_pair_6_depth/3dpr.stl",
+      "source_sha256": "93fc09d5d7bd9896715849739f38184a87296751193d834dec2fe103bb1470e4",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_3_width_3_height_9_assembly_depth_pair_6_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        44.0,
+        98.0,
+        6.0
+      ],
+      "key": "a06c4089ab29059cdbe2cb8f",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "3f60d4bca782db96f06f0c1ffcec40a5cb0f68b2fc5a94cc2ea6ed5f277a8288"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_3_width_3_height_9_assembly_depth_pair_6_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_3_width_3_height_9_assembly_depth_pair_6_depth/true.stl",
+      "source_sha256": "45eb77a64fe81be1301ed58839521b4295f51845f0681613689bd7615b37c7f4",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_3_width_3_height_9_assembly_depth_pair_6_depth/true_presentation.png",
+      "dimensions_mm": [
+        44.0,
+        98.0,
+        6.0
+      ],
+      "key": "660a2256ad8fc32b0a2ee8d1",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "3ef8bf20d8e1b36f5e723caf28f3bb5b15fc5501f45f4208ea9b597135c5dba8"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_5_width_5_height_9_assembly_depth_pair_6_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_5_width_5_height_9_assembly_depth_pair_6_depth/3dpr.stl",
+      "source_sha256": "21141a8b463d172375fcca8440385c5bf89452937e72e513a95a5e28aa3efd34",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_5_width_5_height_9_assembly_depth_pair_6_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        74.0,
+        158.0,
+        6.0
+      ],
+      "key": "c00a8809310a14cf5477f7af",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "659ab4fc2eecf30247e0a03ca74c8dee6c0a614092073893a4d3637b226e3cd8"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_5_width_5_height_9_assembly_depth_pair_6_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_5_width_5_height_9_assembly_depth_pair_6_depth/true.stl",
+      "source_sha256": "551a18c1175d30049cfe49db1b8d66f6880bb65f3114d783e67c09841e9c31e4",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_5_width_5_height_9_assembly_depth_pair_6_depth/true_presentation.png",
+      "dimensions_mm": [
+        74.0,
+        158.0,
+        6.0
+      ],
+      "key": "32045c4918b2108d918f0ed3",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "6632bf9c056b0cb35c3ea4d79c5df9ec3957a5d8af4f66e971841b69d98802a4"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_6_width_6_height_9_assembly_depth_pair_6_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_6_width_6_height_9_assembly_depth_pair_6_depth/3dpr.stl",
+      "source_sha256": "6ce82dc54e09f5cc83bc913b678891af2f0bc065af8fdbd82d67ff5d948c7ff6",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_6_width_6_height_9_assembly_depth_pair_6_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        89.0,
+        188.0,
+        6.0
+      ],
+      "key": "8a6c733064c90eac8b7338db",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "cfcc153bd1b6531371ab7fb9880fb9391ed268a6346cef273a5df55d31f0c8cf"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_6_width_6_height_9_assembly_depth_pair_6_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_6_width_6_height_9_assembly_depth_pair_6_depth/true.stl",
+      "source_sha256": "cf682c3fd59438f44caecf04e53e3da7b515a8b64869204562f52723c7397fd3",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_6_width_6_height_9_assembly_depth_pair_6_depth/true_presentation.png",
+      "dimensions_mm": [
+        89.0,
+        188.0,
+        6.0
+      ],
+      "key": "c07d07b67c66b8316957aa26",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "0c79da8389b18263cb144b9a08ae569d9a11d480b961a3a537b7f36ed2787c10"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_7_width_7_height_9_assembly_depth_pair_6_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_7_width_7_height_9_assembly_depth_pair_6_depth/3dpr.stl",
+      "source_sha256": "c9eb1b352028dcbb8be0f2a2a13c6a7307d958873d675b9882de3b5a88207e6c",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_7_width_7_height_9_assembly_depth_pair_6_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        104.0,
+        218.0,
+        6.0
+      ],
+      "key": "5477abae0d602969019cc84f",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "3ee865e91371aec8ff762584d49596f687823da3284f84cb016825214f16b8e0"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_7_width_7_height_9_assembly_depth_pair_6_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_7_width_7_height_9_assembly_depth_pair_6_depth/true.stl",
+      "source_sha256": "69fee03dcae35abc04c2d06b0a645db6823884017547090711d6a7629b2eaaec",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_7_width_7_height_9_assembly_depth_pair_6_depth/true_presentation.png",
+      "dimensions_mm": [
+        104.0,
+        218.0,
+        6.0
+      ],
+      "key": "3499162f3feea86ffccc34dd",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "03ba7f860858e36faf22edbfbe7b6f25ef72175fc48551936a84554adb985d60"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_8_width_8_height_9_assembly_depth_pair_6_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_8_width_8_height_9_assembly_depth_pair_6_depth/3dpr.stl",
+      "source_sha256": "73cf448ab0b68ca6b742b9794b3d1694e63cb013de7bbaa1f6da466bd61b0305",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_8_width_8_height_9_assembly_depth_pair_6_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        119.0,
+        248.0,
+        6.0
+      ],
+      "key": "d738c634f6aa7862895168c6",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "f4481a3cbaffa789e7ccc0159e88214c2390ab92a875275c63e93e85e33d2b00"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_8_width_8_height_9_assembly_depth_pair_6_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_8_width_8_height_9_assembly_depth_pair_6_depth/true.stl",
+      "source_sha256": "65630fecaecec9abf7c16ae5ceead5e293c5732d34faf83ba2135bf375e7d148",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_8_width_8_height_9_assembly_depth_pair_6_depth/true_presentation.png",
+      "dimensions_mm": [
+        119.0,
+        248.0,
+        6.0
+      ],
+      "key": "0359e8ab2d74c6b95414977f",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "103c791bddaa463e2ca06b761518ed8c07e19c69c713bde27414cb42f4d5f81b"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_9_width_9_height_9_assembly_depth_pair_6_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_9_width_9_height_9_assembly_depth_pair_6_depth/3dpr.stl",
+      "source_sha256": "ce612e9a4620ba1d211c36b28f65b01306e2f767506af4e82c358575ae32d472",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_9_width_9_height_9_assembly_depth_pair_6_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        134.0,
+        278.0,
+        6.0
+      ],
+      "key": "3388d34836a31a3a596801e0",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "ff17c2d6e929bc8acdb723a7a5d918f02022b56c44da4237db9f93f1d18f9c35"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m3_variety_b_9_width_9_height_9_assembly_depth_pair_6_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m3_variety_b_9_width_9_height_9_assembly_depth_pair_6_depth/true.stl",
+      "source_sha256": "8a1e03f3cb9632393a80d133793caab8e42bcbcd6530765c75934c0fa78c9a6a",
+      "image": "parts/oobb_part_plate_captive_nut_m3_variety_b_9_width_9_height_9_assembly_depth_pair_6_depth/true_presentation.png",
+      "dimensions_mm": [
+        134.0,
+        278.0,
+        6.0
+      ],
+      "key": "fa2eb2ac62f14f776cfd547a",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "be3c40a37933e684dcaa2e3bd3c06a54dc3346033a2943981cb58c368fbe38ad"
+    },
+    {
       "id": "oobb_part_plate_captive_nut_m6_basic_10_width_10_height_12_assembly_depth_pair_9_depth",
       "variant": "3dpr",
       "source_backend": "openscad",
@@ -1584,6 +1980,402 @@
       "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
       "blender": "Blender 5.2.2 LTS",
       "image_sha256": "20ca67323f8f0781b38275b82430309bcc523dda53b2ebe9561790fd0fef2229"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_10_width_10_height_12_assembly_depth_pair_9_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_10_width_10_height_12_assembly_depth_pair_9_depth/3dpr.stl",
+      "source_sha256": "eb7cf2dff6814195e49d7fdea30dc27b81e0fe15dce89ec8fa03e51a7f718eb1",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_10_width_10_height_12_assembly_depth_pair_9_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        149.0,
+        308.0,
+        9.0
+      ],
+      "key": "097256df1e79c91242157a00",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "ecc39e969f153e1c75b72454530b2cf081f71e6a20d48ad7dc5f5882d41505d1"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_10_width_10_height_12_assembly_depth_pair_9_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_10_width_10_height_12_assembly_depth_pair_9_depth/true.stl",
+      "source_sha256": "f2b8ccf709e9e0b4a025c355a48554b4921ad776c5b75b6bb728ace2526d7ac1",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_10_width_10_height_12_assembly_depth_pair_9_depth/true_presentation.png",
+      "dimensions_mm": [
+        149.0,
+        308.0,
+        9.0
+      ],
+      "key": "faa81378a579aafc5e2ea506",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "1bf49c8c8af0975bc0b38afdc5d4571558b35c1c4f8bf8be82292b6ce554bc18"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_11_width_11_height_12_assembly_depth_pair_9_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_11_width_11_height_12_assembly_depth_pair_9_depth/3dpr.stl",
+      "source_sha256": "d8371f1407a8d2d5acf541ec17346611b6aefc83a144a376b74d80c4f0a64640",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_11_width_11_height_12_assembly_depth_pair_9_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        164.0,
+        338.0,
+        9.0
+      ],
+      "key": "9e23ea54b693a6e31fea80af",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "b1596e72bf878e0e4eb00eacedd22f1108975551c4a78af082f3ecb65a42e23b"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_11_width_11_height_12_assembly_depth_pair_9_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_11_width_11_height_12_assembly_depth_pair_9_depth/true.stl",
+      "source_sha256": "384d90d41f126d9d85b8438a811cfdc45728927cf9c2c77af000af10f7472ba8",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_11_width_11_height_12_assembly_depth_pair_9_depth/true_presentation.png",
+      "dimensions_mm": [
+        164.0,
+        338.0,
+        9.0
+      ],
+      "key": "c0705113fc03b707e7e0ea1a",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "36b2faf190bc78dac118fa820d55403777e0f51330b6c1df2665e422fd2ef16d"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_12_width_12_height_12_assembly_depth_pair_9_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_12_width_12_height_12_assembly_depth_pair_9_depth/3dpr.stl",
+      "source_sha256": "e7c3724a083930bf0a9b78c5d7678747565a93a0b8887a8395b8ae66948946d9",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_12_width_12_height_12_assembly_depth_pair_9_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        179.0,
+        368.0,
+        9.0
+      ],
+      "key": "63aff81337f540ba6fdade2a",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "9be18fda00d9797f61fea1a7a3b7d1bb18e7ac3b86a166f01329034f0f98a281"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_12_width_12_height_12_assembly_depth_pair_9_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_12_width_12_height_12_assembly_depth_pair_9_depth/true.stl",
+      "source_sha256": "88b31f8df23d599b02e59c787f9950c1fc00d1e8bb0c172cb6a341d647479fa6",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_12_width_12_height_12_assembly_depth_pair_9_depth/true_presentation.png",
+      "dimensions_mm": [
+        179.0,
+        368.0,
+        9.0
+      ],
+      "key": "96878039cb21930de3862321",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "990aaff48faec0643f1042df4d731acb97523cfe9d6102930efc78b1893714dd"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_13_width_13_height_12_assembly_depth_pair_9_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_13_width_13_height_12_assembly_depth_pair_9_depth/3dpr.stl",
+      "source_sha256": "534722287b971e7863ed412d5156372ba94e407bb928960e13d66fdb0c722f20",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_13_width_13_height_12_assembly_depth_pair_9_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        194.0,
+        398.0,
+        9.0
+      ],
+      "key": "f5cb8eb0643f2a2abbd79f8c",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "b808c69c93b559ff3705364605e49c3a0084b2764765aa5a82ca7dbe89339faf"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_13_width_13_height_12_assembly_depth_pair_9_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_13_width_13_height_12_assembly_depth_pair_9_depth/true.stl",
+      "source_sha256": "6e30e02aa6fc07e37e9c5d5ae7ba58280867d31ebd5afb77680b2598d47d9fde",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_13_width_13_height_12_assembly_depth_pair_9_depth/true_presentation.png",
+      "dimensions_mm": [
+        194.0,
+        398.0,
+        9.0
+      ],
+      "key": "ef13c34570a209ab6ec19b18",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "2510aec18e8151f7e07d9b2fd48dc19b3d600d71bfea621e30c2bbde9f9a46a1"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_15_width_7_height_12_assembly_depth_pair_9_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_15_width_7_height_12_assembly_depth_pair_9_depth/3dpr.stl",
+      "source_sha256": "bf69539d9c0df3feee88c191edf88e6eb534cec9602bb34b9085efac4b6aef31",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_15_width_7_height_12_assembly_depth_pair_9_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        224.0,
+        218.0,
+        9.0
+      ],
+      "key": "6521e48d876d34190f0f63fe",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "0e7ad28c170134f01b734a29cb6237e37413981ffee9635f9613a0107dd787f6"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_15_width_7_height_12_assembly_depth_pair_9_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_15_width_7_height_12_assembly_depth_pair_9_depth/true.stl",
+      "source_sha256": "5b81d932739dba5a629bd308acb56cc18d0b96fbdd197a330b2f333090a023bf",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_15_width_7_height_12_assembly_depth_pair_9_depth/true_presentation.png",
+      "dimensions_mm": [
+        224.0,
+        218.0,
+        9.0
+      ],
+      "key": "43c49d9c2301ab24128c9cb3",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "e6535333f1a32247614179e9d7067b5594e35a2626bc6e2d9330a0d50fb5dde5"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_3_width_3_height_12_assembly_depth_pair_9_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_3_width_3_height_12_assembly_depth_pair_9_depth/3dpr.stl",
+      "source_sha256": "53ac1ff09d89703f57f77fa47ff94eab64428a2ba119baed276aef6c7b0d2b50",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_3_width_3_height_12_assembly_depth_pair_9_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        44.0,
+        98.0,
+        9.0
+      ],
+      "key": "e82e14148a5bbb990fd27b57",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "0a86149031864fc7099ec6b0c1af3e51818e86904b1b687e5cfe94328d966110"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_3_width_3_height_12_assembly_depth_pair_9_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_3_width_3_height_12_assembly_depth_pair_9_depth/true.stl",
+      "source_sha256": "2bee3c5e736629b7285afc1b5b081683beef8d2a5b48f8b8d25d3c6ca6edaaed",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_3_width_3_height_12_assembly_depth_pair_9_depth/true_presentation.png",
+      "dimensions_mm": [
+        44.0,
+        98.0,
+        9.0
+      ],
+      "key": "a618989e3b426cf2b93c8c74",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "e879514bfd02ff219b9a5ee09a3c9780f8539f140a8a2a220fb24c7bf2e1b837"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_5_width_5_height_12_assembly_depth_pair_9_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_5_width_5_height_12_assembly_depth_pair_9_depth/3dpr.stl",
+      "source_sha256": "44f5d062cdb29b01c4f8b0ededacc20ed40b4799763fd57fe1390630b8a0813e",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_5_width_5_height_12_assembly_depth_pair_9_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        74.0,
+        158.0,
+        9.0
+      ],
+      "key": "6a7c18788dc7c03598a4ce5e",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "ab51eb5117042f483e974d67d36349458cb64efbb2ac3129756225d5c6d21de8"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_5_width_5_height_12_assembly_depth_pair_9_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_5_width_5_height_12_assembly_depth_pair_9_depth/true.stl",
+      "source_sha256": "bd0ed72ab2ddd48a479f913c53b2a857d3052c28718848340bc26557ccb27117",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_5_width_5_height_12_assembly_depth_pair_9_depth/true_presentation.png",
+      "dimensions_mm": [
+        74.0,
+        158.0,
+        9.0
+      ],
+      "key": "40254b62d746839ea0571b4d",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "5abaa06d52eb13856aad3c3594aff775eb3824093cb181d9f13cd80615f6d87c"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_6_width_6_height_12_assembly_depth_pair_9_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_6_width_6_height_12_assembly_depth_pair_9_depth/3dpr.stl",
+      "source_sha256": "50af4ea152e21e041d90d6d9b7eedffe13a0977f891b55524f6bfd0143cdb52e",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_6_width_6_height_12_assembly_depth_pair_9_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        89.0,
+        188.0,
+        9.0
+      ],
+      "key": "7fa42933bb9b029f8f686b72",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "93315ddcd4193a9408fd9a2aa56510fe2eabb389699580fa8d8c5e725b021cc1"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_6_width_6_height_12_assembly_depth_pair_9_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_6_width_6_height_12_assembly_depth_pair_9_depth/true.stl",
+      "source_sha256": "ecda60460d810964b3bc96429e977c0cac50680408766b9682d58d8e48e11a71",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_6_width_6_height_12_assembly_depth_pair_9_depth/true_presentation.png",
+      "dimensions_mm": [
+        89.0,
+        188.0,
+        9.0
+      ],
+      "key": "48a021fcbe76ff3f75266f90",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "5f7756508aefc3386bac79858418e1f77c0f478a539b67feae4bad98a2886234"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/3dpr.stl",
+      "source_sha256": "cbbd9d8e64307f0678a1e9b15ae9ac6ae3c347302c31c46e45c375e86d25e98f",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        104.0,
+        218.0,
+        9.0
+      ],
+      "key": "ca8891aa5f66169a2c80930f",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "31dbedeb123a217e4ea9b568d9a4ac499c0ae27fef513bac91bd3aa7dc0f9936"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/true.stl",
+      "source_sha256": "5e9f8cd0b1d2b6cfd0d74ef3f16c6b584c687cfe173e9b048b61be977f0e8847",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/true_presentation.png",
+      "dimensions_mm": [
+        104.0,
+        218.0,
+        9.0
+      ],
+      "key": "3bc27aa3c8b447570bfa0a5a",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "99002b9c9f9701b4aaf7868fffb541a0d97785ae7be565b661510a9a9abe1f3b"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_8_width_8_height_12_assembly_depth_pair_9_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_8_width_8_height_12_assembly_depth_pair_9_depth/3dpr.stl",
+      "source_sha256": "218fa6d7660de1f8f8120d5f01a5b78d48c4ea8e4634048f0fad8607575ddb0e",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_8_width_8_height_12_assembly_depth_pair_9_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        119.0,
+        248.0,
+        9.0
+      ],
+      "key": "56ee0ab828842bb877ebc0d5",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "fcda064836abcac6fa38d119e4613eea408e051bc0278346165fd11831f18a10"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_8_width_8_height_12_assembly_depth_pair_9_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_8_width_8_height_12_assembly_depth_pair_9_depth/true.stl",
+      "source_sha256": "9bcc7e298ed53053a529c5dbd84a78164afa7786ed0d10fa1b65c80c3c305c11",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_8_width_8_height_12_assembly_depth_pair_9_depth/true_presentation.png",
+      "dimensions_mm": [
+        119.0,
+        248.0,
+        9.0
+      ],
+      "key": "102fbe99c8670f67243b8dfd",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "d97cc0061785e02776ec5b4d28364356805588e90c7570c44e52873e02e6ecc0"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_9_width_9_height_12_assembly_depth_pair_9_depth",
+      "variant": "3dpr",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_9_width_9_height_12_assembly_depth_pair_9_depth/3dpr.stl",
+      "source_sha256": "ecaff6f4b132420a16e66b51de63ec8fa3b9c24ca39c8956accadc3e5df5e6ef",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_9_width_9_height_12_assembly_depth_pair_9_depth/3dpr_presentation.png",
+      "dimensions_mm": [
+        134.0,
+        278.0,
+        9.0
+      ],
+      "key": "3eaf862374d386ce7d03e68d",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "fbd0f428261c95fe0a540c5b583753606fefd2275c515894bd564812755325e1"
+    },
+    {
+      "id": "oobb_part_plate_captive_nut_m6_variety_b_9_width_9_height_12_assembly_depth_pair_9_depth",
+      "variant": "true",
+      "source_backend": "openscad",
+      "source": "parts/oobb_part_plate_captive_nut_m6_variety_b_9_width_9_height_12_assembly_depth_pair_9_depth/true.stl",
+      "source_sha256": "1d3f650adccf56ce80d438dcf14a0af337a17456831bfd6f94718a3dfbfe5bb5",
+      "image": "parts/oobb_part_plate_captive_nut_m6_variety_b_9_width_9_height_12_assembly_depth_pair_9_depth/true_presentation.png",
+      "dimensions_mm": [
+        134.0,
+        278.0,
+        9.0
+      ],
+      "key": "d033bf1e36d9c11b102daeef",
+      "sheet_version": 8,
+      "renderer_sha256": "6943bd454154fac7d51baefcc821871a5a68c762d752916b2bdd97a3f7658d09",
+      "blender": "Blender 5.2.2 LTS",
+      "image_sha256": "c12e07756815f23cb40cc238d66700e5e85732d1a7f527b86478b4871474bff0"
     }
   ]
 }

@@ -1,0 +1,30 @@
+[
+  {
+    "parent": "oobb_part_plate_captive_nut_m3_magnet_corner_15_width_7_height_9_assembly_depth_pair_6_depth",
+    "index": 1,
+    "role": "base",
+    "name": "Printed base",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/5ohpof_1",
+      "bip": "https://oom.lt/bip/muscle_pistol_antique_festival_1",
+      "md5": "https://oom.lt/md5/9194ac_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_plate_captive_nut_m3_magnet_corner_15_width_7_height_9_assembly_depth_pair_6_depth_1"
+    }
+  },
+  {
+    "parent": "oobb_part_plate_captive_nut_m3_magnet_corner_15_width_7_height_9_assembly_depth_pair_6_depth",
+    "index": 2,
+    "role": "face",
+    "name": "Printed face",
+    "folder": "part_2",
+    "plate": 2,
+    "links": {
+      "a": "https://oom.lt/a/5ohpof_2",
+      "bip": "https://oom.lt/bip/muscle_pistol_antique_festival_2",
+      "md5": "https://oom.lt/md5/9194ac_2",
+      "oomp": "https://oom.lt/oomp/oobb_part_plate_captive_nut_m3_magnet_corner_15_width_7_height_9_assembly_depth_pair_6_depth_2"
+    }
+  }
+]

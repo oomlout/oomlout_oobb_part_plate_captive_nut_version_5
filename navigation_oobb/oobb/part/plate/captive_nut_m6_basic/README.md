@@ -1,17 +1,17 @@
-# captive nut m6 basic
+# M6 captive-nut plates · basic
 
 [Canonical parts](../../../../../parts/)
 
 [Parent category](../)
 
-- [3_width](3_width/)
-- [5_width](5_width/)
-- [6_width](6_width/)
-- [7_width](7_width/)
-- [8_width](8_width/)
-- [9_width](9_width/)
-- [10_width](10_width/)
-- [11_width](11_width/)
-- [12_width](12_width/)
-- [13_width](13_width/)
-- [15_width](15_width/)
+- [M6 3 × 3 captive-nut plate (basic)](../../../../../parts/oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth/)
+- [M6 5 × 5 captive-nut plate (basic)](../../../../../parts/oobb_part_plate_captive_nut_m6_basic_5_width_5_height_12_assembly_depth_pair_9_depth/)
+- [M6 6 × 6 captive-nut plate (basic)](../../../../../parts/oobb_part_plate_captive_nut_m6_basic_6_width_6_height_12_assembly_depth_pair_9_depth/)
+- [M6 7 × 7 captive-nut plate (basic)](../../../../../parts/oobb_part_plate_captive_nut_m6_basic_7_width_7_height_12_assembly_depth_pair_9_depth/)
+- [M6 8 × 8 captive-nut plate (basic)](../../../../../parts/oobb_part_plate_captive_nut_m6_basic_8_width_8_height_12_assembly_depth_pair_9_depth/)
+- [M6 9 × 9 captive-nut plate (basic)](../../../../../parts/oobb_part_plate_captive_nut_m6_basic_9_width_9_height_12_assembly_depth_pair_9_depth/)
+- [M6 10 × 10 captive-nut plate (basic)](../../../../../parts/oobb_part_plate_captive_nut_m6_basic_10_width_10_height_12_assembly_depth_pair_9_depth/)
+- [M6 11 × 11 captive-nut plate (basic)](../../../../../parts/oobb_part_plate_captive_nut_m6_basic_11_width_11_height_12_assembly_depth_pair_9_depth/)
+- [M6 12 × 12 captive-nut plate (basic)](../../../../../parts/oobb_part_plate_captive_nut_m6_basic_12_width_12_height_12_assembly_depth_pair_9_depth/)
+- [M6 13 × 13 captive-nut plate (basic)](../../../../../parts/oobb_part_plate_captive_nut_m6_basic_13_width_13_height_12_assembly_depth_pair_9_depth/)
+- [M6 15 × 7 captive-nut plate (basic)](../../../../../parts/oobb_part_plate_captive_nut_m6_basic_15_width_7_height_12_assembly_depth_pair_9_depth/)

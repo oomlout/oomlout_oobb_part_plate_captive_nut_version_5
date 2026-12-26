@@ -1,0 +1,607 @@
+[
+  {
+    "avoid": "the source is a single fused mesh.",
+    "dependencies": [
+      "helper/blender/settings.py",
+      "components/render_printed_pieces.py",
+      "helper/blender/pipeline.py",
+      "helper/blender/example.py",
+      "helper/blender/example.yaml",
+      "helper/material/palette.yaml"
+    ],
+    "examples": [
+      {
+        "input": "examples/01_typical/input.yaml",
+        "preview": "examples/01_typical/preview.png"
+      }
+    ],
+    "inputs": {
+      "exposure": {
+        "default": -0.85,
+        "description": "Exposure adjustment in stops.",
+        "max": 8,
+        "min": -8,
+        "type": "number"
+      },
+      "eye": {
+        "default": [
+          1.15,
+          -1.55,
+          1.85
+        ],
+        "description": "Nonzero XYZ direction from target towards camera.",
+        "type": "array"
+      },
+      "margin": {
+        "default": 1.18,
+        "description": "Frame size divided by fitted model size.",
+        "max": 5,
+        "min": 1,
+        "type": "number"
+      },
+      "spread": {
+        "default": 1,
+        "description": "Multiplier applied to each instance displacement.",
+        "max": 100,
+        "min": 0,
+        "type": "number"
+      },
+      "transparent": {
+        "default": false,
+        "description": "Remove the floor and use a transparent film.",
+        "type": "boolean"
+      }
+    },
+    "key": "blender/exploded",
+    "match": {
+      "fields": {
+        "blender_style": [
+          "exploded"
+        ]
+      }
+    },
+    "result": "Orthographic camera, lighting and framing instructions for the Blender worker.",
+    "sources": [
+      "helper/blender/exploded/working.py"
+    ],
+    "status": "Verified",
+    "title": "Exploded assembly",
+    "use": "Separate assembly instances along their declared explode_mm offsets.",
+    "used_by": []
+  },
+  {
+    "avoid": "a perspective camera or a dimensioned drawing is required.",
+    "dependencies": [
+      "helper/blender/settings.py",
+      "components/render_printed_pieces.py",
+      "helper/blender/pipeline.py",
+      "helper/blender/example.py",
+      "helper/blender/example.yaml",
+      "helper/material/palette.yaml"
+    ],
+    "examples": [
+      {
+        "input": "examples/01_typical/input.yaml",
+        "preview": "examples/01_typical/preview.png"
+      }
+    ],
+    "inputs": {
+      "exposure": {
+        "default": 0,
+        "description": "Exposure adjustment in stops.",
+        "max": 8,
+        "min": -8,
+        "type": "number"
+      },
+      "eye": {
+        "default": [
+          1.15,
+          -1.55,
+          1.85
+        ],
+        "description": "Nonzero XYZ direction from target towards camera.",
+        "type": "array"
+      },
+      "margin": {
+        "default": 1.1,
+        "description": "Frame size divided by fitted model size.",
+        "max": 5,
+        "min": 1,
+        "type": "number"
+      },
+      "transparent": {
+        "default": true,
+        "description": "Remove the floor and use a transparent film.",
+        "type": "boolean"
+      }
+    },
+    "key": "blender/printed",
+    "match": {
+      "fields": {
+        "blender_style": [
+          "printed"
+        ]
+      }
+    },
+    "result": "Orthographic camera, lighting and framing instructions for the Blender worker.",
+    "sources": [
+      "helper/blender/printed/working.py"
+    ],
+    "status": "Verified",
+    "title": "Printed piece",
+    "use": "Show a printed STL on a transparent background.",
+    "used_by": [
+      "oobb_part_plate_captive_nut_m3_basic_10_width_10_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_11_width_11_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_12_width_12_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_13_width_13_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_15_width_7_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_3_width_3_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_5_width_5_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_6_width_6_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_8_width_8_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_9_width_9_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_10_width_10_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_11_width_11_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_12_width_12_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_13_width_13_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_15_width_7_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_3_width_3_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_5_width_5_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_6_width_6_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_7_width_7_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_8_width_8_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_9_width_9_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_10_width_10_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_11_width_11_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_12_width_12_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_13_width_13_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_15_width_7_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_3_width_3_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_5_width_5_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_6_width_6_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_7_width_7_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_8_width_8_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_9_width_9_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m6_basic_10_width_10_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_11_width_11_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_12_width_12_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_13_width_13_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_15_width_7_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_5_width_5_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_6_width_6_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_7_width_7_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_8_width_8_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_9_width_9_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_11_width_11_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_12_width_12_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_13_width_13_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_15_width_7_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_3_width_3_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_5_width_5_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_6_width_6_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_7_width_7_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_8_width_8_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_9_width_9_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_10_width_10_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_11_width_11_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_12_width_12_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_13_width_13_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_15_width_7_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_3_width_3_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_5_width_5_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_6_width_6_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_8_width_8_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_9_width_9_height_12_assembly_depth_pair_9_depth"
+    ]
+  },
+  {
+    "avoid": "a perspective camera or a dimensioned drawing is required.",
+    "dependencies": [
+      "helper/blender/settings.py",
+      "components/render_printed_pieces.py",
+      "helper/blender/pipeline.py",
+      "helper/blender/example.py",
+      "helper/blender/example.yaml",
+      "helper/material/palette.yaml"
+    ],
+    "examples": [
+      {
+        "input": "examples/01_typical/input.yaml",
+        "preview": "examples/01_typical/preview.png"
+      }
+    ],
+    "inputs": {
+      "exposure": {
+        "default": -0.85,
+        "description": "Exposure adjustment in stops.",
+        "max": 8,
+        "min": -8,
+        "type": "number"
+      },
+      "eye": {
+        "default": [
+          0.69,
+          -0.28,
+          1
+        ],
+        "description": "Nonzero XYZ direction from target towards camera.",
+        "type": "array"
+      },
+      "margin": {
+        "default": 1.18,
+        "description": "Frame size divided by fitted model size.",
+        "max": 5,
+        "min": 1,
+        "type": "number"
+      },
+      "transparent": {
+        "default": false,
+        "description": "Remove the floor and use a transparent film.",
+        "type": "boolean"
+      }
+    },
+    "key": "blender/studio",
+    "match": {
+      "fields": {
+        "blender_style": [
+          "studio"
+        ]
+      }
+    },
+    "result": "Orthographic camera, lighting and framing instructions for the Blender worker.",
+    "sources": [
+      "helper/blender/studio/working.py"
+    ],
+    "status": "Verified",
+    "title": "Three-quarter studio",
+    "use": "Show the assembled model with a floor shadow.",
+    "used_by": []
+  },
+  {
+    "avoid": "a perspective camera or a dimensioned drawing is required.",
+    "dependencies": [
+      "helper/blender/settings.py",
+      "components/render_printed_pieces.py",
+      "helper/blender/pipeline.py",
+      "helper/blender/example.py",
+      "helper/blender/example.yaml",
+      "helper/material/palette.yaml"
+    ],
+    "examples": [
+      {
+        "input": "examples/01_typical/input.yaml",
+        "preview": "examples/01_typical/preview.png"
+      }
+    ],
+    "inputs": {
+      "exposure": {
+        "default": -0.85,
+        "description": "Exposure adjustment in stops.",
+        "max": 8,
+        "min": -8,
+        "type": "number"
+      },
+      "eye": {
+        "default": [
+          0,
+          0,
+          1
+        ],
+        "description": "Nonzero XYZ direction from target towards camera.",
+        "type": "array"
+      },
+      "margin": {
+        "default": 1.18,
+        "description": "Frame size divided by fitted model size.",
+        "max": 5,
+        "min": 1,
+        "type": "number"
+      },
+      "transparent": {
+        "default": false,
+        "description": "Remove the floor and use a transparent film.",
+        "type": "boolean"
+      }
+    },
+    "key": "blender/top",
+    "match": {
+      "fields": {
+        "blender_style": [
+          "top"
+        ]
+      }
+    },
+    "result": "Orthographic camera, lighting and framing instructions for the Blender worker.",
+    "sources": [
+      "helper/blender/top/working.py"
+    ],
+    "status": "Verified",
+    "title": "Top view",
+    "use": "Compare footprints from directly above.",
+    "used_by": []
+  },
+  {
+    "avoid": "a measured spectral response or a transparent material is required.",
+    "dependencies": [
+      "helper/material/settings.py"
+    ],
+    "examples": [
+      {
+        "input": "examples/01_typical/input.yaml",
+        "preview": "examples/01_typical/preview.svg"
+      }
+    ],
+    "inputs": {
+      "metallic": {
+        "default": 0,
+        "description": "Metallic factor.",
+        "max": 1,
+        "min": 0,
+        "type": "number"
+      },
+      "rgb": {
+        "default": [
+          249,
+          191,
+          12
+        ],
+        "description": "Three integer sRGB channels from 0 to 255.",
+        "type": "array"
+      },
+      "roughness": {
+        "default": 0.33,
+        "description": "Surface roughness.",
+        "max": 1,
+        "min": 0,
+        "type": "number"
+      }
+    },
+    "key": "material/plastic",
+    "match": {
+      "fields": {
+        "finish": [
+          "plastic"
+        ]
+      }
+    },
+    "result": "sRGB bytes, linear base colour, metallic and roughness factors.",
+    "sources": [
+      "helper/material/plastic/working.py"
+    ],
+    "status": "Verified",
+    "title": "Moulded plastic",
+    "use": "Set the colour and finish of a moulded plastic surface in Blender or glTF.",
+    "used_by": []
+  },
+  {
+    "avoid": "a measured spectral response or a transparent material is required.",
+    "dependencies": [
+      "helper/material/settings.py"
+    ],
+    "examples": [
+      {
+        "input": "examples/01_typical/input.yaml",
+        "preview": "examples/01_typical/preview.svg"
+      }
+    ],
+    "inputs": {
+      "metallic": {
+        "default": 0,
+        "description": "Metallic factor.",
+        "max": 1,
+        "min": 0,
+        "type": "number"
+      },
+      "rgb": {
+        "default": [
+          0,
+          177,
+          183
+        ],
+        "description": "Three integer sRGB channels from 0 to 255.",
+        "type": "array"
+      },
+      "roughness": {
+        "default": 0.4,
+        "description": "Surface roughness.",
+        "max": 1,
+        "min": 0,
+        "type": "number"
+      }
+    },
+    "key": "material/printed_pla",
+    "match": {
+      "fields": {
+        "finish": [
+          "printed_pla"
+        ]
+      }
+    },
+    "result": "sRGB bytes, linear base colour, metallic and roughness factors.",
+    "sources": [
+      "helper/material/printed_pla/working.py"
+    ],
+    "status": "Verified",
+    "title": "Printed PLA",
+    "use": "Set the colour and finish of a printed pla surface in Blender or glTF.",
+    "used_by": [
+      "oobb_part_plate_captive_nut_m3_basic_10_width_10_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_11_width_11_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_12_width_12_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_13_width_13_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_15_width_7_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_3_width_3_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_5_width_5_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_6_width_6_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_8_width_8_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_basic_9_width_9_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_10_width_10_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_11_width_11_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_12_width_12_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_13_width_13_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_15_width_7_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_3_width_3_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_5_width_5_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_6_width_6_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_7_width_7_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_8_width_8_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_magnet_corner_9_width_9_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_10_width_10_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_11_width_11_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_12_width_12_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_13_width_13_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_15_width_7_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_3_width_3_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_5_width_5_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_6_width_6_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_7_width_7_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_8_width_8_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m3_variety_b_9_width_9_height_9_assembly_depth_pair_6_depth",
+      "oobb_part_plate_captive_nut_m6_basic_10_width_10_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_11_width_11_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_12_width_12_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_13_width_13_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_15_width_7_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_5_width_5_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_6_width_6_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_7_width_7_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_8_width_8_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_basic_9_width_9_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_10_width_10_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_11_width_11_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_12_width_12_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_13_width_13_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_15_width_7_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_3_width_3_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_5_width_5_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_6_width_6_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_7_width_7_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_8_width_8_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_magnet_corner_9_width_9_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_10_width_10_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_11_width_11_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_12_width_12_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_13_width_13_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_15_width_7_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_3_width_3_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_5_width_5_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_6_width_6_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_8_width_8_height_12_assembly_depth_pair_9_depth",
+      "oobb_part_plate_captive_nut_m6_variety_b_9_width_9_height_12_assembly_depth_pair_9_depth"
+    ]
+  },
+  {
+    "avoid": "a measured spectral response or a transparent material is required.",
+    "dependencies": [
+      "helper/material/settings.py"
+    ],
+    "examples": [
+      {
+        "input": "examples/01_typical/input.yaml",
+        "preview": "examples/01_typical/preview.svg"
+      }
+    ],
+    "inputs": {
+      "metallic": {
+        "default": 0,
+        "description": "Metallic factor.",
+        "max": 1,
+        "min": 0,
+        "type": "number"
+      },
+      "rgb": {
+        "default": [
+          42,
+          42,
+          45
+        ],
+        "description": "Three integer sRGB channels from 0 to 255.",
+        "type": "array"
+      },
+      "roughness": {
+        "default": 0.61,
+        "description": "Surface roughness.",
+        "max": 1,
+        "min": 0,
+        "type": "number"
+      }
+    },
+    "key": "material/rubber",
+    "match": {
+      "fields": {
+        "finish": [
+          "rubber"
+        ]
+      }
+    },
+    "result": "sRGB bytes, linear base colour, metallic and roughness factors.",
+    "sources": [
+      "helper/material/rubber/working.py"
+    ],
+    "status": "Verified",
+    "title": "Rubber grip",
+    "use": "Set the colour and finish of a rubber grip surface in Blender or glTF.",
+    "used_by": []
+  },
+  {
+    "avoid": "a measured spectral response or a transparent material is required.",
+    "dependencies": [
+      "helper/material/settings.py"
+    ],
+    "examples": [
+      {
+        "input": "examples/01_typical/input.yaml",
+        "preview": "examples/01_typical/preview.svg"
+      }
+    ],
+    "inputs": {
+      "metallic": {
+        "default": 0.68,
+        "description": "Metallic factor.",
+        "max": 1,
+        "min": 0,
+        "type": "number"
+      },
+      "rgb": {
+        "default": [
+          145,
+          148,
+          150
+        ],
+        "description": "Three integer sRGB channels from 0 to 255.",
+        "type": "array"
+      },
+      "roughness": {
+        "default": 0.4,
+        "description": "Surface roughness.",
+        "max": 1,
+        "min": 0,
+        "type": "number"
+      }
+    },
+    "key": "material/steel",
+    "match": {
+      "fields": {
+        "finish": [
+          "steel"
+        ]
+      }
+    },
+    "result": "sRGB bytes, linear base colour, metallic and roughness factors.",
+    "sources": [
+      "helper/material/steel/working.py"
+    ],
+    "status": "Verified",
+    "title": "Brushed steel",
+    "use": "Set the colour and finish of a brushed steel surface in Blender or glTF.",
+    "used_by": []
+  }
+]

@@ -1,6 +1,6 @@
 # Combined captive-nut plate presentation
 
-`python action_make_all.py` populates the 44 printable designs, materializes
+`python action_make_all.py` populates the 66 printable designs, materializes
 OOMP metadata, generates OpenSCAD sources/STLs/previews and flat face DXFs, then
 renders and documents the catalogue. SolidCraft is disabled throughout this path.
 Its source code and configuration remain for reference; generated native CAD,
@@ -18,7 +18,11 @@ nuts and end 1 mm above the bottom. The 10x10 joining grid includes its centre.
 All nut cutters retain OOBB overhangs. DXFs provide flat face profiles and pilot
 holes; edge rounding and countersinking require subsequent machining.
 
-`python render_plates.py` refreshes 88 presentation sheets (264 views) directly
+Variety B has four plain M6 through-holes at the outer grid positions. The two-layer and pause models share those positions. Indexed exports keep the base in part_1 and face in part_2. [Project guide](../README_AI.md)
+
+The editable [Blender scene](../source_file/image_main/working.blend) shows the actual M6 7 × 7 pair in assembly position. The clamps, tube and tools illustrate one application. `python working_scene.py` renders the scene and refreshes the main image crops.
+
+`python render_plates.py` refreshes 132 presentation sheets (396 views) directly
 from the OpenSCAD meshes. The inherited Blender studio uses satin teal PLA,
 orthographic cameras and a warm white background. Each 1600x1000 sheet includes
 angled, top and underside views of both pieces and their measured footprint.
@@ -34,6 +38,7 @@ Windows install directory; `BLENDER_EXE` or `--blender` can override it.
 python -m unittest discover -s tests
 python presentation/scripts/verify_geometry.py
 python presentation/scripts/verify_plates.py
+python presentation/scripts/verify_pieces.py
 python presentation/scripts/verify_pause_print.py
 ```
 

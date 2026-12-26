@@ -1,0 +1,11 @@
+parent: oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth
+index: 2
+role: face
+name: Printed face
+folder: part_2
+plate: 1
+links:
+  a: https://oom.lt/a/4b6rvb_2
+  bip: https://oom.lt/bip/hover_success_shaft_critic_2
+  md5: https://oom.lt/md5/6e7b0b_2
+  oomp: https://oom.lt/oomp/oobb_part_plate_captive_nut_m3_basic_7_width_7_height_9_assembly_depth_pair_6_depth_2

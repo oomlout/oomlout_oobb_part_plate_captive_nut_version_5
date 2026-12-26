@@ -13,6 +13,8 @@ import trimesh
 import yaml
 from PIL import Image
 from plate_layout import layout
+from working_printed_pieces import book_part, describe
+from oomp_labels import printed_codes
 sys.path.insert(0,str(Path(__file__).resolve().parent / "components"))
 from plate_assembly import assembly_booklet, assembly_viewer
 
@@ -30,9 +32,7 @@ def records():
 
 
 def hardware_code(identity):
-    n=int(hashlib.md5(identity.encode()).hexdigest()[:6],16);chars='0123456789abcdefghijklmnopqrstuvwxyz';result=''
-    while n:result=chars[n%36]+result;n//=36
-    return result or '0'
+    return printed_codes({"id":identity})[0]
 
 
 def annulus(outer, inner, height, sections=6):
@@ -53,7 +53,7 @@ def combined(mesh,points,z):
     return trimesh.util.concatenate(copies)
 
 
-def prepare(part_filter=""):
+def prepare(part_filter="", views_only=False):
     CACHE.mkdir(parents=True,exist_ok=True)
     jobs=[]; books=[]
     def job(target,objects):
@@ -82,10 +82,8 @@ def prepare(part_filter=""):
                                   ('magnet_group',magnet,d['magnets'],d['magnet_floor'])]:
             if points:
                 path=stage/(key+'.stl');combined(mesh,points,z).export(path);sources[key]=path
-        parts={
-            'base':dict(key='base',id=name,name='Printed base',quantity=1),
-            'face':dict(key='face',id=name,name='Printed face',quantity=1),
-        }
+        rows = describe(folder,part["oobb_details"]["printed_pieces"]) if views_only else json.loads((folder/"pieces.json").read_bytes())
+        parts = {row["role"]: book_part(row, URL) for row in rows}
         entries=[('working_nut',f"{d['radius_name'].upper()} working nut",'hardware_nut_'+d['radius_name'],len(d['nuts'])),
                  ('joining_nut','M3 joining nut','hardware_nut_m3',len(d['fasteners'])),
                  ('screw',f'M3 × {length} countersunk',f'hardware_screw_countersunk_hex_head_black_m3_diameter_{length}_mm_length',len(d['fasteners']))]
@@ -108,13 +106,19 @@ def prepare(part_filter=""):
         state4=state3+[inst(sources['screw_group'],'steel')]
         for i,state in enumerate((state1,state2,state3,state4),1):job(raw/f'step_{i:02d}.png',state)
         job(raw/'book_cover.png',state4)
-        for key in parts:job(raw/('part_'+key+'.png'),[inst(sources[key],'teal' if key in ('base','face') else 'steel')])
+        if not views_only:
+            for row in rows:
+                shutil.copyfile(folder/row["folder"]/"3dpr.png",raw/("part_"+row["role"]+".png"))
+        for key in hardware.keys() & parts.keys():
+            job(raw/("part_"+key+".png"),[inst(sources[key],"steel")])
         details=[f"{d['width_mm']} × {d['height_mm']} mm; {d['assembly_depth']} mm assembled thickness.",
                  f"Two-piece assembly uses {len(d['nuts'])} {d['radius_name'].upper()} working nuts and {len(d['fasteners'])} M3 joining nuts and screws.",
                  'The one-piece Bambu Studio plate pauses after the base. Set the same height manually if slicing the STL.',
                  'Physical print and hardware fit have not been verified.',NOTICE]
+        if d['mounts']:
+            details.insert(2,"Leave the four plain M6 corner holes clear for mounting bolts.")
         if d['magnets']:details.insert(2,f"Fit {len(d['magnets'])} nominal 10 × 3 mm magnets; verify their polarity.")
-        book=dict(cover_title='Captive-nut plate',cover_subtitle=f"{d['radius_name'].upper()} / {d['width']} × {d['height']} / {part['variant'].replace('_',' ')}",
+        book=dict(cover_title='Captive-nut plate',cover_subtitle=f"{d['radius_name'].upper()} / {d['width']} × {d['height']} / {part['variant'].replace('variety_b','variety B').replace('_',' ')}",
                   logo_svg='source_file/oomlout_logo_unshaded_original.svg',logo_symbol_subpaths=3,project_url=URL,
                   project_name=name,details_title='Dimensions and preparation',details=details,summary_title='Printed parts',
                   hardware_title='Hardware',summary_step=True,summary_view='book_cover',signature_pages=4,
@@ -127,7 +131,8 @@ def prepare(part_filter=""):
 
 
 def main(**kwargs):
-    jobs,books=prepare(kwargs.get("filter", ""))
+    views_only = kwargs.get("views_only",False)
+    jobs,books=prepare(kwargs.get("filter", ""),views_only)
     executable=shutil.which('blender')
     if not executable:raise FileNotFoundError('Blender is required for assembly illustrations')
     hashfile=CACHE/'render_hashes.json'
@@ -168,16 +173,18 @@ def main(**kwargs):
         if not selected:return
         jobfile=CACHE/f'jobs_{batch}.json';jobfile.write_text(json.dumps(selected),encoding='utf-8')
         with (CACHE/f'blender_{batch}.log').open('w') as log:
-            subprocess.run([executable,'--background','--python-exit-code','1','--python',str(TOOLS/'render.py'),'--',str(jobfile)],stdout=log,stderr=subprocess.STDOUT,check=True)
+            subprocess.run([executable,'--background','--threads','4','--python-exit-code','1','--python',str(TOOLS/'render.py'),'--',str(jobfile)],stdout=log,stderr=subprocess.STDOUT,check=True)
     with ThreadPoolExecutor(max_workers=2) as pool:list(pool.map(run,range(2)))
     for source, target in copies:
         shutil.copyfile(source, target)
     if kwargs.get('filter'):previous.update(hashes);hashes=previous
     hashfile.write_text(json.dumps(hashes,indent=2),encoding='utf-8')
+    if views_only:
+        return
     for output,data in books:
         with (output/'parts.csv').open('w',newline='',encoding='utf-8') as stream:
-            writer=csv.writer(stream);writer.writerow(['part','quantity','identity','hardware_url'])
-            for item in data['parts'].values():writer.writerow([item['name'],item['quantity'],item['id'],item.get('short_url','')])
+            writer=csv.writer(stream);writer.writerow(['part','quantity','identity','short_url','source'])
+            for item in data['parts'].values():writer.writerow([item['name'],item['quantity'],item['id'],item.get('short_url',''),item.get('identity_source','')])
         assembly_booklet.publish(output=output,data=data)
         assembly_booklet.review_outputs(output=output,data=data)
         assembly_viewer.publish(output=output,data=data)
@@ -196,4 +203,5 @@ if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--filter',default='')
+    parser.add_argument('--views-only',action='store_true',help='Prepare the cumulative views before the indexed pieces are available')
     main(**vars(parser.parse_args()))

@@ -4,6 +4,7 @@ from pathlib import Path
 
 from flask import Blueprint, current_app, flash, redirect, render_template, request, url_for
 
+import part_details
 from webserver.presentation import build_form_values, select_family
 from webserver.services import config_form, source_writer
 
@@ -25,12 +26,12 @@ def add_item():
     if request.method == "POST":
         submitted = request.form.to_dict()
         try:
-            result = source_writer.write_manual_entry(
-                Path(current_app.config["MANUAL_QUEUE_PATH"]),
-                submitted,
-                family_config,
-            )
-        except source_writer.ValidationError as exc:
+            values = source_writer.build_form_response(submitted, family_config)
+            from working_oomp_populate import plate
+            values = plate(**values)
+            root = Path(current_app.config["REPO_ROOT"])
+            target = part_details.create_definition(root, values)
+        except ValueError as exc:
             flash(str(exc), "error")
             form_values = build_form_values(family_config, submitted)
             return render_template(
@@ -43,7 +44,7 @@ def add_item():
             )
 
         flash(
-            f"Recorded manual entry #{result['entry_count']} in {result['target_file']}.",
+            f"Created {target.relative_to(root).as_posix()}. Run generation to build the part.",
             "success",
         )
         return redirect(url_for("manual.add_item", family=selected_slug))

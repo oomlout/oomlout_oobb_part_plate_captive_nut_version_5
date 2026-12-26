@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import sys
 from zipfile import ZipFile
+from types import SimpleNamespace
+from functools import lru_cache
 import trimesh
 import yaml
 
@@ -12,10 +14,10 @@ sys.path.insert(0,str(ROOT/'components/print_profiles'))
 from project_summary import SummaryPlate,arrange,xy
 from print_projects import publish_print_projects,slice_print_projects
 from print_project_readmes import update_print_links
-from working_oomp_populate import build_oomp_id, catalogue
 
 
 def records(part_filter=""):
+    from working_oomp_populate import build_oomp_id, catalogue
     for definition in catalogue():
         identity = build_oomp_id(definition)
         if part_filter not in identity:
@@ -24,13 +26,37 @@ def records(part_filter=""):
         yield folder, yaml.safe_load((folder / "working.yaml").read_bytes())
 
 
-def main(**kwargs):
-    part_filter=kwargs.get('filter','')
-    template=ROOT/'source_file/print_profiles/default.3mf'
+TEMPLATE = ROOT / "source_file/print_profiles/default.3mf"
+
+
+@lru_cache(maxsize=1)
+def printer_limits(template=TEMPLATE):
     with ZipFile(template) as z: printer=json.loads(z.read('Metadata/project_settings.config'))
     corners=xy(printer['printable_area']); bed=corners.max(axis=0)-corners.min(axis=0)
     excluded=[(p.min(axis=0),p.max(axis=0)) for p in xy(printer.get('bed_exclude_area',[])).reshape(-1,4,2)]
-    limits=(bed,excluded,float(printer['printable_height']))
+    return bed,excluded,float(printer['printable_height'])
+
+
+def face_plate_number(geometry):
+    """Check both the bed perimeter and the profile's excluded area at intake."""
+    pieces = []
+    for role in ("base","face"):
+        size = [geometry["width_mm"],geometry["height_mm"],geometry[f"{role}_depth"]]
+        pieces.append((role,SimpleNamespace(extents=size)))
+    limits = printer_limits()
+    try:
+        arrange(pieces,*limits)
+    except ValueError:
+        for piece in pieces:
+            arrange([piece],*limits)
+        return 2
+    return 1
+
+
+def main(**kwargs):
+    part_filter=kwargs.get('filter','')
+    template=TEMPLATE
+    limits=printer_limits(template)
     plates=[]
     for folder, data in records(part_filter):
         details=data['oobb_details']; nut=details['radius_name'].upper();size=f"{details['width']} × {details['height']}";variant=details['variant'].replace('_',' ')
@@ -43,6 +69,7 @@ def main(**kwargs):
         rel=source.relative_to(ROOT).as_posix()
         notes='Insert the working nuts; fit the face and secure with M3 hardware.'
         if details['variant']=='magnet_corner':notes+=' Insert magnets with matching polarity before closing.'
+        if details['variant']=='variety_b':notes+=' Keep the four M6 corner holes clear.'
         try:arrange(pieces,*limits)
         except ValueError:
             for title,piece in pieces:
@@ -50,6 +77,8 @@ def main(**kwargs):
                 plates.append(SummaryPlate(part_id=folder.name,name=f'{name} · {title}',pieces=[(title,piece)],source_stls=[rel],notes=notes))
         else:
             plates.append(SummaryPlate(part_id=folder.name,name=f'{name} · Base and face',pieces=pieces,source_stls=[rel],notes=notes))
+        if [p["plate"] for p in details["printed_pieces"]] != ([1,1] if len(plates[-1].pieces)==2 else [1,2]):
+            raise ValueError(f"Indexed plate numbers disagree with P1S layout for {folder.name}")
         pause=folder/"3dpr_pause.stl"
         single=trimesh.load_mesh(pause)
         pause_notes=f"Bambu Studio pauses after {details['depth']} mm. Insert the nuts"

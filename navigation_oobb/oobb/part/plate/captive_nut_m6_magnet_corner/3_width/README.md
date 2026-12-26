@@ -4,4 +4,4 @@
 
 [Parent category](../)
 
-- [3_height](3_height/)
+- [M6 3 × 3 captive-nut plate (magnet corners)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_3_width_3_height_12_assembly_depth_pair_9_depth/)

@@ -4,4 +4,4 @@
 
 [Parent category](../)
 
-- [11_height](11_height/)
+- [M6 11 × 11 captive-nut plate (basic)](../../../../../../parts/oobb_part_plate_captive_nut_m6_basic_11_width_11_height_12_assembly_depth_pair_9_depth/)

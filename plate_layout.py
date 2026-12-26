@@ -33,10 +33,16 @@ def fastening_axis(span, pitch):
 def layout(width=3, height=3, radius_name="m6", variant="basic", joining=True, **_):
     if any(type(n) is not int or n < 3 for n in (width, height)):
         raise ValueError("Plate width and height must be integer OOBB sizes of at least 3")
-    if radius_name not in ("m3", "m6") or variant not in ("basic", "magnet_corner"):
-        raise ValueError("Expected m3/m6 and basic/magnet_corner")
+    if radius_name not in ("m3", "m6") or variant not in ("basic", "magnet_corner", "variety_b"):
+        raise ValueError("Expected m3/m6 and basic/magnet_corner/variety_b")
     depth = 12 if radius_name == "m6" else 9
     pitch = 15 if radius_name == "m6" else 7.5
+    # Keep the fixed OOBB family contract explicit in definition-backed builds.
+    for key, expected in (("pitch_mm",pitch), ("face_depth_mm",FACE_DEPTH), ("mount_size","m6"),
+                          ("magnet_diameter_mm",2*MAGNET_RADIUS), ("magnet_height_mm",MAGNET_DEPTH),
+                          ("magnet_floor_mm",MIN_WALL)):
+        if _.get(key, expected) != expected:
+            raise ValueError(f"{key} must be {expected} for this plate family")
     sx, sy = (width - 1) * 15, (height - 1) * 15
     grid = list(product(axis(sx, pitch), axis(sy, pitch)))
     # M6 fasteners occupy interstitial positions, preserving all M6 nuts.
@@ -46,6 +52,12 @@ def layout(width=3, height=3, radius_name="m6", variant="basic", joining=True, *
     if radius_name == "m3" and variant == "magnet_corner":
         fx -= 15 if width == 3 else 0
         fy -= 15 if height == 3 else 0
+    mounts = []
+    if variant == "variety_b":
+        # Plain through mounts on the four outer OOBB grid intersections.
+        mounts = list(product((-sx/2, sx/2), (-sy/2, sy/2)))
+        if radius_name == "m3":
+            fx, fy = sx-15, sy-15
     fasteners = list(product(fastening_axis(fx, pitch), fastening_axis(fy, pitch)))
     magnets = []
     if variant == "magnet_corner":
@@ -70,20 +82,21 @@ def layout(width=3, height=3, radius_name="m6", variant="basic", joining=True, *
     # at M3 joining positions and omit all dedicated assembly hardware.
     if not joining:
         fasteners = []
-    nuts = [p for p in grid if p not in omitted and p not in fasteners]
+    nuts = [p for p in grid if p not in mounts and p not in omitted and p not in fasteners]
     return dict(width=width, height=height, width_mm=width*15-1, height_mm=height*15-1,
                 radius_name=radius_name, variant=variant, assembly_depth=depth,
                 base_depth=depth-FACE_DEPTH, face_depth=FACE_DEPTH, pitch=pitch,
                 face_offset_y=height*15-1+10, print_gap=10, magnet_floor=1,
                 magnet_pocket_depth=depth-FACE_DEPTH-1, face_edge_radius=1.5,
-                face_top_radius=1.5, face_bottom_radius=0,
+                face_top_radius=_.get("face_top_radius_mm",1.5), face_bottom_radius=0,
+                plan_radius=_.get("plan_radius_mm",5),
                 grid=grid, holes=nuts, nuts=nuts, fasteners=fasteners,
-                magnets=magnets, omitted=omitted)
+                mounts=mounts, magnets=magnets, omitted=omitted)
 
 
 def describe_part(part):
     data = layout(**part["oobb_details"])
     return json.loads(json.dumps({key: data[key] for key in ("width_mm", "height_mm", "assembly_depth", "base_depth",
-            "face_depth", "pitch", "holes", "nuts", "fasteners", "magnets", "omitted",
+            "face_depth", "pitch", "holes", "nuts", "fasteners", "magnets", "mounts", "omitted",
             "face_offset_y", "print_gap", "magnet_floor", "magnet_pocket_depth", "face_edge_radius",
             "face_top_radius", "face_bottom_radius")}))

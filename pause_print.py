@@ -37,8 +37,9 @@ def assembled_source(part):
             oobb.opsc_make_object(str(path), thing["components"], mode="3dpr",
                                   save_type="none", resolution=100, overwrite=True)
             source = inline_rim(path)
+    inserts = "working nuts and magnets" if d["magnets"] else "working nuts"
     return (f"// Finish the base through Z={d['base_depth']:g} mm; pause before the first layer above it.\n"
-            "// Insert the working nuts and magnets, then resume. Set the pause in your slicer.\n"
+            f"// Insert the {inserts}, then resume. Set the pause in your slicer.\n"
             "// One-piece version: no joining screws, countersinks or underside joining-nut pockets.\n"
             + source)
 

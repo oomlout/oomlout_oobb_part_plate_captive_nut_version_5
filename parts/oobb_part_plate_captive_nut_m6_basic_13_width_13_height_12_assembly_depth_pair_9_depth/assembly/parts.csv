@@ -1,6 +1,6 @@
-part,quantity,identity,hardware_url
-Printed base,1,oobb_part_plate_captive_nut_m6_basic_13_width_13_height_12_assembly_depth_pair_9_depth,
-Printed face,1,oobb_part_plate_captive_nut_m6_basic_13_width_13_height_12_assembly_depth_pair_9_depth,
-M6 working nut,169,hardware_nut_m6,https://oom.lt/a/hcps
-M3 joining nut,16,hardware_nut_m3,https://oom.lt/a/3vb5b
-M3 × 12 countersunk,16,hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length,https://oom.lt/a/1qf1u
+part,quantity,identity,short_url,source
+Printed base,1,oobb_part_plate_captive_nut_m6_basic_13_width_13_height_12_assembly_depth_pair_9_depth/part_1,https://oom.lt/a/76mshg_1,https://github.com/oomlout/oomlout_oobb_part_plate_captive_nut_version_5/tree/main/parts/oobb_part_plate_captive_nut_m6_basic_13_width_13_height_12_assembly_depth_pair_9_depth/part_1
+Printed face,1,oobb_part_plate_captive_nut_m6_basic_13_width_13_height_12_assembly_depth_pair_9_depth/part_2,https://oom.lt/a/76mshg_2,https://github.com/oomlout/oomlout_oobb_part_plate_captive_nut_version_5/tree/main/parts/oobb_part_plate_captive_nut_m6_basic_13_width_13_height_12_assembly_depth_pair_9_depth/part_2
+M6 working nut,169,hardware_nut_m6,https://oom.lt/a/hcpsye,
+M3 joining nut,16,hardware_nut_m3,https://oom.lt/a/3vb5bz,
+M3 × 12 countersunk,16,hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length,https://oom.lt/a/1qf1ul,

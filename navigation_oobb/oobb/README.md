@@ -4,4 +4,4 @@
 
 [Parent category](../)
 
-- [part](part/)
+- [part](part/plate/)

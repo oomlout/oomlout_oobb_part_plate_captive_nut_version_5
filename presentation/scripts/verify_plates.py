@@ -33,9 +33,14 @@ def main():
     pages = [ROOT / "README.md", ROOT / "PAUSE_PRINT.md", ROOT / "BUILD_ASSEMBLY.md",
              *ROOT.glob("output/main/README.md"), *ROOT.glob("parts/*/README.md"),
              *ROOT.glob("navigation_oobb/**/README.md")]
+    pages.extend([ROOT/"README_AI.md", ROOT/"config/part_details/README.md",
+                  *ROOT.glob("parts/*/README_AI.md"), *ROOT.glob("parts/*/part_*/README.md")])
     links = 0
     for page in pages:
         content = page.read_text(encoding="utf-8")
+        for src in re.findall(r'<img src="([^"]+)"',content):
+            assert (page.parent/unquote(src)).is_file(), (page,src)
+            links += 1
         for url in re.findall(r'\]\(([^)]+)\)', content):
             if "://" in url or url.startswith("#"):
                 continue
@@ -46,7 +51,9 @@ def main():
         assert "(3dpr_presentation.png)" in (metadata.parent / "README.md").read_text()
     nav_files = [p for p in (ROOT / "navigation_oobb").rglob("*") if p.is_file()]
     assert all(p.name in ("README.md", "oomp_id.txt", "3dpr.stl") for p in nav_files)
-    for identifier in (ROOT / "navigation_oobb").rglob("oomp_id.txt"):
+    identifiers = list((ROOT / "navigation_oobb").rglob("oomp_id.txt"))
+    assert {p.read_text().strip() for p in identifiers} == {p.parent.name for p in parts}
+    for identifier in identifiers:
         assert {p.name for p in identifier.parent.iterdir()} == {"README.md", "oomp_id.txt", "3dpr.stl"}
         identity = identifier.read_text(encoding="utf-8").strip()
         assert sha(identifier.parent / "3dpr.stl") == sha(ROOT / "parts" / identity / "3dpr.stl")

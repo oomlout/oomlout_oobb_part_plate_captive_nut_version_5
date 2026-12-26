@@ -212,8 +212,7 @@ def update_part_manual(part_id: str):
     try:
         result = source_writer.write_part_manual_fields(
             manual_path,
-            request.form.to_dict(),
-            [field["name"] for field in manual_fields],
+            {field["name"]: request.form.get(field["name"], "").strip() for field in manual_fields},
         )
     except source_writer.ValidationError as exc:
         flash(str(exc), "error")

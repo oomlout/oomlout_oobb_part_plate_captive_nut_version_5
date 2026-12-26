@@ -51,11 +51,15 @@ def category_order(path):
     return [int(value) if value.isdigit() else value for value in re.split(r"(\d+)", path.name)]
 
 
+def variety_name(value):
+    return {"variety_b":"variety B · M6 corners", "magnet_corner":"magnet corners"}.get(value, value.replace("_"," "))
+
+
 def plate_title(part):
     details = part.get("oobb_details", {})
     if details.get("radius_name") and details.get("variant"):
         size = f"{details['width']} × {details['height']}"
-        variant = details["variant"].replace("_", " ")
+        variant = variety_name(details["variant"])
         return f"{details['radius_name'].upper()} {size} captive-nut plate ({variant})"
     return part.get("name_proper", part.get("name", part["id"]))
 
@@ -64,9 +68,14 @@ def part_page(part, source, page, navigation):
     part_id = part.get("id", source.name)
     title = plate_title(part)
     lines = [f"# {text(title)}", "", NOTICE, "", "## Summary", "",
-             "A removable-face OOBB captive-nut plate. The base holds the working nuts and underside M3 fastening nuts; "
-             "a separate 3 mm face retains the working nuts. Both pieces are laid out together in each editable OpenSCAD file and printable STL, with a 10 mm gap.",
+             "The base holds working nuts on top and M3 fastening nuts underneath. "
+             "A 3 mm face retains the working nuts. The two-piece print layout leaves a 10 mm gap between the base and face.",
              "", ORIGIN, ""]
+    if part.get("variant") == "variety_b":
+        lines += ["Four plain M6 holes pass through both layers at the outer grid corners. "
+                  "Use them to bolt the plate down. Leave these positions clear when loading nuts.", ""]
+    if (source / "README_AI.md").exists():
+        lines += [f"[Source and build notes]({link(source/'README_AI.md',page)})", ""]
     for name in ("3dpr_presentation.png", "3dpr.png", "initial_generated.png"):
         if (source / name).is_file():
             lines += [f"[![AI-generated CAD preview of {text(title)}]({link(source / name, page)})]({link(source, page)}/)", ""]
@@ -77,11 +86,14 @@ def part_page(part, source, page, navigation):
         if mesh.exists(): downloads.append(f"[{label}]({link(mesh,page)})")
     scad=source/"3dpr.scad"
     if scad.exists(): downloads.append(f"[OpenSCAD source]({link(scad,page)})")
+    for filename, label in (("face_laser_flat.dxf","Face DXF"),("3dpr_pause.scad","Pause source")):
+        if (source/filename).exists():
+            downloads.append(f"[{label}]({link(source/filename,page)})")
     if downloads: lines += [" | ".join(downloads), ""]
-    lines += ["## Details", "", f"**Full OOMP ID:** `{part_id}`", "",
+    lines += ["## Details", "", f"**Full OOMP ID** `{part_id}`", "",
               f"[Part folder]({link(source, page)}/) · "
               f"[OOBB navigation]({link(navigation, page)}/)", "",
-              "`3dpr` includes printing allowances; `true` is nominal geometry.", "",
+              "`3dpr` includes printing allowances. Use `true` for nominal geometry.", "",
               "| Field | Value |", "| --- | --- |"]
     details = part.get("oobb_details") or {}
     for key in ("item_specific", "width", "height", "depth"):
@@ -98,8 +110,10 @@ def part_page(part, source, page, navigation):
                 ("Base + face (mm)", f"{data['base_depth']} + {data['face_depth']}"),
                 ("Working hole pitch (mm)", data["pitch"]),
                 ("Working nuts", len(data["nuts"])), ("M3 face fasteners", len(data["fasteners"])),
+                ("Plain M6 corner holes", len(data.get("mounts", []))),
                 ("10 x 3 mm magnets", len(data["magnets"])), ("Omitted grid positions", len(data["omitted"]))):
             lines.append(f"| {label} | {value} |")
+        lines.append(f"| Taxonomy | {text(' / '.join(str(part[f'taxonomy_{i}']) for i in range(1,16) if part.get(f'taxonomy_{i}')))} |")
         lines += ["", "The face has a 1.5 mm top edge round and a flat underside.", ""]
         if (source / "3dpr_pause.stl").is_file():
             from plate_layout import layout
@@ -111,8 +125,6 @@ def part_page(part, source, page, navigation):
                 "Use the pause plate in the Bambu Studio project or set that height when slicing the STL.",
                 "",
             ]
-    taxonomy = [str(part[f"taxonomy_{i}"]) for i in range(1, 16) if part.get(f"taxonomy_{i}")]
-    lines += [f"| Taxonomy | {text(' / '.join(taxonomy))} |"]
     metadata = yaml.safe_dump(part, sort_keys=False, allow_unicode=True).rstrip()
     fence = "`" * max(3, max((len(m[0]) + 1 for m in re.finditer(r"`+", metadata)), default=3))
     lines += ["", "<details>", "<summary>Full part details: all working.yaml fields</summary>",
@@ -121,13 +133,30 @@ def part_page(part, source, page, navigation):
         lines += [part["cad_export_note"], ""]
     data = part.get("plate_layout", {})
     lines += ["## Parts", "", "Print the combined file once to obtain one base and one face. Nominal and print-adjusted models are alternatives.", ""]
+    piece_codes = {}
+    if (source/"pieces.json").exists():
+        lines += ["| Piece | Name | P1S plate | Label | Print files |","| --- | --- | --- | --- | --- |"]
+        for row in json.loads((source/"pieces.json").read_bytes()):
+            url = link(source/row["folder"],page)+"/"
+            code = row["links"]["a"]
+            label = f"[{code.removeprefix('https://')}]({code})"
+            piece_codes[row["role"]] = f"[{row['name']}]({url}) · {label}"
+            lines.append(f'| [<img src="{url}3dpr.png" width="100" alt="{row["name"]}">]({url}) '
+                         f'| [{row["name"]}]({url}) | {row["plate"]} | {label} | '
+                         f'[STL]({url}3dpr.stl) · [SCAD]({url}3dpr.scad) |')
+        lines.append("")
     if data:
         lines += [f"Use {len(data['nuts'])} {part['radius_name'].upper()} working nuts, "
                   f"{len(data['fasteners'])} M3 underside nuts and the same number of M3 countersunk screws. "
-                  f"Suggested screw length: {'12' if data['assembly_depth'] == 12 else '10'} mm overall, including the countersunk head; check actual hardware engagement.", ""]
+                  f"Use {'12' if data['assembly_depth'] == 12 else '10'} mm screws measured over the head. Check engagement with your hardware.", ""]
+        if data["assembly_depth"] == 9:
+            lines += ["A 10 mm screw can project about 1 mm below this 9 mm plate. Allow clearance beneath the base.", ""]
         if data["magnets"]:
-            lines += [f"Fit {len(data['magnets'])} magnets, nominal 10 mm diameter x 3 mm deep, from the nut side into the base pockets. The pocket floor is exactly 1 mm above the underside; pockets are 8 mm deep on M6 bases and 5 mm on M3 bases. "
-                      "Check polarity before securing them. Pockets use nominal dimensions; trial-fit your magnets.", ""]
+            lines += [f"Fit {len(data['magnets'])} magnets, nominal 10 mm diameter x 3 mm deep, from the nut side into the base pockets. The pocket floor is exactly 1 mm above the underside. Pockets are 8 mm deep on M6 bases and 5 mm on M3 bases. "
+                      "Check polarity before securing them. Trial-fit your magnets in the nominal pockets.", ""]
+    if navigation in page.parents and (source/"plates.yaml").is_file():
+        lines += [f"[Bambu Studio project]({link(source/'working.3mf',page)}) · "
+                  f"[Plate details]({link(source/'plates.yaml',page)})", ""]
     if (source / "reference/working-p1p-original.3mf").is_file():
         lines += [f"[Original P1P print project]({link(source / 'reference', page)}/)", ""]
     if (source / "working_pause_captive.3mf").is_file():
@@ -135,7 +164,7 @@ def part_page(part, source, page, navigation):
     lines += ["## Assembly", "", "Print both pieces flat with their bottoms on the bed. Seat the working nuts in the base's top hex pockets, "
               "place the face on top, and fasten it into M3 nuts inserted from underneath. "
               "The working nuts sit directly below the face, 3 mm below the assembled top surface. "
-              "All nut primitives enable overhang geometry; clear any bridging before assembly. "
+              "Clear any bridging from the nut pockets before assembly. "
               "The 3 mm face has M3 countersunk attachment holes, with 1.7 mm nominal or 1.9 mm print-adjusted head recesses. Laser-cut faces need a separate countersinking operation. Physical print and fit testing remains necessary.", ""]
     manifest=source / "assembly/assembly_manifest.json"
     if manifest.is_file():
@@ -146,7 +175,11 @@ def part_page(part, source, page, navigation):
         for number,step in enumerate(info['steps'],1):
             thumb=source/'assembly'/'thumbnails'/f'step_{number:02d}.png'
             full=source/'assembly'/'cards'/f'step_{number:02d}.png'
-            lines += [f"### {number}. {text(step['action'])}", "", f"[![Assembly step {number}]({link(thumb,page)})]({link(full,page)})", ""]
+            lines += [f"### {number}. {text(step['action'])}", ""]
+            for role in step.get("loose_parts", {}):
+                if role in piece_codes:
+                    lines += [piece_codes[role], ""]
+            lines += [f"[![Assembly step {number}]({link(thumb,page)})]({link(full,page)})", ""]
     return "\n".join(lines)
 
 
@@ -203,17 +236,38 @@ def generate_navigation(folder="parts", sort=None):
             continue
         page = navigation / relative / "README.md"
         title = "OOBB navigation" if relative == Path(".") else relative.name.replace("_", " ")
+        if relative.name.startswith("captive_nut_"):
+            _, _, radius, variant = relative.name.split("_",3)
+            title = f"{radius.upper()} captive-nut plates · {variety_name(variant)}"
+        elif relative.name=="plate":
+            title = "Choose a nut grid and corner style"
         lines = [f"# {title}", "", f"[Canonical parts]({link(source_root, page)}/)", ""]
         if relative != Path("."):
             lines += ["[Parent category](../)", ""]
+        if relative.name=="plate":
+            lines += ["M3 working nuts sit 7.5 mm apart. M6 working nuts sit 15 mm apart. "
+                      "Variety B leaves a plain M6 bolt hole at each corner on either grid.", ""]
         for child in sorted((p for p in directories if p != Path(".") and p.parent == relative), key=category_order):
-            target = leaves[child][0] if child in leaves else navigation / child
-            lines.append(f"- [{text(child.name)}]({link(target, page)}/)")
+            # Keep full taxonomy paths on disk, skip single-choice chains when browsing.
+            choice = child
+            while choice not in leaves:
+                options = [p for p in directories if p != Path(".") and p.parent == choice]
+                if len(options) != 1:
+                    break
+                choice = options[0]
+            if choice in leaves:
+                target, record = leaves[choice]
+                label = plate_title(record)
+            else:
+                target = navigation / choice
+                label = child.name.replace("captive_nut_m3_", "M3 · ").replace("captive_nut_m6_", "M6 · ")
+                label = label.replace("variety_b","variety B · M6 corners").replace("_"," ")
+            lines.append(f"- [{text(label)}]({link(target, page)}/)")
         if not leaves:
             lines.append("No active parts have been generated.")
         pages[relative / "README.md"] = "\n".join(lines) + "\n"
 
-    examples = sorted(leaves.values(), key=lambda item: (item[0].name != "oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_pair_9_depth", item[0].name))
+    examples = sorted(leaves.values(), key=lambda item: (not item[1].get("main_scene"), item[0].name))
     discovery = Path(".")
     while discovery not in leaves:
         children = [p for p in directories if p != Path(".") and p.parent == discovery]
@@ -229,22 +283,33 @@ def generate_navigation(folder="parts", sort=None):
             preview = source / "3dpr.png"
         if preview.is_file():
             hero = [f"[![AI-generated CAD preview of an OOBB plate]({link(preview, project / 'README.md')})]({link(source, project / 'README.md')}/)", "",
-                    f"Representative plate: [{text(plate_title(part))}]({link(source, project / 'README.md')}/).", ""]
+                    f"See the [{text(plate_title(part))}]({link(source, project / 'README.md')}/) shown in the workshop scene.", ""]
             break
+    from presentation.scripts.working_image_main import main_image_markdown
+    scene = main_image_markdown(root=project,alt="A teal captive-nut plate bolted to a maple bench holds two clamps around a brass tube")
+    lead = []
+    if scene:
+        lead = [scene, "", "The [Blender scene](source_file/image_main/working.blend) shows four M6 corner bolts anchoring the plate. "
+                "Two clamps use the captive nuts to hold a brass tube. The clamps and tools are illustrative.", ""]
+    if (project/"README_AI.md").exists():
+        lead += ["[Source and build notes](README_AI.md) · [Helper gallery](helper/)", ""]
     root_lines = [
         "# OOBB captive-nut plates", "",
         "Printable OOBB mounting plates provide reusable M3 or M6 threaded mounting points. "
         "Choose a removable face or a one-piece print that captures nuts during a print pause. "
-        "The magnet-corner versions accept 10 x 3 mm magnets.", "",
-        ORIGIN, "", NOTICE, "", *hero,
+        "The design uses the [OOBB grid by oomlout](https://github.com/oomlout/oomlout_oobb_version_5).", "",
+        *lead, ORIGIN, "", NOTICE, "",
         "## Details", "",
         f"Browse {len(leaves)} designs by size and variant. [OOBB navigation]({discovery_url})", "",
+        "Choose **basic** for the regular grid, **magnet corners** for 10 × 3 mm magnets, "
+        "or **variety B** for four plain M6 mounting holes through the plate. "
+        "The mounting holes replace the corner nut pockets on both M3 and M6 grids.", "",
         "Square sizes cover 3x3 and 5x5 through 13x13 OOBB units. The catalogue also includes 15x7. "
         "The outside dimensions are 15 mm per OOBB unit minus 1 mm on each axis. "
         "M3 uses a 7.5 mm hole pitch and a 9 mm assembled thickness. M6 uses a 15 mm pitch and a 12 mm thickness.", "",
         "Run `python action_make_all.py` to rebuild the catalogue. "
-        "Run `python working_navigation.py` to refresh the READMEs and navigation.", "",
-        "## Parts", "",
+        "Run `python action_generate_readmes.py` to refresh the READMEs and navigation.", "",
+        "## Parts", "", *hero,
         "Each design includes a two-piece STL with the base and countersunk face, a one-piece pause STL, "
         "and an editable Bambu Studio project with a programmed pause. "
         "Larger base and face pairs have separate printer plates where needed.", "",
@@ -253,19 +318,21 @@ def generate_navigation(folder="parts", sort=None):
         "Choose a design to see its hardware, printable files and assembly instructions.", "",
     ]
     guides=[]
-    for _, (source,part) in sorted(leaves.items(),key=lambda entry:str(entry[0])):
+    for _, (source,part) in sorted(leaves.items(),key=lambda entry:category_order(Path(entry[1][0].name))):
         folder=source/'assembly'
         if not (folder/'assembly_manifest.json').is_file():continue
         identity = part["id"]
         details = part.get("oobb_details", {})
         if details:
             title = (f"{details['radius_name'].upper()} {details['width']} x {details['height']} "
-                     f"{details['variant'].replace('_', ' ')}")
+                     f"{variety_name(details['variant'])}")
         else:
             title = part.get("name_proper", identity)
         base=os.environ.get('OOBB_ASSEMBLY_VIEWER_BASE','').rstrip('/')
         viewer=f"[Hosted viewer]({base}/parts/{quote(identity,safe='')}/assembly/assembly_instructions.html)" if base else f"[Offline viewer]({link(folder/'assembly_instructions.html',project/'README.md')})"
         guides.append(f"| [![{text(title)}]({link(folder/'thumbnail.png',project/'README.md')})]({link(source,project/'README.md')}/) | [{text(title)}]({link(source,project/'README.md')}/) | {viewer} | [PDF]({link(folder/'assembly_instructions.pdf',project/'README.md')}) |")
+    if (project/"output/main/plates.yaml").is_file():
+        root_lines.insert(root_lines.index("## Assembly"), "## 3D Print\n")
     if guides:root_lines += ["", "| Preview | Plate | Assembly viewer | Booklet |", "| --- | --- | --- | --- |", *guides, ""]
     canonical_pages[project / "README.md"] = generated_markdown(project / "README.md", "\n".join(root_lines))
 

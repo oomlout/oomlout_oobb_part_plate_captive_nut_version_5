@@ -25,6 +25,10 @@ def run_entry(filename, **kwargs):
     def record(name):
         return SimpleNamespace(main=lambda **options: calls.append((name, options)))
     modules = {name: record(name) for name in BACKENDS}
+    modules["working_scad"].export_pieces = record("export_pieces").main
+    modules["working_printed_pieces"] = record("working_printed_pieces")
+    modules["working_scene"] = record("working_scene")
+    modules["action_generate_readmes"] = SimpleNamespace(generate=lambda: calls.append(("readmes", {})))
     modules["render_plates"] = record("render_plates")
     modules["working_assembly"] = record("working_assembly")
     modules["working_3mf"] = record("working_3mf")
@@ -38,17 +42,17 @@ def run_entry(filename, **kwargs):
 class BuildEntryTests(unittest.TestCase):
     def test_make_all_runs_openscad_after_population(self):
         calls = run_entry("action_make_all.py")
-        self.assertEqual([name for name, _ in calls], [*BACKENDS[:3], "render_plates", "working_assembly", "working_3mf"])
+        self.assertEqual([name for name, _ in calls], [*BACKENDS[:3], "export_pieces", "working_printed_pieces", "render_plates", "working_assembly", "working_scene", "working_3mf", "readmes"])
         self.assertTrue(calls[1][1]["wait_for_completion"])
         part = ""
-        for _, options in calls[:-3]:
+        for _, options in calls[:-5]:
             self.assertEqual(options["filter"], part)
         self.assertTrue(calls[2][1]["generate_stl"])
         self.assertEqual(calls[2][1]["save_type"], "none")
         self.assertTrue(calls[2][1]["generate_png"])
-        self.assertEqual(calls[-3], ("render_plates", {"part_filter": part}))
-        self.assertEqual(calls[-2], ("working_assembly", {"filter": part}))
-        self.assertEqual(calls[-1], ("working_3mf", {"filter": part, "slice_profiles": False}))
+        self.assertEqual(calls[-5], ("render_plates", {"part_filter": part}))
+        self.assertEqual(calls[-4], ("working_assembly", {"filter": part}))
+        self.assertEqual(calls[-2], ("working_3mf", {"filter": part, "slice_profiles": False}))
 
     def test_make_all_cannot_enable_legacy_stl_through_stale_options(self):
         calls = run_entry("action_make_all.py", generate_stl=True, save_type="all", typ="all")
@@ -59,11 +63,11 @@ class BuildEntryTests(unittest.TestCase):
     def test_make_all_still_accepts_a_single_part_filter(self):
         part = "oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_base_9_depth"
         calls = run_entry("action_make_all.py", filter=part)
-        for _, options in calls[:-3]:
+        for _, options in calls[:-5]:
             self.assertEqual(options["filter"], part)
-        self.assertEqual(calls[-3], ("render_plates", {"part_filter": part}))
-        self.assertEqual(calls[-2], ("working_assembly", {"filter": part}))
-        self.assertEqual(calls[-1], ("working_3mf", {"filter": part, "slice_profiles": False}))
+        self.assertEqual(calls[-5], ("render_plates", {"part_filter": part}))
+        self.assertEqual(calls[-4], ("working_assembly", {"filter": part}))
+        self.assertEqual(calls[-2], ("working_3mf", {"filter": part, "slice_profiles": False}))
 
     def test_make_all_preserves_explicit_native_opt_out(self):
         calls = run_entry("action_make_all.py", run_solidcraft=False)
@@ -84,6 +88,7 @@ class BuildEntryTests(unittest.TestCase):
         for filename in ("action_make_scad.py", "action_make_scad_no_stl.py"):
             with self.subTest(filename=filename):
                 calls = run_entry(filename, run_solidcraft=True)
-                self.assertEqual([name for name, _ in calls], [
-                    "working_oomp_populate", "working_oomp", "working_scad",
-                ])
+                expected = list(BACKENDS[:3])
+                if filename == "action_make_scad.py":
+                    expected.extend(["export_pieces", "working_printed_pieces"])
+                self.assertEqual([name for name, _ in calls], [*expected, "readmes"])

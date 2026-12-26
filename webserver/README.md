@@ -1,6 +1,6 @@
 # Webserver
 
-Flask app for browsing generated parts from `parts/` and recording new manual entries into `working_manual.yaml`.
+Flask app for browsing generated parts from `parts/` and creating editable [plate definitions](../config/part_details/).
 
 ## Run
 
@@ -24,7 +24,7 @@ Part source directories are configurable through `config_part_source.yaml`.
 - `Reload Fast` promotes itself to a full rebuild if `config_ui.yaml` changes
 - `Reload All` rebuilds the cache from disk
 - `Run Generation` launches `action_make_all.py` in a separate visible Windows `cmd` window
-- `/add` records a new manual entry into `working_manual.yaml` at the repo root
+- `/add` creates a new `config/part_details/<id>/working.yaml` without overwriting existing designs
 - preview image selection is driven by `config_ui.yaml`
 - image previews are served through a derived-image route when possible instead of always using full-size originals
 - clicking preview images opens an in-page popup viewer with previous and next controls
@@ -80,5 +80,5 @@ Part source directories are configurable through `config_part_source.yaml`.
 
 - `config_form_base.yaml` is the default add-form config
 - `config_form.yaml` overrides it whenever that file exists
-- The default generic family exposes `taxonomy_1` through `taxonomy_15`
-- The webserver now records raw validated form values and does not perform taxonomy mapping
+- The plate form takes OOBB width, height, nut size and variant. It uses the same `plate()` factory as the one-line Python declaration.
+- Run Make All to build the new definition.

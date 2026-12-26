@@ -1,25 +1,27 @@
 <!-- oobb-presentation:start -->
-# M3 9 × 9 captive-nut plate (magnet corner)
+# M3 9 × 9 captive-nut plate (magnet corners)
 
 AI-generated CAD images and instructions. Errors possible.
 
 ## Summary
 
-A removable-face OOBB captive-nut plate. The base holds the working nuts and underside M3 fastening nuts; a separate 3 mm face retains the working nuts. Both pieces are laid out together in each editable OpenSCAD file and printable STL, with a 10 mm gap.
+The base holds working nuts on top and M3 fastening nuts underneath. A 3 mm face retains the working nuts. The two-piece print layout leaves a 10 mm gap between the base and face.
 
 This is an entirely AI-generated coding project. The source code is largely unreadable by humans, but usable generated files are included. It is published so others can use their own AI tools to understand, modify and regenerate the design.
 
-[![AI-generated CAD preview of M3 9 × 9 captive-nut plate (magnet corner)](3dpr_presentation.png)](./)
+[Source and build notes](README_AI.md)
 
-[Two-piece STL](3dpr.stl) | [One-piece STL](3dpr_pause.stl) | [Nominal STL](true.stl) | [OpenSCAD source](3dpr.scad)
+[![AI-generated CAD preview of M3 9 × 9 captive-nut plate (magnet corners)](3dpr_presentation.png)](./)
+
+[Two-piece STL](3dpr.stl) | [One-piece STL](3dpr_pause.stl) | [Nominal STL](true.stl) | [OpenSCAD source](3dpr.scad) | [Face DXF](face_laser_flat.dxf) | [Pause source](3dpr_pause.scad)
 
 ## Details
 
-**Full OOMP ID:** `oobb_part_plate_captive_nut_m3_magnet_corner_9_width_9_height_9_assembly_depth_pair_6_depth`
+**Full OOMP ID** `oobb_part_plate_captive_nut_m3_magnet_corner_9_width_9_height_9_assembly_depth_pair_6_depth`
 
 [Part folder](./) · [OOBB navigation](../../navigation_oobb/)
 
-`3dpr` includes printing allowances; `true` is nominal geometry.
+`3dpr` includes printing allowances. Use `true` for nominal geometry.
 
 | Field | Value |
 | --- | --- |
@@ -35,14 +37,15 @@ This is an entirely AI-generated coding project. The source code is largely unre
 | Working hole pitch (mm) | 7.5 |
 | Working nuts | 248 |
 | M3 face fasteners | 9 |
+| Plain M6 corner holes | 0 |
 | 10 x 3 mm magnets | 12 |
 | Omitted grid positions | 32 |
+| Taxonomy | oobb / part / plate / captive_nut_m3_magnet_corner / 9_width / 9_height / 9_assembly_depth / pair / 6_depth |
 
 The face has a 1.5 mm top edge round and a flat underside.
 
 The one-piece print takes 257 M3 nuts. Insert the nuts and magnets at the pause after 6 mm. Use the pause plate in the Bambu Studio project or set that height when slicing the STL.
 
-| Taxonomy | oobb / part / plate / captive_nut_m3_magnet_corner / 9_width / 9_height / 9_assembly_depth / pair / 6_depth |
 
 <details>
 <summary>Full part details: all working.yaml fields</summary>
@@ -62,6 +65,14 @@ bip_39_3_word_array:
 bip_39_3_word_no_space: addolympicsocial
 bip_39_3_word_space: add olympic social
 bip_39_3_word_underscore: add_olympic_social
+bip_39_4_word_array:
+- add
+- olympic
+- social
+- above
+bip_39_4_word_no_space: addolympicsocialabove
+bip_39_4_word_space: add olympic social above
+bip_39_4_word_underscore: add_olympic_social_above
 bip_39_full_array:
 - add
 - olympic
@@ -79,60 +90,38 @@ bip_39_full_no_space: addolympicsocialabovemanageuntiltooldadnoiseweirdembodysad
 bip_39_full_space: add olympic social above manage until tool dad noise weird embody
   sadness
 bip_39_full_underscore: add_olympic_social_above_manage_until_tool_dad_noise_weird_embody_sadness
+catalogue_order: 24
 depth: 6
 directory: parts/oobb_part_plate_captive_nut_m3_magnet_corner_9_width_9_height_9_assembly_depth_pair_6_depth
-filter: ''
-generate_dxf: true
-generate_png: true
-generate_stl: true
+face_depth_mm: 3
+face_top_radius_mm: 1.5
+fit: OOBB 3dpr allowances. Physical fit untested.
 height: 9
+helpers: &id001
+  blender: blender/printed
+  material: material/printed_pla
 id: oobb_part_plate_captive_nut_m3_magnet_corner_9_width_9_height_9_assembly_depth_pair_6_depth
 id_no_class: oobb_part_plate_captive_nut_m3_magnet_corner_9_width_9_height_9_assembly_depth_pair_6_depth
 id_no_size: oobb_part_plate_captive_nut_m3_magnet_corner_9_width_9_height_9_assembly_depth_pair_6_depth
 id_no_type: oobb_part_plate_captive_nut_m3_magnet_corner_9_width_9_height_9_assembly_depth_pair_6_depth
-id_oobb: oobb_part_plate_captive_nut_m3_magnet_corner_9_width_9_height_9_assembly_depth_pair_6_depth
 item_specific: captive_nut_m3_magnet_corner
-kwargs:
-  assembly_depth: 9
-  depth: 6
-  filter: ''
-  generate_dxf: true
-  generate_png: true
-  generate_stl: true
-  height: 9
-  modes:
-  - 'true'
-  - 3dpr
-  navigation: true
-  oobb_name: captive_nut_m3_magnet_corner
-  oomp_mode: project
-  oomp_run: true
-  overwrite: true
-  piece: pair
-  radius_name: m3
-  run_action: false
-  run_oomp: true
-  run_oomp_populate: true
-  run_svg: false
-  typ: all
-  variant: magnet_corner
-  wait_for_completion: true
-  width: 9
 link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_plate_captive_nut_m3_magnet_corner_9_width_9_height_9_assembly_depth_pair_6_depth
 link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_plate_captive_nut_m3_magnet_corner_9_width_9_height_9_assembly_depth_pair_6_depth
 link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_plate_captive_nut_m3_magnet_corner_9_width_9_height_9_assembly_depth_pair_6_depth
+magnet_diameter_mm: 10
+magnet_floor_mm: 1
+magnet_height_mm: 3
+material: PLA
 md5: 03334b3780486fdc7929b795df2521de
 md5_10: 03334b3780
 md5_10_upper: 03334B3780
 md5_5: '03334'
 md5_5_upper: '03334'
 md5_6: 03334b
-md5_6_alpha: 4hu3
-md5_6_alpha_upper: 4HU3
+md5_6_alpha: 4hu3yd
+md5_6_alpha_legacy: 4hu3
+md5_6_alpha_upper: 4HU3YD
 md5_6_upper: 03334B
-modes:
-- 'true'
-- 3dpr
 name: Oobb Part Plate Captive Nut M3 Magnet Corner 9 Width 9 Height 9 Assembly Depth
   Pair 6 Depth
 name_no_class: Oobb Part Plate Captive Nut M3 Magnet Corner 9 Width 9 Height 9 Assembly
@@ -149,17 +138,54 @@ name_upper: OOBB PART PLATE CAPTIVE NUT M3 MAGNET CORNER 9 WIDTH 9 HEIGHT 9 ASSE
   DEPTH PAIR 6 DEPTH
 oobb_details:
   assembly_depth: 9
+  catalogue_order: 24
   depth: 6
+  face_depth_mm: 3
+  face_top_radius_mm: 1.5
+  fit: OOBB 3dpr allowances. Physical fit untested.
   height: 9
+  helpers: *id001
+  item_specific: captive_nut_m3_magnet_corner
+  magnet_diameter_mm: 10
+  magnet_floor_mm: 1
+  magnet_height_mm: 3
+  material: PLA
   oobb_name: captive_nut_m3_magnet_corner
   oobb_type: plate
   piece: pair
+  pitch_mm: 7.5
+  plan_radius_mm: 5
+  printed_pieces: &id004
+  - index: 1
+    name: Printed base
+    plate: 1
+    role: base
+  - index: 2
+    name: Printed face
+    plate: 2
+    role: face
   radius_name: m3
+  reference: Project brief and existing captive-nut plate recipe.
   run_scad: true
   run_solidcraft: false
+  taxonomy_1: oobb
+  taxonomy_10: ''
+  taxonomy_11: ''
+  taxonomy_12: ''
+  taxonomy_13: ''
+  taxonomy_14: ''
+  taxonomy_15: ''
+  taxonomy_2: part
+  taxonomy_3: plate
+  taxonomy_4: captive_nut_m3_magnet_corner
+  taxonomy_5: 9_width
+  taxonomy_6: 9_height
+  taxonomy_7: 9_assembly_depth
+  taxonomy_8: pair
+  taxonomy_9: 6_depth
   variant: magnet_corner
   width: 9
-oobb_name: captive_nut_m3_magnet_corner
+oobb_type: plate
 oomlout_ai_roboclick_1:
   action_name: step_0_jinja_template_label_oomp.svg
   actions:
@@ -168,10 +194,21 @@ oomlout_ai_roboclick_1:
     convert_to_png: false
     dict_data:
       assembly_depth: 9
+      catalogue_order: 24
       depth: 6
       directory: parts\oobb_part_plate_captive_nut_m3_magnet_corner_9_width_9_height_9_assembly_depth_pair_6_depth
+      face_depth_mm: 3
+      face_top_radius_mm: 1.5
+      fit: OOBB 3dpr allowances. Physical fit untested.
       height: 9
+      helpers: &id002
+        blender: blender/printed
+        material: material/printed_pla
       item_specific: captive_nut_m3_magnet_corner
+      magnet_diameter_mm: 10
+      magnet_floor_mm: 1
+      magnet_height_mm: 3
+      material: PLA
       name: oobb_part_plate_captive_nut_m3_magnet_corner_9_width_9_height_9_assembly_depth_pair_6_depth
       name_proper: Oobb Part Plate Captive Nut M3 Magnet Corner 9 Width 9 Height 9
         Assembly Depth Pair 6 Depth
@@ -181,17 +218,57 @@ oomlout_ai_roboclick_1:
         ASSEMBLY DEPTH PAIR 6 DEPTH
       oobb_details:
         assembly_depth: 9
+        catalogue_order: 24
         depth: 6
+        face_depth_mm: 3
+        face_top_radius_mm: 1.5
+        fit: OOBB 3dpr allowances. Physical fit untested.
         height: 9
+        helpers: *id002
+        item_specific: captive_nut_m3_magnet_corner
+        magnet_diameter_mm: 10
+        magnet_floor_mm: 1
+        magnet_height_mm: 3
+        material: PLA
         oobb_name: captive_nut_m3_magnet_corner
         oobb_type: plate
         piece: pair
+        pitch_mm: 7.5
+        plan_radius_mm: 5
+        printed_pieces: &id003
+        - index: 1
+          name: Printed base
+          plate: 1
+          role: base
+        - index: 2
+          name: Printed face
+          plate: 2
+          role: face
         radius_name: m3
+        reference: Project brief and existing captive-nut plate recipe.
         run_scad: true
         run_solidcraft: false
+        taxonomy_1: oobb
+        taxonomy_10: ''
+        taxonomy_11: ''
+        taxonomy_12: ''
+        taxonomy_13: ''
+        taxonomy_14: ''
+        taxonomy_15: ''
+        taxonomy_2: part
+        taxonomy_3: plate
+        taxonomy_4: captive_nut_m3_magnet_corner
+        taxonomy_5: 9_width
+        taxonomy_6: 9_height
+        taxonomy_7: 9_assembly_depth
+        taxonomy_8: pair
+        taxonomy_9: 6_depth
         variant: magnet_corner
         width: 9
+      oobb_type: plate
       piece: pair
+      pitch_mm: 7.5
+      plan_radius_mm: 5
       plate_layout:
         assembly_depth: 9
         base_depth: 6
@@ -744,6 +821,7 @@ oomlout_ai_roboclick_1:
           - -50.0
         - - 61.0
           - 50.0
+        mounts: []
         nuts:
         - - -60.0
           - -37.5
@@ -1309,7 +1387,11 @@ oomlout_ai_roboclick_1:
         pitch: 7.5
         print_gap: 10
         width_mm: 134
+      printed_pieces: *id003
       radius_name: m3
+      reference: Project brief and existing captive-nut plate recipe.
+      run_scad: true
+      run_solidcraft: false
       taxonomy_1: oobb
       taxonomy_10: ''
       taxonomy_11: ''
@@ -1337,6 +1419,8 @@ oomlout_ai_roboclick_1:
   retries_until_complete: 0
 oomp_key: oomp_oobb_part_plate_captive_nut_m3_magnet_corner_9_width_9_height_9_assembly_depth_pair_6_depth
 piece: pair
+pitch_mm: 7.5
+plan_radius_mm: 5
 plate_layout:
   assembly_depth: 9
   base_depth: 6
@@ -1889,6 +1973,7 @@ plate_layout:
     - -50.0
   - - 61.0
     - 50.0
+  mounts: []
   nuts:
   - - -60.0
     - -37.5
@@ -2454,14 +2539,11 @@ plate_layout:
   pitch: 7.5
   print_gap: 10
   width_mm: 134
-project_name: C:\gh\oomlout_oobb_part_plate_captive_nut_version_5
+printed_pieces: *id004
 radius_name: m3
-run_action: false
-run_oomp: true
-run_oomp_populate: true
+reference: Project brief and existing captive-nut plate recipe.
 run_scad: true
-run_svg: false
-save_type: none
+run_solidcraft: false
 taxonomy_1: oobb
 taxonomy_10: ''
 taxonomy_11: ''
@@ -2614,9 +2696,16 @@ width: 9
 
 Print the combined file once to obtain one base and one face. Nominal and print-adjusted models are alternatives.
 
-Use 248 M3 working nuts, 9 M3 underside nuts and the same number of M3 countersunk screws. Suggested screw length: 10 mm overall, including the countersunk head; check actual hardware engagement.
+| Piece | Name | P1S plate | Label | Print files |
+| --- | --- | --- | --- | --- |
+| [<img src="part_1/3dpr.png" width="100" alt="Printed base">](part_1/) | [Printed base](part_1/) | 1 | [oom.lt/a/4hu3yd_1](https://oom.lt/a/4hu3yd_1) | [STL](part_1/3dpr.stl) · [SCAD](part_1/3dpr.scad) |
+| [<img src="part_2/3dpr.png" width="100" alt="Printed face">](part_2/) | [Printed face](part_2/) | 2 | [oom.lt/a/4hu3yd_2](https://oom.lt/a/4hu3yd_2) | [STL](part_2/3dpr.stl) · [SCAD](part_2/3dpr.scad) |
 
-Fit 12 magnets, nominal 10 mm diameter x 3 mm deep, from the nut side into the base pockets. The pocket floor is exactly 1 mm above the underside; pockets are 8 mm deep on M6 bases and 5 mm on M3 bases. Check polarity before securing them. Pockets use nominal dimensions; trial-fit your magnets.
+Use 248 M3 working nuts, 9 M3 underside nuts and the same number of M3 countersunk screws. Use 10 mm screws measured over the head. Check engagement with your hardware.
+
+A 10 mm screw can project about 1 mm below this 9 mm plate. Allow clearance beneath the base.
+
+Fit 12 magnets, nominal 10 mm diameter x 3 mm deep, from the nut side into the base pockets. The pocket floor is exactly 1 mm above the underside. Pockets are 8 mm deep on M6 bases and 5 mm on M3 bases. Check polarity before securing them. Trial-fit your magnets in the nominal pockets.
 
 <!-- oobb-print-projects:start -->
 ### Print plates
@@ -2636,11 +2725,13 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 ## Assembly
 
-Print both pieces flat with their bottoms on the bed. Seat the working nuts in the base's top hex pockets, place the face on top, and fasten it into M3 nuts inserted from underneath. The working nuts sit directly below the face, 3 mm below the assembled top surface. All nut primitives enable overhang geometry; clear any bridging before assembly. The 3 mm face has M3 countersunk attachment holes, with 1.7 mm nominal or 1.9 mm print-adjusted head recesses. Laser-cut faces need a separate countersinking operation. Physical print and fit testing remains necessary.
+Print both pieces flat with their bottoms on the bed. Seat the working nuts in the base's top hex pockets, place the face on top, and fasten it into M3 nuts inserted from underneath. The working nuts sit directly below the face, 3 mm below the assembled top surface. Clear any bridging from the nut pockets before assembly. The 3 mm face has M3 countersunk attachment holes, with 1.7 mm nominal or 1.9 mm print-adjusted head recesses. Laser-cut faces need a separate countersinking operation. Physical print and fit testing remains necessary.
 
 [Offline assembly viewer](assembly/assembly_instructions.html) · [Printable booklet](assembly/assembly_instructions.pdf)
 
 ### 1. Place the printed base with its nut pockets facing up.
+
+[Printed base](part_1/) · [oom.lt/a/4hu3yd_1](https://oom.lt/a/4hu3yd_1)
 
 [![Assembly step 1](assembly/thumbnails/step_01.png)](assembly/cards/step_01.png)
 
@@ -2649,6 +2740,8 @@ Print both pieces flat with their bottoms on the bed. Seat the working nuts in t
 [![Assembly step 2](assembly/thumbnails/step_02.png)](assembly/cards/step_02.png)
 
 ### 3. Align and place the printed face on the base.
+
+[Printed face](part_2/) · [oom.lt/a/4hu3yd_2](https://oom.lt/a/4hu3yd_2)
 
 [![Assembly step 3](assembly/thumbnails/step_03.png)](assembly/cards/step_03.png)
 

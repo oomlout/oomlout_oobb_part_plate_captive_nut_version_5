@@ -45,6 +45,9 @@ class NavigationTests(unittest.TestCase):
         for page in self.root.rglob("*.md"):
             self.assertNotIn("| File | Bytes |", page.read_text())
             for target in re.findall(r'\]\(([^)]+)\)', page.read_text()):
+                if target.startswith("https://"):
+                    self.assertEqual(target, "https://github.com/oomlout/oomlout_oobb_version_5")
+                    continue
                 self.assertTrue((page.parent / unquote(target)).exists(), (page, target))
                 self.assertFalse(target.endswith("README.md"), (page, target))
         for page in (self.root / "README.md", self.part / "README.md"):

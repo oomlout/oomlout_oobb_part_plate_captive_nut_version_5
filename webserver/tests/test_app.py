@@ -112,45 +112,26 @@ class WebserverAppTests(unittest.TestCase):
             self.assertEqual(part["preview_items"][1]["relative_path"], "notes.txt")
             self.assertEqual(part["preview_items"][2]["relative_path"], "shape.scad")
 
-    def test_add_route_records_manual_entry(self) -> None:
+    def test_add_route_creates_plate_definition(self) -> None:
+        from working_oomp_populate import catalogue
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
-            parts_dir = root / "parts"
-            source_dir = root / "parts_source"
-            manual_path = root / "working_manual.yaml"
-            parts_dir.mkdir()
-            source_dir.mkdir()
-
-            app = create_app(
-                {
-                    "TESTING": True,
-                    "PARTS_DIR": parts_dir,
-                    "PARTS_SOURCE_DIR": source_dir,
-                    "MANUAL_QUEUE_PATH": manual_path,
-                    "SECRET_KEY": "test",
-                }
-            )
+            (root/"parts").mkdir()
+            (root/"parts_source").mkdir()
+            app = create_app({
+                "TESTING": True, "REPO_ROOT":root, "SECRET_KEY":"test",
+                "CONFIG_FORM_PATH": Path(__file__).resolve().parents[1]/"config_form.yaml",
+            })
             client = app.test_client()
-            response = client.post(
-                "/add",
-                data={
-                    "family": "generic",
-                    "diameter": "40",
-                    "depth": "30",
-                    "hole_top_diameter": "20",
-                },
-                follow_redirects=True,
-            )
-
-            self.assertEqual(response.status_code, 200)
-            self.assertTrue(manual_path.exists())
-            with manual_path.open("r", encoding="utf-8") as handle:
-                loaded = yaml.safe_load(handle) or {}
-            self.assertEqual(list(loaded.keys()), ["options"])
-            self.assertEqual(loaded["options"][0]["type_name"], "hole_cover")
-            self.assertEqual(loaded["options"][0]["diameter"], 40)
-            self.assertEqual(loaded["options"][0]["depth"], 30)
-            self.assertEqual(loaded["options"][0]["hole_top_diameter"], 20)
+            fields = dict(family="plate", width="4", height="4", radius_name="m6", variant="variety_b")
+            response = client.post("/add",data=fields,follow_redirects=True)
+            self.assertEqual(response.status_code,200)
+            self.assertIn(b"Created config/part_details/oobb_part_plate_captive_nut_m6_variety_b_4_width",response.data)
+            record, = catalogue(root=root)
+            self.assertEqual(record["oobb_details"]["mount_size"],"m6")
+            self.assertEqual(len(record["printed_pieces"]),2)
+            self.assertFalse((root/"working_manual.yaml").exists())
+            self.assertIn(b"already exists",client.post("/add",data=fields).data)
 
     def test_explore_route_renders(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -433,7 +414,7 @@ class WebserverAppTests(unittest.TestCase):
             self.assertIn(b'type="text"', response.data)
             self.assertNotIn(b'rows="3"', response.data)
             self.assertIn(b'details class="collapsible-panel"', response.data)
-            self.assertIn(b'Collapsed by default', response.data)
+            self.assertNotRegex(response.data, rb'<details class="collapsible-panel"[^>]*\bopen')
             self.assertIn(b'data-selectable-path="true"', response.data)
             self.assertIn(b'data-selectable-breadcrumb="true"', response.data)
             self.assertIn(b'detail-breadcrumb__separator', response.data)
@@ -589,9 +570,12 @@ class WebserverAppTests(unittest.TestCase):
                 )
 
             self.assertEqual(response.status_code, 200)
-            launch_mock.assert_called_once()
-            command = launch_mock.call_args.args[0]
-            cwd = launch_mock.call_args.kwargs["cwd"]
+            self.assertEqual(launch_mock.call_count, 2)
+            command = launch_mock.call_args_list[0].args[0]
+            cwd = launch_mock.call_args_list[0].kwargs["cwd"]
+            preview = launch_mock.call_args_list[1].args[0]
+            self.assertEqual(preview[:3], ["openscad","--render","-o"])
+            self.assertTrue(str(preview[3]).endswith("shape.png"))
             self.assertEqual(command[0], "openscad")
             self.assertEqual(command[1], "-o")
             self.assertTrue(str(command[2]).endswith("shape.stl"))

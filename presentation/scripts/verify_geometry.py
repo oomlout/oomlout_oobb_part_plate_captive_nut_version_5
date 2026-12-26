@@ -35,12 +35,16 @@ def main(part_filter=''):
                 if name=='face': solid.apply_translation([0,-d['face_offset_y'],0])
                 assert np.allclose(solid.bounds,[[-d['width_mm']/2,-d['height_mm']/2,0],
                     [d['width_mm']/2,d['height_mm']/2,depth]],atol=0.002),(mesh_path,name,solid.bounds)
-                assert solid.euler_number==2-2*(len(d['holes'])+len(d['fasteners'])),(mesh_path,name,solid.euler_number)
+                assert solid.euler_number==2-2*(len(d['holes'])+len(d['fasteners'])+len(d['mounts'])),(mesh_path,name,solid.euler_number)
                 points,expected,reasons=[],[],[]
                 def probe(xy,z,value,reason):
                     points.append([*xy,z]); expected.append(value); reasons.append(reason)
                 for xy in d['holes']+d['fasteners']:
                     for z in (0.8,depth-0.8): probe(xy,z,False,'through hole')
+                for x,y in d["mounts"]:
+                    for z in (0.25,depth-0.25):
+                        probe((x+2.8,y),z,False,"M6 corner clearance")
+                        probe((x+3.55,y),z,True,"uncounterbored mounting wall")
                 if name=='base':
                     nut_depth=(5.5 if mode=='3dpr' else 5) if part['radius_name']=='m6' else (3 if mode=='3dpr' else 2.5)
                     offset=4 if part['radius_name']=='m6' else 2.35

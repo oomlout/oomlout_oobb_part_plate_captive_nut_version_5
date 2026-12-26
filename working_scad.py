@@ -115,12 +115,14 @@ def draw_plate(thing, api, **kwargs):
                         pos=[pos[0]+xy[0], pos[1]+xy[1], pos[2]+z], **parameters)
     if piece == "face" and not kwargs.get("flat_face", False):
         add("oobb_rounded_rectangle_rounded", type="positive",
-            size=[data['width_mm'], data['height_mm'], depth], radius=5,
+            size=[data['width_mm'], data['height_mm'], depth], radius=data["plan_radius"],
             radius_top=data['face_top_radius'], radius_bottom=data['face_bottom_radius'])
     else:
         add("oobb_plate", type="positive", width=data["width"], height=data["height"],
-            depth=depth, holes=False, r=5)
+            depth=depth, holes=False, r=data["plan_radius"])
     # Fractional OOBB locations retain the M3 half-grid and named array intent.
+    for point in data["mounts"]:
+        add("oobb_hole", point, -0.01, type="negative", radius_name="m6", depth=depth+0.02)
     for point in data["holes"]:
         add("oobb_hole", point, -0.01, type="negative", radius_name=data["radius_name"], depth=depth+0.02)
     for point in data["fasteners"]:
@@ -157,6 +159,37 @@ def get_plate(thing, **kwargs):
     return draw_plate(thing, oobb, **kwargs)
 
 
-if __name__ == '__main__':
-    kwargs = {}
-    main(**kwargs)
+def export_pieces(**kwargs):
+    """Make independent, editable roles with the same recipe as the print layout."""
+    from pathlib import Path
+    from plate_layout import layout
+    from render_plates import mesh_source
+    from scad_sources import inline_rim
+    import oobb
+
+    selected = kwargs.get("filter", "")
+    root = Path(kwargs.get("root", Path(__file__).parent))
+    for path in sorted((root/"parts").glob("*/working.yaml")):
+        if selected not in path.parent.name:
+            continue
+        part = yaml.safe_load(path.read_bytes())
+        details = part["oobb_details"]
+        geometry = layout(**details)
+        for spec in details["printed_pieces"]:
+            role = spec["role"]
+            stem = f"3dpr_{role}"
+            source = path.parent / f"{stem}.scad"
+            # Match the pair's complete mode expansion before selecting 3dpr.
+            # OOBB contributes bridge cutters from each nut mode to the same solid.
+            request = dict(details, piece=role, depth=geometry[f"{role}_depth"])
+            thing = {"components": [], "components_objects": [], "components_string": []}
+            draw_plate(thing, oobb, **request)
+            oobb.opsc_make_object(str(source), thing["components"], mode="3dpr",
+                                  save_type="none", resolution=100, overwrite=True)
+            inline_rim(source)
+            mesh_source(part, path.parent, stem)
+        print(f"Standalone pieces for {path.parent.name}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

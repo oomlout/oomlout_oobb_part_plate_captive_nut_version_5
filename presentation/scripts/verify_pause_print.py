@@ -38,6 +38,10 @@ def main(part_filter=""):
         for xy in d['holes'] + d['fasteners']:
             for z in (0.8, pause-0.2, pause+0.2, d['assembly_depth']-0.2):
                 probe(xy, z, False, 'aligned through hole')
+        for x,y in d["mounts"]:
+            for z in (0.25,pause-0.25,pause+0.25,d["assembly_depth"]-0.25):
+                probe((x+2.8,y),z,False,"M6 corner clearance")
+                probe((x+3.55,y),z,True,"no mounting nut trap")
         nut_offset = 4 if part['radius_name'] == 'm6' else 2.35
         nut_depth = 5.5 if part['radius_name'] == 'm6' else 3
         for x, y in d['nuts']:

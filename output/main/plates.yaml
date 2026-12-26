@@ -1,10 +1,10 @@
 project: OOBB captive-nut plates
 source_paths_relative_to: repository root
 max_plates_per_file: 9
-total_plates: 112
+total_plates: 168
 files:
 - file: working.3mf
-  sha256: 498fbe20e6c843663b35b294011a117514f3a6c3fd65599e1ada7ceeafe73bbd
+  sha256: fbba13ac938d74c98967ad93c00d5d29004b34c27e2b4524c909ad5470d7123b
   plates:
   - plate: 1
     catalogue_plate: 1
@@ -140,7 +140,7 @@ files:
     printed_pieces: 2
     notes: Insert the working nuts; fit the face and secure with M3 hardware.
 - file: working_2.3mf
-  sha256: 03db4cca41364d9a067b7f98661f77fc03587cdf58e84497015b08f01f6c2c0a
+  sha256: a7336b836da0e0817c99130bbce070c29be1cb5de393ce01b1b0121be17b3e97
   plates:
   - plate: 1
     catalogue_plate: 10
@@ -275,7 +275,7 @@ files:
     notes: Bambu Studio pauses after 9 mm. Insert the nuts before resuming.
     pause_after_mm: 9
 - file: working_3.3mf
-  sha256: fdc25d2a7d74e37875dee6202d51cc6c72fb82b46e1b0e7929bddb2511627946
+  sha256: 42a9a3479c9798bdb77318c860f61cdf3c568d498f78746c0ea610c8cca629d7
   plates:
   - plate: 1
     catalogue_plate: 19
@@ -412,7 +412,7 @@ files:
     notes: Insert the working nuts; fit the face and secure with M3 hardware. Insert
       magnets with matching polarity before closing.
 - file: working_4.3mf
-  sha256: 131405a44803203556667ad7c342b8852799963a1284e19e0b7dcb679492ec46
+  sha256: cbe5825bec0c9f390219116d473b7dd5e07fdb95a1bb932b109a9c2be51193ea
   plates:
   - plate: 1
     catalogue_plate: 28
@@ -547,7 +547,7 @@ files:
     notes: Bambu Studio pauses after 9 mm. Insert the nuts and magnets before resuming.
     pause_after_mm: 9
 - file: working_5.3mf
-  sha256: c5ab88f20b13dccbaa2e0f43b31922a15f81502cc778785ab850dc80f526aac0
+  sha256: e792ecc2b4310d827681efc7b438b9dceee18a99593d6ae53ba041f11d5d9605
   plates:
   - plate: 1
     catalogue_plate: 37
@@ -677,7 +677,7 @@ files:
     notes: Insert the working nuts; fit the face and secure with M3 hardware. Insert
       magnets with matching polarity before closing.
 - file: working_6.3mf
-  sha256: 0304f241a9de1c8ab5fd249c07077af1f3dc646ada59765ee82c7a3d0ea47c52
+  sha256: 0a690cf8ad788da47b64ff6c080841505832e77c8304957a0cc72b2fbbd26d6b
   plates:
   - plate: 1
     catalogue_plate: 46
@@ -802,7 +802,7 @@ files:
     printed_pieces: 1
     notes: Insert the working nuts; fit the face and secure with M3 hardware.
 - file: working_7.3mf
-  sha256: be8108fdb1bc5f3028590cb8c3dd2e5bd9ef2fda02fce7825dc80d8740acb0fd
+  sha256: 2bdcb2733a1014780e4cc69b05b1e3cc0d5f5cb3d0d6bd81d9c7485cfec6759f
   plates:
   - plate: 1
     catalogue_plate: 55
@@ -929,7 +929,7 @@ files:
     notes: Insert the working nuts; fit the face and secure with M3 hardware. Insert
       magnets with matching polarity before closing.
 - file: working_8.3mf
-  sha256: 3a0053587249061dde29494b810d8417ef3859ee385c6d48eddf2aad1aa710ed
+  sha256: 1c72c597437d062b114fbdfe1f9baaf62cbec1c065df6ed9f5b8be36aae306d1
   plates:
   - plate: 1
     catalogue_plate: 64
@@ -1054,7 +1054,7 @@ files:
     printed_pieces: 1
     notes: Insert the working nuts; fit the face and secure with M3 hardware.
 - file: working_9.3mf
-  sha256: 9ebd5561b3d14f6efa24615c7707c86df919ef6abd63fece0eca8b40f5c3c60c
+  sha256: 99b259bcda372bc4472926a848a18e8dccfd2a4117eac279299e11e41d5ccb5d
   plates:
   - plate: 1
     catalogue_plate: 73
@@ -1181,7 +1181,7 @@ files:
     notes: Insert the working nuts; fit the face and secure with M3 hardware. Insert
       magnets with matching polarity before closing.
 - file: working_10.3mf
-  sha256: 961e342b5f4865517ef7c8193b5d924d5ca86dfe541411a8a1884173086c553c
+  sha256: 8a59e61436bcf318e540f7a7d3ea8822b5cc98e9524a4cf698a04b2c5869d4f6
   plates:
   - plate: 1
     catalogue_plate: 82
@@ -1306,7 +1306,7 @@ files:
     printed_pieces: 1
     notes: Insert the working nuts; fit the face and secure with M3 hardware.
 - file: working_11.3mf
-  sha256: 5366281afa289ec10dbf9881767202a9443a45e7160abfa619a605310195c109
+  sha256: e9e6cdafa84154087f7073963eeb8a96891cfef9e429fab422dd83535c2371af
   plates:
   - plate: 1
     catalogue_plate: 91
@@ -1433,7 +1433,7 @@ files:
     notes: Insert the working nuts; fit the face and secure with M3 hardware. Insert
       magnets with matching polarity before closing.
 - file: working_12.3mf
-  sha256: 6294a871b15bef4ac22bc1619021af101c63c5a3141a22d2c2bf768da366c137
+  sha256: 775e4b578ee09772e2503d1775b30b11a1a9cadeafcb56258738801ea71d0982
   plates:
   - plate: 1
     catalogue_plate: 100
@@ -1558,7 +1558,7 @@ files:
     printed_pieces: 1
     notes: Insert the working nuts; fit the face and secure with M3 hardware.
 - file: working_13.3mf
-  sha256: c2074d008ad9b052197147b53e1c23cfed453f2fd154f7b8eb495c7ea7f2987f
+  sha256: a6b0df225f6961c46867dd36bd28c18c7dd2950495091211edaad6d4bc2f3023
   plates:
   - plate: 1
     catalogue_plate: 109
@@ -1615,6 +1615,828 @@ files:
       filament: 1
     printed_pieces: 1
     notes: Bambu Studio pauses after 6 mm. Insert the nuts and magnets before resuming.
+    pause_after_mm: 6
+  - plate: 5
+    catalogue_plate: 113
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_3_width_3_height_12_assembly_depth_pair_9_depth
+    name: M6 3 × 3 · variety b · Base and face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_3_width_3_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - 53ac1ff09d89703f57f77fa47ff94eab64428a2ba119baed276aef6c7b0d2b50
+    objects:
+    - name: Base
+      filament: 1
+    - name: Face
+      filament: 1
+    printed_pieces: 2
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 6
+    catalogue_plate: 114
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_3_width_3_height_12_assembly_depth_pair_9_depth
+    name: M6 3 × 3 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_3_width_3_height_12_assembly_depth_pair_9_depth/3dpr_pause.stl
+    source_sha256:
+    - 6eba5eec1841b095c0ffae7501884c8e03038aae4db0b886f6de8c41ef40ca0d
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 9 mm. Insert the nuts before resuming.
+    pause_after_mm: 9
+  - plate: 7
+    catalogue_plate: 115
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_3_width_3_height_9_assembly_depth_pair_6_depth
+    name: M3 3 × 3 · variety b · Base and face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_3_width_3_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - 93fc09d5d7bd9896715849739f38184a87296751193d834dec2fe103bb1470e4
+    objects:
+    - name: Base
+      filament: 1
+    - name: Face
+      filament: 1
+    printed_pieces: 2
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 8
+    catalogue_plate: 116
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_3_width_3_height_9_assembly_depth_pair_6_depth
+    name: M3 3 × 3 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_3_width_3_height_9_assembly_depth_pair_6_depth/3dpr_pause.stl
+    source_sha256:
+    - 66d639f01f1775c08aab0acaed576391bd91b4d32c1a92b621d235b14d6bc548
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 6 mm. Insert the nuts before resuming.
+    pause_after_mm: 6
+  - plate: 9
+    catalogue_plate: 117
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_5_width_5_height_12_assembly_depth_pair_9_depth
+    name: M6 5 × 5 · variety b · Base and face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_5_width_5_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - 44f5d062cdb29b01c4f8b0ededacc20ed40b4799763fd57fe1390630b8a0813e
+    objects:
+    - name: Base
+      filament: 1
+    - name: Face
+      filament: 1
+    printed_pieces: 2
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+- file: working_14.3mf
+  sha256: 5d1f0456045b473704b75db3431287fb0c240e8219dfba7fda0852ae53dc4010
+  plates:
+  - plate: 1
+    catalogue_plate: 118
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_5_width_5_height_12_assembly_depth_pair_9_depth
+    name: M6 5 × 5 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_5_width_5_height_12_assembly_depth_pair_9_depth/3dpr_pause.stl
+    source_sha256:
+    - d4ee5b5ddf26235e1b506b29e2b24208f4c41360d4e3bf6dc6352b942f079c0b
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 9 mm. Insert the nuts before resuming.
+    pause_after_mm: 9
+  - plate: 2
+    catalogue_plate: 119
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_5_width_5_height_9_assembly_depth_pair_6_depth
+    name: M3 5 × 5 · variety b · Base and face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_5_width_5_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - 21141a8b463d172375fcca8440385c5bf89452937e72e513a95a5e28aa3efd34
+    objects:
+    - name: Base
+      filament: 1
+    - name: Face
+      filament: 1
+    printed_pieces: 2
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 3
+    catalogue_plate: 120
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_5_width_5_height_9_assembly_depth_pair_6_depth
+    name: M3 5 × 5 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_5_width_5_height_9_assembly_depth_pair_6_depth/3dpr_pause.stl
+    source_sha256:
+    - 3493e58d516eb04c9b6d9c6f207259880ab886de3cea01064877f3e7c07f2cd0
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 6 mm. Insert the nuts before resuming.
+    pause_after_mm: 6
+  - plate: 4
+    catalogue_plate: 121
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_6_width_6_height_12_assembly_depth_pair_9_depth
+    name: M6 6 × 6 · variety b · Base and face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_6_width_6_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - 50af4ea152e21e041d90d6d9b7eedffe13a0977f891b55524f6bfd0143cdb52e
+    objects:
+    - name: Base
+      filament: 1
+    - name: Face
+      filament: 1
+    printed_pieces: 2
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 5
+    catalogue_plate: 122
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_6_width_6_height_12_assembly_depth_pair_9_depth
+    name: M6 6 × 6 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_6_width_6_height_12_assembly_depth_pair_9_depth/3dpr_pause.stl
+    source_sha256:
+    - e70fcd4dac100531b1e9157bf6656bb2ba8de129c89ea21da00751afa475356b
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 9 mm. Insert the nuts before resuming.
+    pause_after_mm: 9
+  - plate: 6
+    catalogue_plate: 123
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_6_width_6_height_9_assembly_depth_pair_6_depth
+    name: M3 6 × 6 · variety b · Base and face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_6_width_6_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - 6ce82dc54e09f5cc83bc913b678891af2f0bc065af8fdbd82d67ff5d948c7ff6
+    objects:
+    - name: Base
+      filament: 1
+    - name: Face
+      filament: 1
+    printed_pieces: 2
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 7
+    catalogue_plate: 124
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_6_width_6_height_9_assembly_depth_pair_6_depth
+    name: M3 6 × 6 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_6_width_6_height_9_assembly_depth_pair_6_depth/3dpr_pause.stl
+    source_sha256:
+    - e0ff97156c52aa3310521fe901c9a12d6d94292bcd505cba18637446d0740210
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 6 mm. Insert the nuts before resuming.
+    pause_after_mm: 6
+  - plate: 8
+    catalogue_plate: 125
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth
+    name: M6 7 × 7 · variety b · Base and face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - cbbd9d8e64307f0678a1e9b15ae9ac6ae3c347302c31c46e45c375e86d25e98f
+    objects:
+    - name: Base
+      filament: 1
+    - name: Face
+      filament: 1
+    printed_pieces: 2
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 9
+    catalogue_plate: 126
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth
+    name: M6 7 × 7 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/3dpr_pause.stl
+    source_sha256:
+    - 8063050c7493425d0b3b821f626292a2f3f47814b9b8be327ff7354d881c1ea9
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 9 mm. Insert the nuts before resuming.
+    pause_after_mm: 9
+- file: working_15.3mf
+  sha256: ad4e2ce038af4ddbac9c6e08b2828beb4a9d7e2e557cb4257b50446fc93623f1
+  plates:
+  - plate: 1
+    catalogue_plate: 127
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_7_width_7_height_9_assembly_depth_pair_6_depth
+    name: M3 7 × 7 · variety b · Base and face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_7_width_7_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - c9eb1b352028dcbb8be0f2a2a13c6a7307d958873d675b9882de3b5a88207e6c
+    objects:
+    - name: Base
+      filament: 1
+    - name: Face
+      filament: 1
+    printed_pieces: 2
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 2
+    catalogue_plate: 128
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_7_width_7_height_9_assembly_depth_pair_6_depth
+    name: M3 7 × 7 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_7_width_7_height_9_assembly_depth_pair_6_depth/3dpr_pause.stl
+    source_sha256:
+    - 3059244d38464337491421d341dc4fc8a6ac3ccadf763cd614f9a2cde8153765
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 6 mm. Insert the nuts before resuming.
+    pause_after_mm: 6
+  - plate: 3
+    catalogue_plate: 129
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_8_width_8_height_12_assembly_depth_pair_9_depth
+    name: M6 8 × 8 · variety b · Base and face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_8_width_8_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - 218fa6d7660de1f8f8120d5f01a5b78d48c4ea8e4634048f0fad8607575ddb0e
+    objects:
+    - name: Base
+      filament: 1
+    - name: Face
+      filament: 1
+    printed_pieces: 2
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 4
+    catalogue_plate: 130
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_8_width_8_height_12_assembly_depth_pair_9_depth
+    name: M6 8 × 8 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_8_width_8_height_12_assembly_depth_pair_9_depth/3dpr_pause.stl
+    source_sha256:
+    - c3a793e7951f2204bdad85745f9d2d90027af605c51957af3955436e26e2cf06
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 9 mm. Insert the nuts before resuming.
+    pause_after_mm: 9
+  - plate: 5
+    catalogue_plate: 131
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_8_width_8_height_9_assembly_depth_pair_6_depth
+    name: M3 8 × 8 · variety b · Base and face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_8_width_8_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - 73cf448ab0b68ca6b742b9794b3d1694e63cb013de7bbaa1f6da466bd61b0305
+    objects:
+    - name: Base
+      filament: 1
+    - name: Face
+      filament: 1
+    printed_pieces: 2
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 6
+    catalogue_plate: 132
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_8_width_8_height_9_assembly_depth_pair_6_depth
+    name: M3 8 × 8 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_8_width_8_height_9_assembly_depth_pair_6_depth/3dpr_pause.stl
+    source_sha256:
+    - 4de6671920c674a4317bd172cb5d95a5e8c1ece949a3fd203711417ea2808c71
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 6 mm. Insert the nuts before resuming.
+    pause_after_mm: 6
+  - plate: 7
+    catalogue_plate: 133
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_9_width_9_height_12_assembly_depth_pair_9_depth
+    name: M6 9 × 9 · variety b · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_9_width_9_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - ecaff6f4b132420a16e66b51de63ec8fa3b9c24ca39c8956accadc3e5df5e6ef
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 8
+    catalogue_plate: 134
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_9_width_9_height_12_assembly_depth_pair_9_depth
+    name: M6 9 × 9 · variety b · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_9_width_9_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - ecaff6f4b132420a16e66b51de63ec8fa3b9c24ca39c8956accadc3e5df5e6ef
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 9
+    catalogue_plate: 135
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_9_width_9_height_12_assembly_depth_pair_9_depth
+    name: M6 9 × 9 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_9_width_9_height_12_assembly_depth_pair_9_depth/3dpr_pause.stl
+    source_sha256:
+    - e5f52971d0342d6856f98a324624d0e5e6442055a776a6fadda43968f107511e
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 9 mm. Insert the nuts before resuming.
+    pause_after_mm: 9
+- file: working_16.3mf
+  sha256: 55febf89eaa4b4c35ac0112b0e4f6616ec015a840aa87dbe37d74c63b42e9563
+  plates:
+  - plate: 1
+    catalogue_plate: 136
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_9_width_9_height_9_assembly_depth_pair_6_depth
+    name: M3 9 × 9 · variety b · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_9_width_9_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - ce612e9a4620ba1d211c36b28f65b01306e2f767506af4e82c358575ae32d472
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 2
+    catalogue_plate: 137
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_9_width_9_height_9_assembly_depth_pair_6_depth
+    name: M3 9 × 9 · variety b · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_9_width_9_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - ce612e9a4620ba1d211c36b28f65b01306e2f767506af4e82c358575ae32d472
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 3
+    catalogue_plate: 138
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_9_width_9_height_9_assembly_depth_pair_6_depth
+    name: M3 9 × 9 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_9_width_9_height_9_assembly_depth_pair_6_depth/3dpr_pause.stl
+    source_sha256:
+    - a16d1886c572c58adffe98257a210ae823aadc90a72b505895503378c5730149
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 6 mm. Insert the nuts before resuming.
+    pause_after_mm: 6
+  - plate: 4
+    catalogue_plate: 139
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_10_width_10_height_12_assembly_depth_pair_9_depth
+    name: M6 10 × 10 · variety b · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_10_width_10_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - eb7cf2dff6814195e49d7fdea30dc27b81e0fe15dce89ec8fa03e51a7f718eb1
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 5
+    catalogue_plate: 140
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_10_width_10_height_12_assembly_depth_pair_9_depth
+    name: M6 10 × 10 · variety b · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_10_width_10_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - eb7cf2dff6814195e49d7fdea30dc27b81e0fe15dce89ec8fa03e51a7f718eb1
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 6
+    catalogue_plate: 141
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_10_width_10_height_12_assembly_depth_pair_9_depth
+    name: M6 10 × 10 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_10_width_10_height_12_assembly_depth_pair_9_depth/3dpr_pause.stl
+    source_sha256:
+    - bce5ceedd9eac4f330f48e9126e6aee42d6d6df00c4d71824978fbc28a41a2e2
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 9 mm. Insert the nuts before resuming.
+    pause_after_mm: 9
+  - plate: 7
+    catalogue_plate: 142
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_10_width_10_height_9_assembly_depth_pair_6_depth
+    name: M3 10 × 10 · variety b · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_10_width_10_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - 231957b37b452a3c4f80619bb8f5f2087c61c907d98bfa744df9a1ecfc90222f
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 8
+    catalogue_plate: 143
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_10_width_10_height_9_assembly_depth_pair_6_depth
+    name: M3 10 × 10 · variety b · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_10_width_10_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - 231957b37b452a3c4f80619bb8f5f2087c61c907d98bfa744df9a1ecfc90222f
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 9
+    catalogue_plate: 144
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_10_width_10_height_9_assembly_depth_pair_6_depth
+    name: M3 10 × 10 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_10_width_10_height_9_assembly_depth_pair_6_depth/3dpr_pause.stl
+    source_sha256:
+    - c80afa4c1d9b3e37353d458bf01a258d2d0b65f8b6ed164d2ca008c4b889c9c4
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 6 mm. Insert the nuts before resuming.
+    pause_after_mm: 6
+- file: working_17.3mf
+  sha256: 359b917174aa13a8c26305d77d3c365e075baa8812b92503638e0a214aa34cd0
+  plates:
+  - plate: 1
+    catalogue_plate: 145
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_11_width_11_height_12_assembly_depth_pair_9_depth
+    name: M6 11 × 11 · variety b · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_11_width_11_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - d8371f1407a8d2d5acf541ec17346611b6aefc83a144a376b74d80c4f0a64640
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 2
+    catalogue_plate: 146
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_11_width_11_height_12_assembly_depth_pair_9_depth
+    name: M6 11 × 11 · variety b · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_11_width_11_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - d8371f1407a8d2d5acf541ec17346611b6aefc83a144a376b74d80c4f0a64640
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 3
+    catalogue_plate: 147
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_11_width_11_height_12_assembly_depth_pair_9_depth
+    name: M6 11 × 11 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_11_width_11_height_12_assembly_depth_pair_9_depth/3dpr_pause.stl
+    source_sha256:
+    - 13b28ed04d03b33bd5835243524f432ab65049e0028e816ed610e67361faa44d
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 9 mm. Insert the nuts before resuming.
+    pause_after_mm: 9
+  - plate: 4
+    catalogue_plate: 148
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_11_width_11_height_9_assembly_depth_pair_6_depth
+    name: M3 11 × 11 · variety b · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_11_width_11_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - 6b450dfd540f86d586053f0d035591252658b9f55ba71347d7be7ae7b85a83c1
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 5
+    catalogue_plate: 149
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_11_width_11_height_9_assembly_depth_pair_6_depth
+    name: M3 11 × 11 · variety b · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_11_width_11_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - 6b450dfd540f86d586053f0d035591252658b9f55ba71347d7be7ae7b85a83c1
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 6
+    catalogue_plate: 150
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_11_width_11_height_9_assembly_depth_pair_6_depth
+    name: M3 11 × 11 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_11_width_11_height_9_assembly_depth_pair_6_depth/3dpr_pause.stl
+    source_sha256:
+    - cf6ab2491f309f6606c2d51f3733dbe70259f96b2e724ef9d013a7272d085531
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 6 mm. Insert the nuts before resuming.
+    pause_after_mm: 6
+  - plate: 7
+    catalogue_plate: 151
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_12_width_12_height_12_assembly_depth_pair_9_depth
+    name: M6 12 × 12 · variety b · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_12_width_12_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - e7c3724a083930bf0a9b78c5d7678747565a93a0b8887a8395b8ae66948946d9
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 8
+    catalogue_plate: 152
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_12_width_12_height_12_assembly_depth_pair_9_depth
+    name: M6 12 × 12 · variety b · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_12_width_12_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - e7c3724a083930bf0a9b78c5d7678747565a93a0b8887a8395b8ae66948946d9
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 9
+    catalogue_plate: 153
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_12_width_12_height_12_assembly_depth_pair_9_depth
+    name: M6 12 × 12 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_12_width_12_height_12_assembly_depth_pair_9_depth/3dpr_pause.stl
+    source_sha256:
+    - 30f66f08617c6c82650df0c737009c7f3cfeb46b9aa74730ccbcf9d403e6660a
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 9 mm. Insert the nuts before resuming.
+    pause_after_mm: 9
+- file: working_18.3mf
+  sha256: 08c3674952b2f8161328a1b3a32007038c2f481339e0724c7b99a1f24c0b18d0
+  plates:
+  - plate: 1
+    catalogue_plate: 154
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_12_width_12_height_9_assembly_depth_pair_6_depth
+    name: M3 12 × 12 · variety b · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_12_width_12_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - 21e64bebf52ceebfd0a4ffa24638dc80fb187698e6d68a2052223be97934a3aa
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 2
+    catalogue_plate: 155
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_12_width_12_height_9_assembly_depth_pair_6_depth
+    name: M3 12 × 12 · variety b · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_12_width_12_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - 21e64bebf52ceebfd0a4ffa24638dc80fb187698e6d68a2052223be97934a3aa
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 3
+    catalogue_plate: 156
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_12_width_12_height_9_assembly_depth_pair_6_depth
+    name: M3 12 × 12 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_12_width_12_height_9_assembly_depth_pair_6_depth/3dpr_pause.stl
+    source_sha256:
+    - 9737c909690c34277cc295df1bef0d0aca8a7274843e8318cbac6fc56d12a6ee
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 6 mm. Insert the nuts before resuming.
+    pause_after_mm: 6
+  - plate: 4
+    catalogue_plate: 157
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_13_width_13_height_12_assembly_depth_pair_9_depth
+    name: M6 13 × 13 · variety b · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_13_width_13_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - 534722287b971e7863ed412d5156372ba94e407bb928960e13d66fdb0c722f20
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 5
+    catalogue_plate: 158
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_13_width_13_height_12_assembly_depth_pair_9_depth
+    name: M6 13 × 13 · variety b · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_13_width_13_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - 534722287b971e7863ed412d5156372ba94e407bb928960e13d66fdb0c722f20
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 6
+    catalogue_plate: 159
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_13_width_13_height_12_assembly_depth_pair_9_depth
+    name: M6 13 × 13 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_13_width_13_height_12_assembly_depth_pair_9_depth/3dpr_pause.stl
+    source_sha256:
+    - 0ec58ac625f9c85bfebd7be2c8240ccb4c53ebd94e57200a26bcaa324a9bcc7f
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 9 mm. Insert the nuts before resuming.
+    pause_after_mm: 9
+  - plate: 7
+    catalogue_plate: 160
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_13_width_13_height_9_assembly_depth_pair_6_depth
+    name: M3 13 × 13 · variety b · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_13_width_13_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - 91bb3d62b403a062ca05d6bd6087a95059eaf1b80f7d5b803fa34ec89af4c219
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 8
+    catalogue_plate: 161
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_13_width_13_height_9_assembly_depth_pair_6_depth
+    name: M3 13 × 13 · variety b · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_13_width_13_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - 91bb3d62b403a062ca05d6bd6087a95059eaf1b80f7d5b803fa34ec89af4c219
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 9
+    catalogue_plate: 162
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_13_width_13_height_9_assembly_depth_pair_6_depth
+    name: M3 13 × 13 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_13_width_13_height_9_assembly_depth_pair_6_depth/3dpr_pause.stl
+    source_sha256:
+    - bbf16c5486463db1f32359ed5a6d06c9b432b699cded050bfb2e7136aa0e608b
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 6 mm. Insert the nuts before resuming.
+    pause_after_mm: 6
+- file: working_19.3mf
+  sha256: cc25154ea932ef8a1def3bcb80e0953c63c311297badf2dc151667f4be58fede
+  plates:
+  - plate: 1
+    catalogue_plate: 163
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_15_width_7_height_12_assembly_depth_pair_9_depth
+    name: M6 15 × 7 · variety b · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_15_width_7_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - bf69539d9c0df3feee88c191edf88e6eb534cec9602bb34b9085efac4b6aef31
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 2
+    catalogue_plate: 164
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_15_width_7_height_12_assembly_depth_pair_9_depth
+    name: M6 15 × 7 · variety b · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_15_width_7_height_12_assembly_depth_pair_9_depth/3dpr.stl
+    source_sha256:
+    - bf69539d9c0df3feee88c191edf88e6eb534cec9602bb34b9085efac4b6aef31
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 3
+    catalogue_plate: 165
+    part_id: oobb_part_plate_captive_nut_m6_variety_b_15_width_7_height_12_assembly_depth_pair_9_depth
+    name: M6 15 × 7 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m6_variety_b_15_width_7_height_12_assembly_depth_pair_9_depth/3dpr_pause.stl
+    source_sha256:
+    - 025ee1d73485136ffb4512fd92c45cb3cf791d038acc0b139f1909cc83059b8a
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 9 mm. Insert the nuts before resuming.
+    pause_after_mm: 9
+  - plate: 4
+    catalogue_plate: 166
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_15_width_7_height_9_assembly_depth_pair_6_depth
+    name: M3 15 × 7 · variety b · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_15_width_7_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - c374218b9f6f84c8a7f82312237fce00fc9dcead1fddc1f3e38700dcde9d7d12
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 5
+    catalogue_plate: 167
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_15_width_7_height_9_assembly_depth_pair_6_depth
+    name: M3 15 × 7 · variety b · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_15_width_7_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - c374218b9f6f84c8a7f82312237fce00fc9dcead1fddc1f3e38700dcde9d7d12
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      the four M6 corner holes clear.
+  - plate: 6
+    catalogue_plate: 168
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_15_width_7_height_9_assembly_depth_pair_6_depth
+    name: M3 15 × 7 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_15_width_7_height_9_assembly_depth_pair_6_depth/3dpr_pause.stl
+    source_sha256:
+    - 274ab03ece104d16584131f76cffbda2dccd74ab861de8005964b84c65e05555
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 6 mm. Insert the nuts before resuming.
     pause_after_mm: 6
 makerworld:
   design_type: Original
@@ -1686,8 +2508,32 @@ makerworld:
     description: Catalogue plates 100–108. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
       infill.
   - file: working_13.3mf
-    name: OOBB captive-nut plates · 109–112
-    description: Catalogue plates 109–112. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
+    name: OOBB captive-nut plates · 109–117
+    description: Catalogue plates 109–117. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
+      infill.
+  - file: working_14.3mf
+    name: OOBB captive-nut plates · 118–126
+    description: Catalogue plates 118–126. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
+      infill.
+  - file: working_15.3mf
+    name: OOBB captive-nut plates · 127–135
+    description: Catalogue plates 127–135. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
+      infill.
+  - file: working_16.3mf
+    name: OOBB captive-nut plates · 136–144
+    description: Catalogue plates 136–144. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
+      infill.
+  - file: working_17.3mf
+    name: OOBB captive-nut plates · 145–153
+    description: Catalogue plates 145–153. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
+      infill.
+  - file: working_18.3mf
+    name: OOBB captive-nut plates · 154–162
+    description: Catalogue plates 154–162. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
+      infill.
+  - file: working_19.3mf
+    name: OOBB captive-nut plates · 163–168
+    description: Catalogue plates 163–168. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
       infill.
 format: oobb-print-projects-v1
 scope: catalogue
@@ -1695,7 +2541,7 @@ template: source_file/print_profiles/default.3mf
 template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
 slice_validation:
 - file: working.3mf
-  sha256: 498fbe20e6c843663b35b294011a117514f3a6c3fd65599e1ada7ceeafe73bbd
+  sha256: fbba13ac938d74c98967ad93c00d5d29004b34c27e2b4524c909ad5470d7123b
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -1703,7 +2549,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 1636046
+    gcode_bytes: 1636025
     warnings: ''
     pause_after_mm: []
   - plate: 2
@@ -1711,7 +2557,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 1386115
+    gcode_bytes: 1386117
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -1737,7 +2583,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 1783939
+    gcode_bytes: 1783580
     warnings: ''
     pause_after_mm: []
   - plate: 6
@@ -1745,7 +2591,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 1955821
+    gcode_bytes: 1956126
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -1754,7 +2600,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 1442076
+    gcode_bytes: 1441999
     warnings: ''
     pause_after_mm: []
   - plate: 8
@@ -1762,7 +2608,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 1489911
+    gcode_bytes: 1489320
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -1771,11 +2617,11 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 3218673
+    gcode_bytes: 3218831
     warnings: ''
     pause_after_mm: []
 - file: working_2.3mf
-  sha256: 03db4cca41364d9a067b7f98661f77fc03587cdf58e84497015b08f01f6c2c0a
+  sha256: a7336b836da0e0817c99130bbce070c29be1cb5de393ce01b1b0121be17b3e97
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -1783,7 +2629,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 3114870
+    gcode_bytes: 3115185
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -1792,7 +2638,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 3335421
+    gcode_bytes: 3335291
     warnings: ''
     pause_after_mm: []
   - plate: 3
@@ -1800,7 +2646,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 3204243
+    gcode_bytes: 3204203
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -1809,7 +2655,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 5175514
+    gcode_bytes: 5177795
     warnings: ''
     pause_after_mm: []
   - plate: 5
@@ -1817,7 +2663,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 5719660
+    gcode_bytes: 5722508
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -1826,7 +2672,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 4147443
+    gcode_bytes: 4148408
     warnings: ''
     pause_after_mm: []
   - plate: 7
@@ -1834,7 +2680,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 4549396
+    gcode_bytes: 4548501
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -1843,7 +2689,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 4249111
+    gcode_bytes: 4248929
     warnings: ''
     pause_after_mm: []
   - plate: 9
@@ -1851,12 +2697,12 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 4297888
+    gcode_bytes: 4298071
     warnings: ''
     pause_after_mm:
     - 9.0
 - file: working_3.3mf
-  sha256: fdc25d2a7d74e37875dee6202d51cc6c72fb82b46e1b0e7929bddb2511627946
+  sha256: 42a9a3479c9798bdb77318c860f61cdf3c568d498f78746c0ea610c8cca629d7
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -1864,7 +2710,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 4371276
+    gcode_bytes: 4371306
     warnings: ''
     pause_after_mm: []
   - plate: 2
@@ -1872,7 +2718,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 4360764
+    gcode_bytes: 4360604
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -1881,7 +2727,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 7526157
+    gcode_bytes: 7523724
     warnings: ''
     pause_after_mm: []
   - plate: 4
@@ -1889,7 +2735,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 8375219
+    gcode_bytes: 8375475
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -1898,7 +2744,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 6493645
+    gcode_bytes: 6495195
     warnings: ''
     pause_after_mm: []
   - plate: 6
@@ -1906,7 +2752,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 7200343
+    gcode_bytes: 7200428
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -1915,7 +2761,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 5585744
+    gcode_bytes: 5585960
     warnings: ''
     pause_after_mm: []
   - plate: 8
@@ -1923,7 +2769,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 5705141
+    gcode_bytes: 5705208
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -1932,11 +2778,11 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 5690634
+    gcode_bytes: 5692214
     warnings: ''
     pause_after_mm: []
 - file: working_4.3mf
-  sha256: 131405a44803203556667ad7c342b8852799963a1284e19e0b7dcb679492ec46
+  sha256: cbe5825bec0c9f390219116d473b7dd5e07fdb95a1bb932b109a9c2be51193ea
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -1944,7 +2790,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 5810811
+    gcode_bytes: 5810670
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -1953,7 +2799,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 10371710
+    gcode_bytes: 10372573
     warnings: ''
     pause_after_mm: []
   - plate: 3
@@ -1961,7 +2807,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 11555738
+    gcode_bytes: 11556071
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -1970,7 +2816,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 9394602
+    gcode_bytes: 9396255
     warnings: ''
     pause_after_mm: []
   - plate: 5
@@ -1978,7 +2824,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 10417811
+    gcode_bytes: 10418583
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -1987,7 +2833,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 7450497
+    gcode_bytes: 7450208
     warnings: ''
     pause_after_mm: []
   - plate: 7
@@ -1995,7 +2841,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 7330367
+    gcode_bytes: 7330230
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -2004,7 +2850,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 7511563
+    gcode_bytes: 7511387
     warnings: ''
     pause_after_mm: []
   - plate: 9
@@ -2012,12 +2858,12 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 7381946
+    gcode_bytes: 7382359
     warnings: ''
     pause_after_mm:
     - 9.0
 - file: working_5.3mf
-  sha256: c5ab88f20b13dccbaa2e0f43b31922a15f81502cc778785ab850dc80f526aac0
+  sha256: e792ecc2b4310d827681efc7b438b9dceee18a99593d6ae53ba041f11d5d9605
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -2025,7 +2871,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 13590831
+    gcode_bytes: 13591489
     warnings: ''
     pause_after_mm: []
   - plate: 2
@@ -2033,7 +2879,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 15236144
+    gcode_bytes: 15234754
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -2042,7 +2888,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 12618443
+    gcode_bytes: 12620206
     warnings: ''
     pause_after_mm: []
   - plate: 4
@@ -2050,7 +2896,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 14111141
+    gcode_bytes: 14112820
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -2059,7 +2905,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 7508165
+    gcode_bytes: 7508481
     warnings: ''
     pause_after_mm: []
   - plate: 6
@@ -2067,7 +2913,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 2171167
+    gcode_bytes: 2171158
     warnings: ''
     pause_after_mm: []
   - plate: 7
@@ -2075,7 +2921,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 9012254
+    gcode_bytes: 9012953
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -2084,7 +2930,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 7737085
+    gcode_bytes: 7736771
     warnings: ''
     pause_after_mm: []
   - plate: 9
@@ -2092,11 +2938,11 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 2080257
+    gcode_bytes: 2080212
     warnings: ''
     pause_after_mm: []
 - file: working_6.3mf
-  sha256: 0304f241a9de1c8ab5fd249c07077af1f3dc646ada59765ee82c7a3d0ea47c52
+  sha256: 0a690cf8ad788da47b64ff6c080841505832e77c8304957a0cc72b2fbbd26d6b
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -2104,7 +2950,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 9061945
+    gcode_bytes: 9062675
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -2113,7 +2959,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 12292815
+    gcode_bytes: 12293532
     warnings: ''
     pause_after_mm: []
   - plate: 3
@@ -2121,7 +2967,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 5308142
+    gcode_bytes: 5308165
     warnings: ''
     pause_after_mm: []
   - plate: 4
@@ -2129,7 +2975,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 19402352
+    gcode_bytes: 19400829
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -2138,7 +2984,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 11828691
+    gcode_bytes: 11827074
     warnings: ''
     pause_after_mm: []
   - plate: 6
@@ -2146,7 +2992,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 4739998
+    gcode_bytes: 4741626
     warnings: ''
     pause_after_mm: []
   - plate: 7
@@ -2154,7 +3000,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 18254403
+    gcode_bytes: 18255200
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -2163,7 +3009,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 8556795
+    gcode_bytes: 8556836
     warnings: ''
     pause_after_mm: []
   - plate: 9
@@ -2171,11 +3017,11 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 2493491
+    gcode_bytes: 2493532
     warnings: ''
     pause_after_mm: []
 - file: working_7.3mf
-  sha256: be8108fdb1bc5f3028590cb8c3dd2e5bd9ef2fda02fce7825dc80d8740acb0fd
+  sha256: 2bdcb2733a1014780e4cc69b05b1e3cc0d5f5cb3d0d6bd81d9c7485cfec6759f
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -2183,7 +3029,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 11151780
+    gcode_bytes: 11151480
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -2192,7 +3038,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 8787692
+    gcode_bytes: 8787454
     warnings: ''
     pause_after_mm: []
   - plate: 3
@@ -2200,7 +3046,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 2408141
+    gcode_bytes: 2408130
     warnings: ''
     pause_after_mm: []
   - plate: 4
@@ -2208,7 +3054,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 11228989
+    gcode_bytes: 11228778
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -2217,7 +3063,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 15244967
+    gcode_bytes: 15242033
     warnings: ''
     pause_after_mm: []
   - plate: 6
@@ -2225,7 +3071,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 6555910
+    gcode_bytes: 6554651
     warnings: ''
     pause_after_mm: []
   - plate: 7
@@ -2233,7 +3079,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 24161270
+    gcode_bytes: 24165370
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -2242,7 +3088,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 14787291
+    gcode_bytes: 14787622
     warnings: ''
     pause_after_mm: []
   - plate: 9
@@ -2250,11 +3096,11 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 6007659
+    gcode_bytes: 6006976
     warnings: ''
     pause_after_mm: []
 - file: working_8.3mf
-  sha256: 3a0053587249061dde29494b810d8417ef3859ee385c6d48eddf2aad1aa710ed
+  sha256: 1c72c597437d062b114fbdfe1f9baaf62cbec1c065df6ed9f5b8be36aae306d1
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -2262,7 +3108,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 22979917
+    gcode_bytes: 22979131
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -2271,7 +3117,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 10499346
+    gcode_bytes: 10499296
     warnings: ''
     pause_after_mm: []
   - plate: 3
@@ -2279,7 +3125,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 3015147
+    gcode_bytes: 3015146
     warnings: ''
     pause_after_mm: []
   - plate: 4
@@ -2287,7 +3133,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 13198981
+    gcode_bytes: 13198498
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -2296,7 +3142,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 10702227
+    gcode_bytes: 10702511
     warnings: ''
     pause_after_mm: []
   - plate: 6
@@ -2304,7 +3150,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 2934466
+    gcode_bytes: 2934170
     warnings: ''
     pause_after_mm: []
   - plate: 7
@@ -2312,7 +3158,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 13264510
+    gcode_bytes: 13264484
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -2321,7 +3167,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 18473026
+    gcode_bytes: 18473613
     warnings: ''
     pause_after_mm: []
   - plate: 9
@@ -2329,11 +3175,11 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 7928635
+    gcode_bytes: 7930224
     warnings: ''
     pause_after_mm: []
 - file: working_9.3mf
-  sha256: 9ebd5561b3d14f6efa24615c7707c86df919ef6abd63fece0eca8b40f5c3c60c
+  sha256: 99b259bcda372bc4472926a848a18e8dccfd2a4117eac279299e11e41d5ccb5d
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -2341,7 +3187,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 29346989
+    gcode_bytes: 29341806
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -2350,7 +3196,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 18073508
+    gcode_bytes: 18070774
     warnings: ''
     pause_after_mm: []
   - plate: 3
@@ -2358,7 +3204,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 7403159
+    gcode_bytes: 7401499
     warnings: ''
     pause_after_mm: []
   - plate: 4
@@ -2366,7 +3212,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 28230268
+    gcode_bytes: 28229213
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -2375,7 +3221,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 11833941
+    gcode_bytes: 11834095
     warnings: ''
     pause_after_mm: []
   - plate: 6
@@ -2383,7 +3229,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 3414871
+    gcode_bytes: 3414897
     warnings: ''
     pause_after_mm: []
   - plate: 7
@@ -2391,7 +3237,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 15677968
+    gcode_bytes: 15677971
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -2400,7 +3246,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 11993288
+    gcode_bytes: 11993823
     warnings: ''
     pause_after_mm: []
   - plate: 9
@@ -2408,11 +3254,11 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 3323387
+    gcode_bytes: 3323529
     warnings: ''
     pause_after_mm: []
 - file: working_10.3mf
-  sha256: 961e342b5f4865517ef7c8193b5d924d5ca86dfe541411a8a1884173086c553c
+  sha256: 8a59e61436bcf318e540f7a7d3ea8822b5cc98e9524a4cf698a04b2c5869d4f6
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -2420,7 +3266,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 15729770
+    gcode_bytes: 15729590
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -2429,7 +3275,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 22128850
+    gcode_bytes: 22128505
     warnings: ''
     pause_after_mm: []
   - plate: 3
@@ -2437,7 +3283,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 9451815
+    gcode_bytes: 9452720
     warnings: ''
     pause_after_mm: []
   - plate: 4
@@ -2445,7 +3291,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 35019812
+    gcode_bytes: 35018938
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -2454,7 +3300,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 21662307
+    gcode_bytes: 21660965
     warnings: ''
     pause_after_mm: []
   - plate: 6
@@ -2462,7 +3308,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 8919520
+    gcode_bytes: 8918754
     warnings: ''
     pause_after_mm: []
   - plate: 7
@@ -2470,7 +3316,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 33903904
+    gcode_bytes: 33904997
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -2479,7 +3325,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 14118672
+    gcode_bytes: 14119351
     warnings: ''
     pause_after_mm: []
   - plate: 9
@@ -2487,11 +3333,11 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 4049139
+    gcode_bytes: 4049311
     warnings: ''
     pause_after_mm: []
 - file: working_11.3mf
-  sha256: 5366281afa289ec10dbf9881767202a9443a45e7160abfa619a605310195c109
+  sha256: e9e6cdafa84154087f7073963eeb8a96891cfef9e429fab422dd83535c2371af
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -2499,7 +3345,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 18252451
+    gcode_bytes: 18252231
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -2508,7 +3354,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 14271087
+    gcode_bytes: 14271341
     warnings: ''
     pause_after_mm: []
   - plate: 3
@@ -2516,7 +3362,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 3969555
+    gcode_bytes: 3969535
     warnings: ''
     pause_after_mm: []
   - plate: 4
@@ -2524,7 +3370,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 18315448
+    gcode_bytes: 18316868
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -2533,7 +3379,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 26017696
+    gcode_bytes: 26018035
     warnings: ''
     pause_after_mm: []
   - plate: 6
@@ -2541,7 +3387,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 11137477
+    gcode_bytes: 11137475
     warnings: ''
     pause_after_mm: []
   - plate: 7
@@ -2549,7 +3395,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 41268542
+    gcode_bytes: 41271497
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -2558,7 +3404,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 25568772
+    gcode_bytes: 25566910
     warnings: ''
     pause_after_mm: []
   - plate: 9
@@ -2566,11 +3412,11 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 10570697
+    gcode_bytes: 10569934
     warnings: ''
     pause_after_mm: []
 - file: working_12.3mf
-  sha256: 6294a871b15bef4ac22bc1619021af101c63c5a3141a22d2c2bf768da366c137
+  sha256: 775e4b578ee09772e2503d1775b30b11a1a9cadeafcb56258738801ea71d0982
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -2578,7 +3424,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 40134999
+    gcode_bytes: 40139776
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -2587,7 +3433,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 8856443
+    gcode_bytes: 8856373
     warnings: ''
     pause_after_mm: []
   - plate: 3
@@ -2595,7 +3441,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 2553801
+    gcode_bytes: 2553501
     warnings: ''
     pause_after_mm: []
   - plate: 4
@@ -2603,7 +3449,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 11615482
+    gcode_bytes: 11615371
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -2612,7 +3458,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 9108413
+    gcode_bytes: 9109197
     warnings: ''
     pause_after_mm: []
   - plate: 6
@@ -2620,7 +3466,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 2474042
+    gcode_bytes: 2474139
     warnings: ''
     pause_after_mm: []
   - plate: 7
@@ -2628,7 +3474,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 11762570
+    gcode_bytes: 11763052
     warnings: ''
     pause_after_mm:
     - 9.0
@@ -2637,7 +3483,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 15946238
+    gcode_bytes: 15952881
     warnings: ''
     pause_after_mm: []
   - plate: 9
@@ -2645,11 +3491,11 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 6875161
+    gcode_bytes: 6875189
     warnings: ''
     pause_after_mm: []
 - file: working_13.3mf
-  sha256: c2074d008ad9b052197147b53e1c23cfed453f2fd154f7b8eb495c7ea7f2987f
+  sha256: a6b0df225f6961c46867dd36bd28c18c7dd2950495091211edaad6d4bc2f3023
   slicer: Bambu Studio 02.09.02.65
   plates:
   - plate: 1
@@ -2657,7 +3503,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 25283064
+    gcode_bytes: 25281810
     warnings: ''
     pause_after_mm:
     - 6.0
@@ -2666,7 +3512,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 15567776
+    gcode_bytes: 15566723
     warnings: ''
     pause_after_mm: []
   - plate: 3
@@ -2674,7 +3520,7 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 6330054
+    gcode_bytes: 6329552
     warnings: ''
     pause_after_mm: []
   - plate: 4
@@ -2682,7 +3528,501 @@ slice_validation:
     filament_changes: 0
     filament_slots:
     - 1
-    gcode_bytes: 24162012
+    gcode_bytes: 24160031
+    warnings: ''
+    pause_after_mm:
+    - 6.0
+  - plate: 5
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 1532161
+    warnings: ''
+    pause_after_mm: []
+  - plate: 6
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 1254129
+    warnings: ''
+    pause_after_mm:
+    - 9.0
+  - plate: 7
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 1899936
+    warnings: ''
+    pause_after_mm: []
+  - plate: 8
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 2065281
+    warnings: ''
+    pause_after_mm:
+    - 6.0
+  - plate: 9
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 3170227
+    warnings: ''
+    pause_after_mm: []
+- file: working_14.3mf
+  sha256: 5d1f0456045b473704b75db3431287fb0c240e8219dfba7fda0852ae53dc4010
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 3040846
+    warnings: ''
+    pause_after_mm:
+    - 9.0
+  - plate: 2
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 5297017
+    warnings: ''
+    pause_after_mm: []
+  - plate: 3
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 5874715
+    warnings: ''
+    pause_after_mm:
+    - 6.0
+  - plate: 4
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 4200184
+    warnings: ''
+    pause_after_mm: []
+  - plate: 5
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 4179782
+    warnings: ''
+    pause_after_mm:
+    - 9.0
+  - plate: 6
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 7675827
+    warnings: ''
+    pause_after_mm: []
+  - plate: 7
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 8509390
+    warnings: ''
+    pause_after_mm:
+    - 6.0
+  - plate: 8
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 5489724
+    warnings: ''
+    pause_after_mm: []
+  - plate: 9
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 5568616
+    warnings: ''
+    pause_after_mm:
+    - 9.0
+- file: working_15.3mf
+  sha256: ad4e2ce038af4ddbac9c6e08b2828beb4a9d7e2e557cb4257b50446fc93623f1
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 10466709
+    warnings: ''
+    pause_after_mm: []
+  - plate: 2
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 11673395
+    warnings: ''
+    pause_after_mm:
+    - 6.0
+  - plate: 3
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 7355463
+    warnings: ''
+    pause_after_mm: []
+  - plate: 4
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 7231156
+    warnings: ''
+    pause_after_mm:
+    - 9.0
+  - plate: 5
+    objects: 2
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 13749791
+    warnings: ''
+    pause_after_mm: []
+  - plate: 6
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 15346230
+    warnings: ''
+    pause_after_mm:
+    - 6.0
+  - plate: 7
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 7412282
+    warnings: ''
+    pause_after_mm: []
+  - plate: 8
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 2167883
+    warnings: ''
+    pause_after_mm: []
+  - plate: 9
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 8890930
+    warnings: ''
+    pause_after_mm:
+    - 9.0
+- file: working_16.3mf
+  sha256: 55febf89eaa4b4c35ac0112b0e4f6616ec015a840aa87dbe37d74c63b42e9563
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 12330873
+    warnings: ''
+    pause_after_mm: []
+  - plate: 2
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 5336415
+    warnings: ''
+    pause_after_mm: []
+  - plate: 3
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 19551583
+    warnings: ''
+    pause_after_mm:
+    - 6.0
+  - plate: 4
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 8483806
+    warnings: ''
+    pause_after_mm: []
+  - plate: 5
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 2497891
+    warnings: ''
+    pause_after_mm: []
+  - plate: 6
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 11031906
+    warnings: ''
+    pause_after_mm:
+    - 9.0
+  - plate: 7
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 15339879
+    warnings: ''
+    pause_after_mm: []
+  - plate: 8
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 6594657
+    warnings: ''
+    pause_after_mm: []
+  - plate: 9
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 24282123
+    warnings: ''
+    pause_after_mm:
+    - 6.0
+- file: working_17.3mf
+  sha256: 359b917174aa13a8c26305d77d3c365e075baa8812b92503638e0a214aa34cd0
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 10404345
+    warnings: ''
+    pause_after_mm: []
+  - plate: 2
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 3009871
+    warnings: ''
+    pause_after_mm: []
+  - plate: 3
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 13059755
+    warnings: ''
+    pause_after_mm:
+    - 9.0
+  - plate: 4
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 18580324
+    warnings: ''
+    pause_after_mm: []
+  - plate: 5
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 7989502
+    warnings: ''
+    pause_after_mm: []
+  - plate: 6
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 29494271
+    warnings: ''
+    pause_after_mm:
+    - 6.0
+  - plate: 7
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 11718406
+    warnings: ''
+    pause_after_mm: []
+  - plate: 8
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 3419407
+    warnings: ''
+    pause_after_mm: []
+  - plate: 9
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 15525463
+    warnings: ''
+    pause_after_mm:
+    - 9.0
+- file: working_18.3mf
+  sha256: 08c3674952b2f8161328a1b3a32007038c2f481339e0724c7b99a1f24c0b18d0
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 22102298
+    warnings: ''
+    pause_after_mm: []
+  - plate: 2
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 9484692
+    warnings: ''
+    pause_after_mm: []
+  - plate: 3
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 35165133
+    warnings: ''
+    pause_after_mm:
+    - 6.0
+  - plate: 4
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 13937638
+    warnings: ''
+    pause_after_mm: []
+  - plate: 5
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 4053969
+    warnings: ''
+    pause_after_mm: []
+  - plate: 6
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 18104842
+    warnings: ''
+    pause_after_mm:
+    - 9.0
+  - plate: 7
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 26072338
+    warnings: ''
+    pause_after_mm: []
+  - plate: 8
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 11173775
+    warnings: ''
+    pause_after_mm: []
+  - plate: 9
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 41393693
+    warnings: ''
+    pause_after_mm:
+    - 6.0
+- file: working_19.3mf
+  sha256: cc25154ea932ef8a1def3bcb80e0953c63c311297badf2dc151667f4be58fede
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 8779970
+    warnings: ''
+    pause_after_mm: []
+  - plate: 2
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 2562461
+    warnings: ''
+    pause_after_mm: []
+  - plate: 3
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 11515627
+    warnings: ''
+    pause_after_mm:
+    - 9.0
+  - plate: 4
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 15967109
+    warnings: ''
+    pause_after_mm: []
+  - plate: 5
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 6889187
+    warnings: ''
+    pause_after_mm: []
+  - plate: 6
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 25347242
     warnings: ''
     pause_after_mm:
     - 6.0

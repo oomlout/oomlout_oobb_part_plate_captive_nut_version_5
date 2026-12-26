@@ -46,7 +46,12 @@ def run(**kwargs):
         if kwargs.get("generate_stl", False):
             kwargs2["typ"] = "all"
         import working_scad
+        kwargs2["navigation"] = False
         working_scad.main(**kwargs2)
+        if kwargs.get("generate_stl", False):
+            working_scad.export_pieces(**kwargs2)
+            import working_printed_pieces
+            working_printed_pieces.main(filter=kwargs.get("filter",""))
 
     #add run_svg
     if kwargs.get("run_svg", False):        
@@ -58,25 +63,21 @@ def run(**kwargs):
         import working_action
         working_action.main(**kwargs)    
 
-    if presentation:
+    if presentation and kwargs.get("generate_stl", False):
         import render_plates
-        render_plates.main(part_filter=kwargs.get("filter", ""))
-        if kwargs.get("generate_stl", False):
-            import working_assembly
-            working_assembly.main(filter=kwargs.get("filter", ""))
+        import working_assembly
+        import working_scene
+        import working_3mf
+        selected = kwargs.get("filter", "")
+        render_plates.main(part_filter=selected)
+        working_assembly.main(filter=selected)
+        working_scene.main(filter=selected)
+        working_3mf.main(filter=selected, slice_profiles=kwargs.get("slice_profiles", False))
 
     if kwargs.get("run_scad", False) and kwargs.get("navigation", True):
-        # Refresh after CAD exports and presentation so every download is listed.
-        import working_navigation
-        working_navigation.generate_navigation()
-
-    if kwargs.get("run_scad", False) and kwargs.get("generate_stl", False) and presentation:
-        import working_3mf
-        working_3mf.main(filter=kwargs.get("filter", ""), slice_profiles=kwargs.get("slice_profiles", False))
+        from action_generate_readmes import generate
+        generate()
 
 
-
-
-if __name__ == '__main__':
-    kwargs = {}
-    main(**kwargs)
+if __name__ == "__main__":
+    main()

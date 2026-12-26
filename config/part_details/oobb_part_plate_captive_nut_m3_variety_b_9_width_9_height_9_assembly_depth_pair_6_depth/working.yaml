@@ -1,0 +1,47 @@
+width: 9
+height: 9
+radius_name: m3
+variant: variety_b
+piece: pair
+assembly_depth: 9
+depth: 6
+item_specific: captive_nut_m3_variety_b
+taxonomy_1: oobb
+taxonomy_2: part
+taxonomy_3: plate
+taxonomy_4: captive_nut_m3_variety_b
+taxonomy_5: 9_width
+taxonomy_6: 9_height
+taxonomy_7: 9_assembly_depth
+taxonomy_8: pair
+taxonomy_9: 6_depth
+oobb_type: plate
+run_scad: true
+run_solidcraft: false
+catalogue_order: 56
+pitch_mm: 7.5
+face_depth_mm: 3
+plan_radius_mm: 5
+face_top_radius_mm: 1.5
+material: PLA
+helpers:
+  blender: blender/printed
+  material: material/printed_pla
+fit: OOBB 3dpr allowances. Physical fit untested.
+reference: Variety B brief. Four plain through-holes at the outer 15 mm grid corners.
+mount_size: m6
+printed_pieces:
+- index: 1
+  role: base
+  name: Printed base
+  plate: 1
+- index: 2
+  role: face
+  name: Printed face
+  plate: 2
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''

@@ -29,7 +29,7 @@ class IntegrationTests(unittest.TestCase):
             return SimpleNamespace(main=lambda **kw: events.append((name, kw)))
         names = ("working_oomp_populate", "working_oomp", "working_scad", "working_svg", "working_action", "working_solidcraft")
         modules = {name: module(name) for name in names}
-        modules["working_navigation"] = SimpleNamespace(generate_navigation=lambda: events.append(("navigation", {})))
+        modules["action_generate_readmes"] = SimpleNamespace(generate=lambda: events.append(("navigation", {})))
         with patch.dict(sys.modules, modules):
             working.run(run_oomp_populate=True, run_oomp=True, run_scad=True, run_svg=True, run_action=True, run_solidcraft=True, solidcraft_context={"part_filter": "sample"})
         self.assertEqual([name for name, _ in events], [*names[:-1], "navigation"])

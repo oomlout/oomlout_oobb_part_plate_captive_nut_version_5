@@ -4,4 +4,4 @@
 
 [Parent category](../)
 
-- [pair](pair/)
+- [M3 5 × 5 captive-nut plate (basic)](../../../../../../../../parts/oobb_part_plate_captive_nut_m3_basic_5_width_5_height_9_assembly_depth_pair_6_depth/)
