@@ -1,5 +1,7 @@
 """Generate Markdown navigation and OOMP ID text files from active parts only."""
 import os
+import filecmp
+import shutil
 import json
 from pathlib import Path
 import re
@@ -64,6 +66,24 @@ def plate_title(part):
     return part.get("name_proper", part.get("name", part["id"]))
 
 
+VIEWER_BASE = "https://oomlout.github.io/oomlout_oobb_part_plate_captive_nut_version_5"
+RAW_BASE = "https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_plate_captive_nut_version_5/main"
+
+
+def guide_links(source):
+    assembly = source / "assembly"
+    for name in ("assembly_instructions.html", "assembly_instructions.pdf", "parts.csv"):
+        path = assembly / name
+        if not path.is_file() or not path.stat().st_size:
+            raise FileNotFoundError(path)
+    hosted = os.environ.get("OOBB_ASSEMBLY_VIEWER_BASE", VIEWER_BASE).rstrip("/")
+    stem = f"parts/{quote(source.name, safe='')}/assembly/assembly_instructions"
+    online = f"[Open guide]({hosted}/{stem}.html)" if hosted else ""
+    offline = f"[Offline assembly guide (HTML)]({RAW_BASE}/{stem}.html)"
+    pdf = f"[Full assembly guide (PDF)]({RAW_BASE}/{stem}.pdf)"
+    return " · ".join(item for item in (online, offline, pdf) if item)
+
+
 def part_page(part, source, page, navigation):
     part_id = part.get("id", source.name)
     title = plate_title(part)
@@ -76,6 +96,8 @@ def part_page(part, source, page, navigation):
                   "Use them to bolt the plate down. Leave these positions clear when loading nuts.", ""]
     if (source / "README_AI.md").exists():
         lines += [f"[Source and build notes]({link(source/'README_AI.md',page)})", ""]
+    if (source / "assembly/assembly_manifest.json").is_file():
+        lines += [guide_links(source), ""]
     for name in ("3dpr_presentation.png", "3dpr.png", "initial_generated.png"):
         if (source / name).is_file():
             lines += [f"[![AI-generated CAD preview of {text(title)}]({link(source / name, page)})]({link(source, page)}/)", ""]
@@ -169,9 +191,7 @@ def part_page(part, source, page, navigation):
     manifest=source / "assembly/assembly_manifest.json"
     if manifest.is_file():
         info=json.loads(manifest.read_bytes())
-        base=os.environ.get("OOBB_ASSEMBLY_VIEWER_BASE", "").rstrip("/")
-        viewer=f"[Hosted assembly viewer]({base}/parts/{quote(part_id,safe='')}/assembly/assembly_instructions.html) · " if base else f"[Offline assembly viewer]({link(source / 'assembly/assembly_instructions.html',page)}) · "
-        lines += [viewer+f"[Printable booklet]({link(source / 'assembly/assembly_instructions.pdf',page)})", ""]
+        lines += [guide_links(source) + f" · [Parts CSV]({link(source / 'assembly/parts.csv', page)})", ""]
         for number,step in enumerate(info['steps'],1):
             thumb=source/'assembly'/'thumbnails'/f'step_{number:02d}.png'
             full=source/'assembly'/'cards'/f'step_{number:02d}.png'
@@ -228,7 +248,7 @@ def generate_navigation(folder="parts", sort=None):
         pages[relative / "oomp_id.txt"] = part.get("id", source.name) + "\n"
         mesh=source/"3dpr.stl"
         if not mesh.is_file():raise FileNotFoundError(f"Missing production STL: {mesh}")
-        pages[relative / "3dpr.stl"] = mesh.read_bytes()
+        pages[relative / "3dpr.stl"] = mesh
         canonical = source / "README.md"
         canonical_pages[canonical] = generated_markdown(canonical, part_page(part, source, canonical, navigation))
     for relative in sorted(directories, key=str):
@@ -317,7 +337,7 @@ def generate_navigation(folder="parts", sort=None):
         "## Assembly", "",
         "Choose a design to see its hardware, printable files and assembly instructions.", "",
     ]
-    guides=[]
+    guides = {}
     for _, (source,part) in sorted(leaves.items(),key=lambda entry:category_order(Path(entry[1][0].name))):
         folder=source/'assembly'
         if not (folder/'assembly_manifest.json').is_file():continue
@@ -328,12 +348,20 @@ def generate_navigation(folder="parts", sort=None):
                      f"{variety_name(details['variant'])}")
         else:
             title = part.get("name_proper", identity)
-        base=os.environ.get('OOBB_ASSEMBLY_VIEWER_BASE','').rstrip('/')
-        viewer=f"[Hosted viewer]({base}/parts/{quote(identity,safe='')}/assembly/assembly_instructions.html)" if base else f"[Offline viewer]({link(folder/'assembly_instructions.html',project/'README.md')})"
-        guides.append(f"| [![{text(title)}]({link(folder/'thumbnail.png',project/'README.md')})]({link(source,project/'README.md')}/) | [{text(title)}]({link(source,project/'README.md')}/) | {viewer} | [PDF]({link(folder/'assembly_instructions.pdf',project/'README.md')}) |")
+        family = f"{details['radius_name'].upper()} · {variety_name(details['variant'])}" if details else "Other"
+        row = f"| [{text(title)}]({link(source, project/'README.md')}/) | {guide_links(source)} |"
+        guides.setdefault(family, []).append(row)
     if (project/"output/main/plates.yaml").is_file():
         root_lines.insert(root_lines.index("## Assembly"), "## 3D Print\n")
-    if guides:root_lines += ["", "| Preview | Plate | Assembly viewer | Booklet |", "| --- | --- | --- | --- |", *guides, ""]
+    if guides:
+        guide_index = ["**Two-piece assembly guides** · Choose a nut size and corner style. "
+                       "Save the HTML to use the guide, PDF and parts list offline.", ""]
+        for family, rows in guides.items():
+            guide_index.extend([f"<details><summary>{family} ({len(rows)} sizes)</summary>", "",
+                                "| Plate | Assembly files |", "| --- | --- |", *rows, "", "</details>", ""])
+        root_lines[4:4] = guide_index
+        root_lines[-2] = ("For the removable face, open the size table above the main image. "
+                          "For the one-piece option, follow the [pause instructions](PAUSE_PRINT.md).")
     canonical_pages[project / "README.md"] = generated_markdown(project / "README.md", "\n".join(root_lines))
 
     # Stage all pages, then synchronize in place: Windows can keep the root
@@ -345,8 +373,13 @@ def generate_navigation(folder="parts", sort=None):
         for relative, content in pages.items():
             target = replacement / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            if isinstance(content,bytes):target.write_bytes(content)
-            else:target.write_text(content, encoding="utf-8")
+            if isinstance(content, Path):
+                # Stage only changed meshes. The full catalogue is hundreds of megabytes.
+                existing = navigation / relative
+                if not existing.is_file() or not filecmp.cmp(content, existing, shallow=False):
+                    shutil.copyfile(content, target)
+            else:
+                target.write_text(content, encoding="utf-8")
         assert navigation.parent == project and stage.parent == project
         for target, content in canonical_pages.items():
             target.write_text(content, encoding="utf-8")
@@ -354,11 +387,11 @@ def generate_navigation(folder="parts", sort=None):
         for relative, content in pages.items():
             target = navigation / relative
             # Leave a matching STL in place when a slicer has it open.
-            if isinstance(content, bytes) and target.is_file() and target.read_bytes() == content:
+            if isinstance(content, Path) and not (replacement / relative).exists():
                 continue
             target.parent.mkdir(parents=True, exist_ok=True)
             os.replace(replacement / relative, target)
-            if isinstance(content, bytes) and target.read_bytes() != content:
+            if isinstance(content, Path) and not filecmp.cmp(content, target, shallow=False):
                 raise ValueError(f"Navigation mesh differs: {target}")
         for target in navigation.rglob("*"):
             if target.is_file() and target.relative_to(navigation) not in pages:

@@ -11,6 +11,8 @@ This is an entirely AI-generated coding project. The source code is largely unre
 
 [Source and build notes](README_AI.md)
 
+[Open guide](https://oomlout.github.io/oomlout_oobb_part_plate_captive_nut_version_5/parts/oobb_part_plate_captive_nut_m6_basic_8_width_8_height_12_assembly_depth_pair_9_depth/assembly/assembly_instructions.html) · [Offline assembly guide (HTML)](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_plate_captive_nut_version_5/main/parts/oobb_part_plate_captive_nut_m6_basic_8_width_8_height_12_assembly_depth_pair_9_depth/assembly/assembly_instructions.html) · [Full assembly guide (PDF)](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_plate_captive_nut_version_5/main/parts/oobb_part_plate_captive_nut_m6_basic_8_width_8_height_12_assembly_depth_pair_9_depth/assembly/assembly_instructions.pdf)
+
 [![AI-generated CAD preview of M6 8 × 8 captive-nut plate (basic)](3dpr_presentation.png)](./)
 
 [Two-piece STL](3dpr.stl) | [One-piece STL](3dpr_pause.stl) | [Nominal STL](true.stl) | [OpenSCAD source](3dpr.scad) | [Face DXF](face_laser_flat.dxf) | [Pause source](3dpr_pause.scad)
@@ -1062,7 +1064,7 @@ Bambu Lab P1S · 0.4 mm nozzle · PLA
 
 Print both pieces flat with their bottoms on the bed. Seat the working nuts in the base's top hex pockets, place the face on top, and fasten it into M3 nuts inserted from underneath. The working nuts sit directly below the face, 3 mm below the assembled top surface. Clear any bridging from the nut pockets before assembly. The 3 mm face has M3 countersunk attachment holes, with 1.7 mm nominal or 1.9 mm print-adjusted head recesses. Laser-cut faces need a separate countersinking operation. Physical print and fit testing remains necessary.
 
-[Offline assembly viewer](assembly/assembly_instructions.html) · [Printable booklet](assembly/assembly_instructions.pdf)
+[Open guide](https://oomlout.github.io/oomlout_oobb_part_plate_captive_nut_version_5/parts/oobb_part_plate_captive_nut_m6_basic_8_width_8_height_12_assembly_depth_pair_9_depth/assembly/assembly_instructions.html) · [Offline assembly guide (HTML)](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_plate_captive_nut_version_5/main/parts/oobb_part_plate_captive_nut_m6_basic_8_width_8_height_12_assembly_depth_pair_9_depth/assembly/assembly_instructions.html) · [Full assembly guide (PDF)](https://raw.githubusercontent.com/oomlout/oomlout_oobb_part_plate_captive_nut_version_5/main/parts/oobb_part_plate_captive_nut_m6_basic_8_width_8_height_12_assembly_depth_pair_9_depth/assembly/assembly_instructions.pdf) · [Parts CSV](assembly/parts.csv)
 
 ### 1. Place the printed base with its nut pockets facing up.
 

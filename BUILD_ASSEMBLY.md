@@ -6,6 +6,10 @@ Run `python action_make_all.py --slice` after installing OpenSCAD, Blender, Bamb
 
 `python working_3mf.py --slice` regenerates and validates the combined collection in `output/main/` and each part's own print files. The two-piece format contains one base and one face; a pair that cannot fit together is split into named plates. The `3dpr_pause.stl` file contains one assembled plate. Choose the **Pause print** plate in Bambu Studio to use the programmed pause after 6 mm for M3 or 9 mm for M6. Set that pause manually if slicing the STL. See [pause-print details](PAUSE_PRINT.md). Existing P1P projects are retained in the relevant part's `reference/` folder.
 
-The assembly HTML viewers open on the cover and use the same pages as the PDFs. The repository includes a GitHub Pages workflow for hosting them. Set `OOBB_ASSEMBLY_VIEWER_BASE` to the verified hosted URL when generating published links.
+Each offline assembly guide contains all eight illustrated pages, the full PDF and the parts CSV for the removable-face build. Save the HTML file, open it locally and use **Save PDF** or **Parts CSV**. The one-piece alternative follows the [pause insertion instructions](PAUSE_PRINT.md). Both standard routes print the face. The optional laser DXF is an alternative process.
+
+Use `python working_assembly.py --viewers-only` after editing the reader template. This checks the source STL and PDF hashes and compares the inventory to the assembly manifest before embedding the downloads. Run the full assembly build after a geometry, hardware or step change. Run `python action_generate_readmes.py` to refresh the plate links. The Pages workflow publishes the online guides. Override the hosted address with `OOBB_ASSEMBLY_VIEWER_BASE` when deploying a mirror.
 
 The 10 × 3 mm magnet is listed by its dimensions because no verified OOMP hardware record was found; the generated guide does not assign it an invented OOMP link. Indexed links are generated locally. Live redirects must be verified after deployment.
+
+Run `python presentation/scripts/verify_viewers.py --browser` with Playwright Chromium to check every published guide and both downloads offline. Omit `--browser` for the inventory, file, page and link checks alone.

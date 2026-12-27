@@ -130,7 +130,33 @@ def prepare(part_filter="", views_only=False):
     return jobs,books
 
 
+def refresh_viewers(part_filter=""):
+    """Republish offline readers without re-rendering unmodified assembly books."""
+    count = 0
+    for folder, record in records():
+        if part_filter not in folder.name:
+            continue
+        output = folder / "assembly"
+        manifest = json.loads((output / "assembly_manifest.json").read_bytes())
+        report = json.loads((output / "validation.json").read_bytes())
+        mesh = folder / "3dpr.stl"
+        sources = {mesh.relative_to(ROOT).as_posix(): hashlib.sha256(mesh.read_bytes()).hexdigest()}
+        if sources != manifest["source_sha256"]:
+            raise ValueError(f"Rebuild the changed plate before refreshing {folder.name}")
+        pdf = output / "assembly_instructions.pdf"
+        if report["status"] != "passed" or report["pdf_sha256"] != hashlib.sha256(pdf.read_bytes()).hexdigest():
+            raise ValueError(f"Check the PDF in {output}")
+        assembly_viewer.publish(output=output, data=manifest)
+        count += 1
+    if not count:
+        raise ValueError(f"No captive-nut plates match {part_filter!r}")
+    print(f"Updated {count} offline viewers")
+
+
 def main(**kwargs):
+    kwargs.setdefault("viewers_only", False)
+    if kwargs["viewers_only"]:
+        return refresh_viewers(kwargs.get("filter", ""))
     views_only = kwargs.get("views_only",False)
     jobs,books=prepare(kwargs.get("filter", ""),views_only)
     executable=shutil.which('blender')
@@ -183,7 +209,7 @@ def main(**kwargs):
         return
     for output,data in books:
         with (output/'parts.csv').open('w',newline='',encoding='utf-8') as stream:
-            writer=csv.writer(stream);writer.writerow(['part','quantity','identity','short_url','source'])
+            writer=csv.writer(stream, lineterminator='\n');writer.writerow(['part','quantity','identity','short_url','source'])
             for item in data['parts'].values():writer.writerow([item['name'],item['quantity'],item['id'],item.get('short_url',''),item.get('identity_source','')])
         assembly_booklet.publish(output=output,data=data)
         assembly_booklet.review_outputs(output=output,data=data)
@@ -203,5 +229,7 @@ if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--filter',default='')
-    parser.add_argument('--views-only',action='store_true',help='Prepare the cumulative views before the indexed pieces are available')
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument('--viewers-only', action='store_true', help='Refresh HTML using checked books and inventories')
+    options.add_argument('--views-only',action='store_true',help='Prepare the cumulative views before the indexed pieces are available')
     main(**vars(parser.parse_args()))
