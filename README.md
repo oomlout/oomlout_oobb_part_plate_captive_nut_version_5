@@ -4,7 +4,7 @@
 <!-- workshop:start -->
 Make a base with reusable threaded positions. Choose a removable face to replace nuts later or a pause print to enclose them during manufacture.
 
-[Example design](parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/) · [Print project](parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/working.3mf) · [Print layout](parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/3dpr.stl) · [Offline guide](parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/assembly/assembly_instructions.html) · [Assembly PDF](parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/assembly/assembly_instructions.pdf) · [Browse sizes](navigation_oobb/)
+[Example design](parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/) · [Print project](parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/working.3mf) · [Print layout](parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/3dpr.stl) · [Open assembly guide](https://oomlout.github.io/oomlout_oobb_part_plate_captive_nut_version_5/parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/assembly/assembly_instructions.html) · [Assembly PDF](parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/assembly/assembly_instructions.pdf) · [Browse sizes](navigation_oobb/)
 
 [![a tube-holding fixture](presentation/images/image_main/readme.jpg)](source_file/image_main/working.blend)
 

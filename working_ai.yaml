@@ -1,6 +1,7 @@
 # Edit descriptions and links here. Dimensions belong in the design records.
 # Project paths start at the root. Part and AI links start at parts/<full-id>/.
 project:
+  guide_site: https://oomlout.github.io/oomlout_oobb_part_plate_captive_nut_version_5/
   title: OOBB captive-nut plates
   featured: oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth
   purpose: Make a base with reusable threaded positions. Choose a removable face to replace nuts later or a pause
