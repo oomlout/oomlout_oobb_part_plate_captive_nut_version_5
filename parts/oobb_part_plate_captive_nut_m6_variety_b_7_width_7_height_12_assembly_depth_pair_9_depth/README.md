@@ -2,6 +2,10 @@
 # M6 7 × 7 captive-nut plate (variety B · M6 corners)
 
 <!-- workshop:start -->
+[Offline assembly guide (HTML)](assembly/assembly_instructions.html) · [Full assembly guide (PDF)](assembly/assembly_instructions.pdf) · [Print project](working.3mf) · [Print layout](3dpr.stl)
+
+**Before you print** — Verify the nut size and assembly method first. For this example the 9 mm base and 3 mm face give a 12 mm stack.
+
 [Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
 <!-- workshop:end -->
 

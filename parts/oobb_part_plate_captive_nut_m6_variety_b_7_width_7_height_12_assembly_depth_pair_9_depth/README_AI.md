@@ -48,7 +48,7 @@ for name in files:
 
 To rebuild from the editable definition, run `python action_make_all.py --filter oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth` from the repository root. This updates published files and can also refresh shared indexes.
 
-**Check the result** — Compare working nuts and retaining fasteners against the hole map. Check insertion direction, the face thickness and any required print pause.
+**Check the result** — Compare working nuts and retaining fasteners against the hole map. Check insertion direction, the face thickness and any required print pause. Verify the nut size and assembly method first. For this example the 9 mm base and 3 mm face give a 12 mm stack.
 
 [Layout SCAD](3dpr.scad) · [Layout STL](3dpr.stl) · [Printer project](working.3mf) · [Plate assignments](plates.yaml) · [Assembly PDF](assembly/assembly_instructions.pdf) · [First of 2 indexed pieces](part_1/)
 <!-- workshop:end -->
