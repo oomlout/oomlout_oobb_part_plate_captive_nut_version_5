@@ -1,6 +1,10 @@
 <!-- oobb-presentation:start -->
 # M3 15 × 7 captive-nut plate (variety B · M6 corners)
 
+<!-- workshop:start -->
+[Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
+<!-- workshop:end -->
+
 AI-generated CAD images and instructions. Errors possible.
 
 ## Summary

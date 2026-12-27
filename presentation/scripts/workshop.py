@@ -144,12 +144,32 @@ def ring(name, mat, loc, r, bore, h, n=80, axis=False):
     return edge(obj,min(.14,h/4))
 
 
-def socket(x,y,z,top,finish):
-    ring("M6 flat washer",steel,(x,y,z+.5),5.95,3.18,1)
-    cylinder("M6 shank",finish,(x,y,(top+z+1)/2),2.94,z+1-top,rim=.08)
-    head = cylinder("M6 socket cap",finish,(x,y,z+4),5,6)
-    cut(head,cylinder("Socket",None,(x,y,z+6.4),2.89,5.6,6))
-    edge(head,.26)
+def model(code,x,y,z,finish,angle=0):
+    file = Path(__file__).resolve().parents[2]/"showcase"/"models"/(code+".glb")
+    old = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(file))
+    imported = set(bpy.data.objects)-old
+    nodes = [obj for obj in imported if obj.type=="MESH"]
+    if len(nodes)!=1:
+        raise ValueError(file)
+    obj = nodes[0]
+    transform = obj.matrix_world.copy()
+    obj.parent = None
+    obj.matrix_world = transform
+    for other in imported-{obj}:
+        bpy.data.objects.remove(other,do_unlink=True)
+    obj.data.materials.clear()
+    place(obj,code,finish)
+    obj.location = (x,y,z)
+    obj.rotation_euler.z += angle
+    obj["source"] = file.name
+    if not 2 <= max(obj.dimensions) <= 45:
+        raise ValueError(f"Check OOMP scale for {file}")
+
+
+def bolt(x,y,z,length,finish):
+    model("washer6",x,y,z,steel)
+    model("bolt"+str(length),x,y,z+1.6-length,finish)
 
 
 group("01  •  "+job["identity"])
@@ -160,23 +180,14 @@ for role in ("base","face"):
     # Smooth only the shallow angles on round walls.
     bpy.ops.object.shade_smooth_by_angle(angle=.48)
 group("02  •  Captive hardware")
-nut = ring("M6 nut",steel,(0,0,0),10/math.sqrt(3),3.1,5,6)
-nut.rotation_euler.z = math.pi/6
-for i,(x,y) in enumerate(d["nuts"]):
-    obj = nut if i==0 else nut.copy()
-    if i:
-        collection.objects.link(obj)
-    obj.location = (x,y,6.25)
+for x,y in d["nuts"]:
+    model("nut6",x,y,3.65,steel,math.pi/6)
 for x,y in d["fasteners"]:
-    ring("M3 nut",steel,(x,y,1.25),3.17,1.55,2.4,6)
-    cylinder("M3 shaft",steel,(x,y,5.25),1.48,10.5)
-    bpy.ops.mesh.primitive_cone_add(vertices=64, radius1=1.48, radius2=3, depth=1.58,location=(x,y,11.19))
-    head = place(bpy.context.object,"Flush M3 head",steel)
-    cut(head,cylinder("Socket",None,(x,y,11.92),1.17,1.95,6))
-    edge(head,.052)
+    model("nut3",x,y,.05,steel)
+    model("cs12",x,y,0,steel)
 group("03  •  Bench fixings")
 for x,y in d["mounts"]:
-    socket(x,y,12,-13,steel)
+    bolt(x,y,12,25,steel)
 group("04  •  Example split clamps and workpiece")
 ring("Hollow brass tube",brass,(0,15,24),8,6.6,150,128,True)
 for x in (-30,30):
@@ -187,39 +198,15 @@ for x in (-30,30):
             cut(jaw,cylinder("Mounting hole",None,(x,y,z),3.25,18))
         edge(jaw,.78)
     for y in (0,30):
-        socket(x,y,36,2,dark)
+        bolt(x,y,36,35,dark)
     edge(box("Registration mark",yellow,(x,-6.52,30.15),(4,.12,1.35)),.05)
 group("05  •  Maple worktop and hand tools")
 bench = box("Maple worktop",wood,(0,0,-20),(1000,800,40))
 for x,y in d["mounts"]:
     cut(bench,cylinder("Pilot",None,(x,y,-10),3.1,22))
 for x,y,angle in [(-63,-16,.1),(-68,-29,.6),(64,-28,.38)]:
-    nut = ring("Spare M6",steel,(x,y,2.5),10/math.sqrt(3),3,5,6)
-    nut.rotation_euler.z = angle
-# Bent 5 mm hex key swept along a quarter-circle elbow.
-verts, faces = [], []
-path = [(0,75,0)]
-for i in range(17):
-    a = math.pi*i/32
-    path.append((7-7*math.cos(a),7-7*math.sin(a),a))
-path.append((27,0,math.pi/2))
-for j,(x,y,a) in enumerate(path):
-    for k in range(6):
-        b = math.pi*k/3
-        u = 2.887*math.cos(b)
-        verts.append((x+u*math.cos(a),y+u*math.sin(a),2.887*math.sin(b)))
-        if j:
-            m = 6*(j-1)+k
-            n = 6*(j-1)+(k+1)%6
-            faces.append((m,n,n+6,m+6))
-faces.extend([tuple(reversed(range(6))),tuple(range(len(verts)-6,len(verts)))])
-mesh = bpy.data.meshes.new("5 mm hex bar")
-mesh.from_pydata(verts,[],faces)
-key = bpy.data.objects.new("Hex wrench",mesh)
-place(key,key.name,dark)
-key.location = (-80,-47,2.51)
-key.rotation_euler.z = math.radians(2)
-edge(key,.14)
+    model("nut6",x,y,0,steel,angle)
+
 group("06  •  Camera and lights")
 
 

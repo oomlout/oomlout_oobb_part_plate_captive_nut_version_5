@@ -1,0 +1,9 @@
+{
+  "scene": "source_file/image_main/working.blend",
+  "image": "presentation/images/image_main/readme.jpg",
+  "render": [
+    "python",
+    "-B",
+    "working_scene.py"
+  ]
+}

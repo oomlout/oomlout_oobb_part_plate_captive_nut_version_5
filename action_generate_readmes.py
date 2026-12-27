@@ -89,3 +89,5 @@ See [the workflow](BUILD_ASSEMBLY.md) for print and viewer options. Physical per
 
 if __name__ == "__main__":
     generate()
+    import working_showcase
+    working_showcase.main()

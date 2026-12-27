@@ -1,6 +1,10 @@
 <!-- oobb-presentation:start -->
 # M3 5 × 5 captive-nut plate (basic)
 
+<!-- workshop:start -->
+[Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
+<!-- workshop:end -->
+
 AI-generated CAD images and instructions. Errors possible.
 
 ## Summary

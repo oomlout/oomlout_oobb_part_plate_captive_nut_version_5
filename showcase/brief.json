@@ -1,0 +1,50 @@
+{
+  "home": "README.md",
+  "id": "oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth",
+  "example": "a tube-holding fixture",
+  "purpose": "Make a base with reusable threaded positions. Choose a removable face to replace nuts later or a pause print to enclose them during manufacture.",
+  "caption": "Two split clamps hold a brass tube on the 7 × 7 M6 variety B plate. OOMP hex bolts pass through washers into the captive nuts. The M3 face screws sit flush.",
+  "check": "Verify the nut size and assembly method first. For this example the 9 mm base and 3 mm face give a 12 mm stack.",
+  "verify": "Compare working nuts and retaining fasteners against the hole map. Check insertion direction, the face thickness and any required print pause.",
+  "edit": "Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy.",
+  "source": "To rebuild from the editable definition, run `python action_make_all.py --filter {id}` from the repository root. This updates published files and can also refresh shared indexes.",
+  "photo": "",
+  "photo_path": null,
+  "links": [
+    [
+      "parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/",
+      "Example design"
+    ],
+    [
+      "parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/working.3mf",
+      "Print project"
+    ],
+    [
+      "parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/3dpr.stl",
+      "Print layout"
+    ],
+    [
+      "parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/assembly/assembly_instructions.html",
+      "Offline guide"
+    ],
+    [
+      "parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/assembly/assembly_instructions.pdf",
+      "Assembly PDF"
+    ],
+    [
+      "navigation_oobb/",
+      "Browse sizes"
+    ]
+  ],
+  "mode": "design",
+  "image": "presentation/images/image_main/readme.jpg",
+  "scene": "source_file/image_main/working.blend",
+  "render": [
+    "python",
+    "-B",
+    "working_scene.py"
+  ],
+  "credit": "[OOBB system](https://github.com/oomlout/oomlout_oobb_version_5) · [OOMP hardware sources](showcase/SOURCES.md) · AI-generated CAD illustration. Check physical fit before use.",
+  "extra": [],
+  "exclude": []
+}

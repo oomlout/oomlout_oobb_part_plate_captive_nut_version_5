@@ -1,6 +1,20 @@
 <!-- oobb-presentation:start -->
 # OOBB captive-nut plates
 
+<!-- workshop:start -->
+Make a base with reusable threaded positions. Choose a removable face to replace nuts later or a pause print to enclose them during manufacture.
+
+[Example design](parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/) · [Print project](parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/working.3mf) · [Print layout](parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/3dpr.stl) · [Offline guide](parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/assembly/assembly_instructions.html) · [Assembly PDF](parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth/assembly/assembly_instructions.pdf) · [Browse sizes](navigation_oobb/)
+
+[![a tube-holding fixture](presentation/images/image_main/readme.jpg)](source_file/image_main/working.blend)
+
+*Two split clamps hold a brass tube on the 7 × 7 M6 variety B plate. OOMP hex bolts pass through washers into the captive nuts. The M3 face screws sit flush.* [Open the Blender scene](source_file/image_main/working.blend) · [Rebuild this example](README_AI.md)
+
+**Before you print** — Verify the nut size and assembly method first. For this example the 9 mm base and 3 mm face give a 12 mm stack.
+
+[OOBB system](https://github.com/oomlout/oomlout_oobb_version_5) · [OOMP hardware sources](showcase/SOURCES.md) · AI-generated CAD illustration. Check physical fit before use.
+<!-- workshop:end -->
+
 Printable OOBB mounting plates provide reusable M3 or M6 threaded mounting points. Choose a removable face or a one-piece print that captures nuts during a print pause. The design uses the [OOBB grid by oomlout](https://github.com/oomlout/oomlout_oobb_version_5).
 
 **Two-piece assembly guides** · Choose a nut size and corner style. Save the HTML to use the guide, PDF and parts list offline.
