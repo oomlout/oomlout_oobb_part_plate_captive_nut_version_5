@@ -161,6 +161,9 @@ def model(code,x,y,z,finish,angle=0):
     obj.data.materials.clear()
     place(obj,code,finish)
     obj.location = (x,y,z)
+    # glTF objects use quaternions. Activate Euler angles before turning the
+    # underside retaining nuts to match the rotated hexes in the strip.
+    obj.rotation_mode = "XYZ"
     obj.rotation_euler.z += angle
     obj["source"] = file.name
     if not 2 <= max(obj.dimensions) <= 45:

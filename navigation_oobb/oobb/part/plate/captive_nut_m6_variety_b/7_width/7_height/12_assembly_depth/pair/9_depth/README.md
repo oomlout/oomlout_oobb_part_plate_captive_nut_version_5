@@ -98,6 +98,7 @@ depth: 9
 directory: parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth
 face_depth_mm: 3
 face_top_radius_mm: 1.5
+filter: m6_variety_b_7_width_7_height_
 fit: OOBB 3dpr allowances. Physical fit untested.
 height: 7
 helpers: &id001
@@ -115,7 +116,6 @@ kwargs:
   depth: 9
   face_depth_mm: 3
   face_top_radius_mm: 1.5
-  filter: m6_variety_b
   fit: OOBB 3dpr allowances. Physical fit untested.
   generate_dxf: true
   generate_png: true
@@ -125,7 +125,6 @@ kwargs:
     blender: blender/printed
     material: material/printed_pla
   item_specific: captive_nut_m6_variety_b
-  main_scene: true
   material: PLA
   modes:
   - 'true'
@@ -165,13 +164,11 @@ kwargs:
   taxonomy_7: 12_assembly_depth
   taxonomy_8: pair
   taxonomy_9: 9_depth
-  typ: all
   variant: variety_b
   width: 7
 link_github: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth
 link_main: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth
 link_redirect: https://github.com/oomlout/oomlout_oomp_version_1_messy/tree/main/parts/oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth
-main_scene: true
 material: PLA
 md5: 1e00305b7c58d51e82ecd276c5c47ea0
 md5_10: 1e00305b7c
@@ -208,7 +205,6 @@ oobb_details:
   height: 7
   helpers: *id001
   item_specific: captive_nut_m6_variety_b
-  main_scene: true
   material: PLA
   mount_size: m6
   oobb_name: captive_nut_m6_variety_b
@@ -267,7 +263,6 @@ oomlout_ai_roboclick_1:
         blender: blender/printed
         material: material/printed_pla
       item_specific: captive_nut_m6_variety_b
-      main_scene: true
       material: PLA
       mount_size: m6
       name: oobb_part_plate_captive_nut_m6_variety_b_7_width_7_height_12_assembly_depth_pair_9_depth
@@ -287,7 +282,6 @@ oomlout_ai_roboclick_1:
         height: 7
         helpers: *id002
         item_specific: captive_nut_m6_variety_b
-        main_scene: true
         material: PLA
         mount_size: m6
         oobb_name: captive_nut_m6_variety_b

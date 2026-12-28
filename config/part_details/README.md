@@ -21,5 +21,10 @@ For manual editing, copy the closest size, update the dimensions and taxonomy, a
 | variant | basic, magnet_corner or variety_b |
 | depth, assembly_depth | Base and completed thickness in mm. The completed assembly includes the 3 mm face. |
 | helpers | [Camera and material recipes](../../helper/) |
+| stack_copies | Optional whole-copy stack size. Only the 1×3 through 1×23 strips currently set this to 5. |
+| stack_slots | One-based PLA and PETG slots, currently `[2, 4]`. |
+| bridge_layer_mm | Thickness of each bridge step, matching the 0.2 mm first and regular layers. |
+
+The [strip index](../../STRIPS.md) links directly to both material stacks per size. Use `plate(1, height, nut, variant)` to choose the correct plate count and defaults for a strip. A length of 17 or more uses separate diagonal layouts. Copy the three stack settings to opt another design into the [stack builder](../../working_layered.py). Verify the footprint, prime tower and sliced tool changes when enabling a new size.
 
 The source files record the project assumptions. Fit and load capacity have not been physically tested. A nested oobb_details mapping overrides top-level recipe values. The identity and geometry checks reject conflicts with fixed dimensions. Run [the build](../../README_AI.md) to update derived records, exports and documentation.

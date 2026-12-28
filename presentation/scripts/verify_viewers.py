@@ -46,8 +46,10 @@ def check(folder, landing):
             assert slide["number"] == n and slide["kind"] == data["book_pages"][n - 1]["kind"]
             assert b64decode(payload["images"][slide["image"]].split(",")[1]) == (book / f"pages/page_{n:02d}.png").read_bytes()
             assert [x["uri"] for x in page.get_links()] == [x["url"] for x in slide["links"]]
-    for text in (landing, (folder / "README.md").read_text(encoding="utf-8")):
-        top = text.split("![", 1)[0]
+    # The workshop hero leads the catalogue. Its guide tables follow the
+    # hero, before Details. Each local part still links before its preview.
+    part = (folder / "README.md").read_text(encoding="utf-8")
+    for top in (landing.split("\n## Details", 1)[0], part.split("![", 1)[0]):
         for ext in ("html", "pdf"):
             assert f"/parts/{folder.name}/assembly/assembly_instructions.{ext})" in top, folder
 

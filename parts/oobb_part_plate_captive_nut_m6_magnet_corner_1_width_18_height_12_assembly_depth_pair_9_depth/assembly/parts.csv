@@ -1,0 +1,7 @@
+part,quantity,identity,short_url,source
+Printed base,1,oobb_part_plate_captive_nut_m6_magnet_corner_1_width_18_height_12_assembly_depth_pair_9_depth/part_1,https://oom.lt/a/840f6h_1,https://github.com/oomlout/oomlout_oobb_part_plate_captive_nut_version_5/tree/main/parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_18_height_12_assembly_depth_pair_9_depth/part_1
+Printed face,1,oobb_part_plate_captive_nut_m6_magnet_corner_1_width_18_height_12_assembly_depth_pair_9_depth/part_2,https://oom.lt/a/840f6h_2,https://github.com/oomlout/oomlout_oobb_part_plate_captive_nut_version_5/tree/main/parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_18_height_12_assembly_depth_pair_9_depth/part_2
+M6 working nut,16,hardware_nut_m6,https://oom.lt/a/hcpsye,
+M3 joining nut,5,hardware_nut_m3,https://oom.lt/a/3vb5bz,
+M3 × 12 countersunk,5,hardware_screw_countersunk_hex_head_black_m3_diameter_12_mm_length,https://oom.lt/a/1qf1ul,
+Magnet 10 × 3 mm,2,"unregistered magnet, 10 × 3 mm",,

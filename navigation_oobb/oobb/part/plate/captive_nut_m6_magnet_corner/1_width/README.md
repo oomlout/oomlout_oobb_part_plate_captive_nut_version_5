@@ -1,0 +1,27 @@
+# 1 width
+
+[Canonical parts](../../../../../../parts/)
+
+[Parent category](../)
+
+- [M6 1 × 3 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_3_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 4 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_4_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 5 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_5_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 6 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_6_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 7 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_7_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 8 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_8_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 9 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_9_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 10 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_10_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 11 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_11_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 12 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_12_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 13 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_13_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 14 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_14_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 15 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_15_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 16 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_16_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 17 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_17_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 18 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_18_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 19 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_19_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 20 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_20_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 21 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_21_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 22 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_22_height_12_assembly_depth_pair_9_depth/)
+- [M6 1 × 23 captive-nut plate (Magnet ends)](../../../../../../parts/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_23_height_12_assembly_depth_pair_9_depth/)

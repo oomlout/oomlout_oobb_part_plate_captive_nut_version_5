@@ -1,5 +1,54 @@
 # Combined plate validation
 
+## Strip workshop and guide publication on 2026-12-28
+
+The [Blender fixture](../source_file/image_main/working.blend) uses two
+[1 × 9 M6 variety B strips](../parts/oobb_part_plate_captive_nut_m6_variety_b_1_width_9_height_12_assembly_depth_pair_9_depth/).
+Reopening the saved file confirmed the 9 mm bases, 3 mm faces, eight flush
+M3 screws, eight rotated M3 nuts and four saddle bolts. The five bridge-ready
+bases touch at 9, 18, 27 and 36 mm. The stack reaches 45 mm. See the
+[hardware and prop notes](../showcase/SOURCES.md) for the mounting dimensions.
+The Python examples in the 1 × 9 and 7 × 7 M6 variety B guides each exported
+the pair and both individual pieces with OpenSCAD.
+
+The navigation check covered 1,625 READMEs and 25,686 local links. All
+192 offline books matched the PDF, inventory, page images and links in
+their design folders. Staging the [online copies](scripts/stage_viewers.py)
+produced a 296.4 MB site. Each online PDF target points to the same revision
+as the viewer. Desktop and mobile checks exercised navigation, PDF buttons
+and CSV downloads. The offline files retain both embedded downloads.
+
+## One-wide strips on 2026-12-28
+
+The [strip catalogue](../STRIPS.md) covers all 21 lengths from 1×3 through
+1×23 on both nut grids with basic, magnetic and M6 mounting ends. The
+standard and pause versions share their end features. Only the 126 strip
+definitions enable the separate PLA/PETG stacks.
+
+| Check | Result |
+| --- | --- |
+| Nominal and print-adjusted pairs | 252 meshes, 504 solids and 35,092 functional probes |
+| Pause prints | 126 single solids and 18,578 functional probes |
+| Individual standard P1S projects | 126 projects with 294 printer plates including 126 insertion pauses |
+| Alternating-material projects | 126 base stacks and 126 face stacks with four changes each |
+| Stack comparison | All 1,260 volumes match their source meshes. All 1,008 tool changes match the expected copy boundaries. |
+| Standard collection | All 576 meshes and bed positions in the 52 combined files match the individual projects, including the 192 pause prints. |
+| Catalogue | 192 designs, 384 indexed pieces and 192 offline assembly guides with verified inventory and downloads |
+| Rebuild examples | OpenSCAD recreated the M3 1×3 magnetic strip and the M6 1×23 basic strip |
+| Project tests | 112 passed and one unused helper template skipped. All eight helper recipes verified. |
+| Slicer | No plate warnings on the new projects. Each stack uses five complete volumes and no support paths or insertion pauses. |
+
+The 344 mm strip fits diagonally on the P1S with a projected width of
+about 249 mm, a 3 mm minimum bed margin and clearance from the exclusion
+zone. A rounded 359 mm strip would require about 259.6 mm on both axes.
+The combined files were checked against the sliced individual projects.
+The slicer checks for this round covered the individual projects and stacks.
+
+Run `python presentation/scripts/verify_stacks.py` after slicing to compare
+each volume with its source and check the two bridge steps, printer slots
+and change heights. Physical bridging, release between materials and
+fastener fit remain untested.
+
 ## Variety B and modular catalogue on 2026-12-26
 
 The 22 new designs add four plain M6 mounting holes to each of the eleven
