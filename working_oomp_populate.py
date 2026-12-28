@@ -25,6 +25,9 @@ def apply_taxonomy(option):
 
 def plate(width, height, radius_name, variant="basic", **kwargs):
     """Create a new, editable source record from one plate declaration."""
+    kwargs.setdefault("stack_copies",5 if width == 1 else 0)
+    kwargs.setdefault("stack_slots",[2,4])
+    kwargs.setdefault("bridge_layer_mm",0.2)
     from plate_layout import layout
     order = kwargs.get("catalogue_order")
     option = dict(width=width, height=height, radius_name=radius_name.lower(),
@@ -49,6 +52,11 @@ def plate(width, height, radius_name, variant="basic", **kwargs):
         option.update(mount_size="m6", reference="Variety B brief. Four plain through-holes at the outer 15 mm grid corners.")
     if d["magnets"]:
         option.update(magnet_floor_mm=d["magnet_floor"], magnet_diameter_mm=10, magnet_height_mm=3)
+    if width == 1:
+        option["reference"]="One-wide strip with a single row of working nuts and removable face."
+    if kwargs["stack_copies"]:
+        option.update(stack_copies=kwargs["stack_copies"], stack_slots=kwargs["stack_slots"],
+                      bridge_layer_mm=kwargs["bridge_layer_mm"])
     return option
 
 

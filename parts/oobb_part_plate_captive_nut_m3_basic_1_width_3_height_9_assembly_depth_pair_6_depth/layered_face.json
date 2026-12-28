@@ -1,0 +1,46 @@
+{
+  "file": "3dpr_layered_face.3mf",
+  "sha256": "bce65dee6581b77bb4900eccb07fc837a290406df87c1aabc6b5d55493c2dcfd",
+  "source": "3dpr_face.stl",
+  "source_sha256": "3e8ebcdb7d51e93640ddd13143a4c51939436e21664686322b047eee41c5ae57",
+  "copies": 5,
+  "slots": [
+    2,
+    4,
+    2,
+    4,
+    2
+  ],
+  "copy_mm": 3,
+  "height_mm": 15,
+  "angle_deg": 0,
+  "changes_after_mm": [
+    3,
+    6,
+    9,
+    12
+  ],
+  "slice_validation": {
+    "tool_changes_z_and_slot": [
+      [
+        3.2,
+        4
+      ],
+      [
+        6.2,
+        2
+      ],
+      [
+        9.2,
+        4
+      ],
+      [
+        12.2,
+        2
+      ]
+    ],
+    "layers": 75,
+    "support_free": true,
+    "warnings": ""
+  }
+}

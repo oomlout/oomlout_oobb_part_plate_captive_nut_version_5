@@ -123,7 +123,9 @@ def production_layout(pieces, bed, excluded, height, *, center=True):
             outlines[index] = shapely.union_all(shapely.polygons(triangles))
         return outlines[index]
     for i, (low, high) in enumerate(zip(lows, highs)):
-        if any(np.all(high + shift > a) and np.all(low + shift < b) for a, b in excluded):
+        if any(np.all(high + shift > a) and np.all(low + shift < b) and
+               shapely.convex_hull(shapely.multipoints(pieces[i][1].vertices[:,:2]+shift)).intersects(
+                   shapely.box(*a,*b)) for a, b in excluded):
             raise ValueError(f"Piece enters the printer exclusion area: {pieces[i][0]}")
         for j in range(i):
             if np.all(high >= lows[j]) and np.all(highs[j] >= low) and outline(i).intersects(outline(j)):

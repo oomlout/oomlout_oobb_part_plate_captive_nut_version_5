@@ -172,39 +172,52 @@ def bolt(x,y,z,length,finish):
     model("bolt"+str(length),x,y,z+1.6-length,finish)
 
 
-group("01  •  "+job["identity"])
-for role in ("base","face"):
-    bpy.ops.wm.stl_import(filepath=str(stage/f"{role}.stl"))
-    obj = place(bpy.context.object,"Production "+role,teal)
+def printed(file, name, finish, loc):
+    bpy.ops.wm.stl_import(filepath=str(file))
+    obj = place(bpy.context.object,name,finish)
     obj["source_part"] = job["identity"]
-    # Smooth only the shallow angles on round walls.
+    obj["mesh"] = Path(file).name
+    obj.location = loc
     bpy.ops.object.shade_smooth_by_angle(angle=.48)
-group("02  •  Captive hardware")
-for x,y in d["nuts"]:
-    model("nut6",x,y,3.65,steel,math.pi/6)
-for x,y in d["fasteners"]:
-    model("nut3",x,y,.05,steel)
-    model("cs12",x,y,0,steel)
-group("03  •  Bench fixings")
-for x,y in d["mounts"]:
-    bolt(x,y,12,25,steel)
-group("04  •  Example split clamps and workpiece")
-ring("Hollow brass tube",brass,(0,15,24),8,6.6,150,128,True)
-for x in (-30,30):
+
+
+for index, rail in enumerate(job["rails"], 1):
+    group(f"0{index}  •  Strip and hardware")
+    for role in ("base","face"):
+        printed(stage/f"{role}.stl","Production "+role,teal,(rail,0,0))
+    # M6 flats run along X. The underside M3 pockets on these strips turn 90°.
+    for x,y in d["nuts"]:
+        model("nut6",rail+x,y,3.6,steel)
+    for x,y in d["fasteners"]:
+        model("nut3",rail+x,y,.05,steel,math.pi/2)
+        model("cs12",rail+x,y,0,steel)
+    for x,y in d["mounts"]:
+        bolt(rail+x,y,12,25,steel)
+
+group("03  •  Split saddles and workpiece")
+ring("Hollow brass tube",brass,(0,0,24),8,6.6,150,128,True)
+for x in job["rails"]:
     for z in (17.85,30.15):
-        jaw = box("Split saddle",black,(x,15,z),(14,43,11.7))
-        cut(jaw,cylinder("Cradle",None,(x,15,24),8,20,axis=True))
-        for y in (0,30):
+        jaw = box("Split saddle",black,(x,0,z),(14,43,11.7))
+        cut(jaw,cylinder("Cradle",None,(x,0,24),8,20,axis=True))
+        for y in (-15,15):
             cut(jaw,cylinder("Mounting hole",None,(x,y,z),3.25,18))
         edge(jaw,.78)
-    for y in (0,30):
+    for y in (-15,15):
         bolt(x,y,36,35,dark)
-    edge(box("Registration mark",yellow,(x,-6.52,30.15),(4,.12,1.35)),.05)
-group("05  •  Maple worktop and hand tools")
+    edge(box("Registration mark",yellow,(x,-21.55,30.15),(4,.12,1.35)),.05)
+
+group("04  •  Five nut bases before separation")
+for i in range(job["copies"]):
+    label, finish = ("PETG",black) if i%2 else ("PLA",teal)
+    printed(job["stack"],f"Base {i+1} • {label}",finish,(-99,-16,i*d["base_depth"]))
+
+group("05  •  Maple worktop")
 bench = box("Maple worktop",wood,(0,0,-20),(1000,800,40))
-for x,y in d["mounts"]:
-    cut(bench,cylinder("Pilot",None,(x,y,-10),3.1,22))
-for x,y,angle in [(-63,-16,.1),(-68,-29,.6),(64,-28,.38)]:
+for rail in job["rails"]:
+    for x,y in d["mounts"]:
+        cut(bench,cylinder("Pilot",None,(rail+x,y,-10),3.1,22))
+for x,y,angle in [(-64,-35,.1),(-70,-48,.6),(-58,-51,.38)]:
     model("nut6",x,y,0,steel,angle)
 
 group("06  •  Camera and lights")
@@ -215,9 +228,9 @@ def aim(obj,target):
 
 
 for name,loc,size,power,tint in [
-        ("Window",(-85,-95,186),145,465000,(1,.94,.84)),
-        ("Soft fill",(155,-35,106),120,185000,(.78,.9,1)),
-        ("Rim strip",(-30,125,108),100,380000,(1,.96,.87))]:
+        ("Window",(-85,-95,186),145,395000,(1,.94,.84)),
+        ("Soft fill",(155,-35,106),120,150000,(.78,.9,1)),
+        ("Rim strip",(-30,125,108),100,345000,(1,.96,.87))]:
     light = bpy.data.lights.new(name,"AREA")
     light.energy, light.color, light.size = power,tint,size
     if name=="Rim strip":
@@ -228,10 +241,10 @@ for name,loc,size,power,tint in [
     aim(obj,(0,0,8))
 cam = bpy.data.objects.new("Workshop overview",bpy.data.cameras.new("Fixture camera"))
 collection.objects.link(cam)
-cam.location = (125,-238,223)
-aim(cam,(0,0,10))
+cam.location = (82,-246,255)
+aim(cam,(-26,-1,16))
 cam.data.type = "ORTHO"
-cam.data.ortho_scale = 203
+cam.data.ortho_scale = 265
 cam.data.clip_end = 1500
 scene.camera = cam
 scene.render.filepath = "//working.jpg"

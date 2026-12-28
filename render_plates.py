@@ -143,7 +143,8 @@ def main(part_filter="", force=False, blender=None, root=ROOT, workers=2):
         for mode, variant in VARIANTS:
             source = mesh_source(part, metadata.parent, mode)
             source_hash = sha(source)
-            key = hashlib.sha256((source_hash + worker_hash + version).encode()).hexdigest()[:24]
+            presentation = "parallel-strips" if part["width"] == 1 else ""
+            key = hashlib.sha256((source_hash + worker_hash + version + presentation).encode()).hexdigest()[:24]
             destination = metadata.parent / f"{mode}_presentation.png"
             label = f"{part['radius_name'].upper()} {part['width']}x{part['height']} {part['variant']} base + face | {variant}"
             record = dict(id=part["id"], variant=mode, source_backend="openscad", source=source.relative_to(root).as_posix(),
@@ -156,7 +157,15 @@ def main(part_filter="", force=False, blender=None, root=ROOT, workers=2):
                 directory = cache / key
                 directory.mkdir(exist_ok=True)
                 if force or not all(valid_png(directory / f"{v}.png", (1000, 1000)) for v in ("angle", "top", "bottom")):
-                    jobs[key] = dict(source=str(source), directory=str(directory), key=key)
+                    display = source
+                    if presentation:
+                        # Show the two narrow strips side by side at full scale.
+                        import trimesh
+                        base, face = sorted(trimesh.load_mesh(source).split(), key=lambda m:m.centroid[1])
+                        face.apply_translation([24, -part["plate_layout"]["face_offset_y"], 0])
+                        display = directory / "parallel.stl"
+                        trimesh.util.concatenate([base,face]).export(display)
+                    jobs[key] = dict(source=str(display), directory=str(directory), key=key)
                 pending.append((record, directory, destination, label))
             records.append(record)
     print(f"Presentation: {len(selected)} parts, {len(records)} sheets, {len(jobs)} meshes need rendering", flush=True)
@@ -167,7 +176,7 @@ def main(part_filter="", force=False, blender=None, root=ROOT, workers=2):
             write_json(jobs_path, list(jobs.values())[index::count])
             log_path = cache / f"blender-{index}.log"
             with log_path.open("w", encoding="utf-8") as log:
-                result = subprocess.run([executable, "--background", "--python-exit-code", "1",
+                result = subprocess.run([executable, "--background", "--threads", "4", "--python-exit-code", "1",
                                          "--python", str(WORKER), "--", str(jobs_path)],
                                         stdout=log, stderr=subprocess.STDOUT)
             if result.returncode:

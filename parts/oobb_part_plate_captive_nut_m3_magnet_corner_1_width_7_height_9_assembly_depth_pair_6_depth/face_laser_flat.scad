@@ -1,0 +1,98 @@
+$fn = 100;
+
+union() {
+	translate(v = [0, 0, 0]) {
+		projection() {
+			intersection() {
+				translate(v = [-500, -500, 1.5]) {
+					cube(size = [1000, 1000, 0.1]);
+				}
+				difference() {
+					union() {
+						hull() {
+							translate(v = [-2.0, 47.0, 0]) {
+								cylinder(h = 3, r = 5);
+							}
+							translate(v = [2.0, 47.0, 0]) {
+								cylinder(h = 3, r = 5);
+							}
+							translate(v = [-2.0, -47.0, 0]) {
+								cylinder(h = 3, r = 5);
+							}
+							translate(v = [2.0, -47.0, 0]) {
+								cylinder(h = 3, r = 5);
+							}
+						}
+					}
+					union() {
+						translate(v = [-2.5, -37.5, 3]) {
+							rotate(a = [0, 0, 0]) {
+								difference() {
+									union();
+									union();
+								}
+							}
+						}
+						translate(v = [2.5, 37.5, 3]) {
+							rotate(a = [0, 0, 0]) {
+								difference() {
+									union();
+									union();
+								}
+							}
+						}
+						translate(v = [-2.5, -37.5, 3]) {
+							rotate(a = [0, 0, 0]) {
+								difference() {
+									union();
+									union();
+								}
+							}
+						}
+						translate(v = [2.5, 37.5, 3]) {
+							rotate(a = [0, 0, 0]) {
+								difference() {
+									union();
+									union();
+								}
+							}
+						}
+						translate(v = [0.0, -30.0, -0.01]) {
+							cylinder(h = 3.02, r = 1.5);
+						}
+						translate(v = [0.0, -22.5, -0.01]) {
+							cylinder(h = 3.02, r = 1.5);
+						}
+						translate(v = [0.0, -15.0, -0.01]) {
+							cylinder(h = 3.02, r = 1.5);
+						}
+						translate(v = [0.0, -7.5, -0.01]) {
+							cylinder(h = 3.02, r = 1.5);
+						}
+						translate(v = [0.0, 0.0, -0.01]) {
+							cylinder(h = 3.02, r = 1.5);
+						}
+						translate(v = [0.0, 7.5, -0.01]) {
+							cylinder(h = 3.02, r = 1.5);
+						}
+						translate(v = [0.0, 15.0, -0.01]) {
+							cylinder(h = 3.02, r = 1.5);
+						}
+						translate(v = [0.0, 22.5, -0.01]) {
+							cylinder(h = 3.02, r = 1.5);
+						}
+						translate(v = [0.0, 30.0, -0.01]) {
+							cylinder(h = 3.02, r = 1.5);
+						}
+						translate(v = [-2.5, -37.5, -0.01]) {
+							cylinder(h = 3.02, r = 1.5);
+						}
+						translate(v = [2.5, 37.5, -0.01]) {
+							cylinder(h = 3.02, r = 1.5);
+						}
+					}
+				}
+			}
+		}
+	}
+}

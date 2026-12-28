@@ -1,0 +1,92 @@
+assembly_depth: 12
+bridge_layer_mm: 0.2
+catalogue_order: 98
+depth: 9
+face_depth_mm: 3
+face_top_radius_mm: 1.5
+fit: OOBB 3dpr allowances. Physical fit untested.
+height: 13
+helpers: &id001
+  blender: blender/printed
+  material: material/printed_pla
+item_specific: captive_nut_m6_magnet_corner
+magnet_diameter_mm: 10
+magnet_floor_mm: 1
+magnet_height_mm: 3
+material: PLA
+oobb_details:
+  assembly_depth: 12
+  bridge_layer_mm: 0.2
+  catalogue_order: 98
+  depth: 9
+  face_depth_mm: 3
+  face_top_radius_mm: 1.5
+  fit: OOBB 3dpr allowances. Physical fit untested.
+  height: 13
+  helpers: *id001
+  item_specific: captive_nut_m6_magnet_corner
+  magnet_diameter_mm: 10
+  magnet_floor_mm: 1
+  magnet_height_mm: 3
+  material: PLA
+  oobb_name: captive_nut_m6_magnet_corner
+  oobb_type: plate
+  piece: pair
+  pitch_mm: 15
+  plan_radius_mm: 5
+  printed_pieces: &id002
+  - index: 1
+    name: Printed base
+    plate: 1
+    role: base
+  - index: 2
+    name: Printed face
+    plate: 1
+    role: face
+  radius_name: m6
+  reference: One-wide strip with a single row of working nuts and removable face.
+  run_scad: true
+  run_solidcraft: false
+  stack_copies: 5
+  stack_slots: &id003
+  - 2
+  - 4
+  taxonomy_1: oobb
+  taxonomy_2: part
+  taxonomy_3: plate
+  taxonomy_4: captive_nut_m6_magnet_corner
+  taxonomy_5: 1_width
+  taxonomy_6: 13_height
+  taxonomy_7: 12_assembly_depth
+  taxonomy_8: pair
+  taxonomy_9: 9_depth
+  variant: magnet_corner
+  width: 1
+oobb_type: plate
+piece: pair
+pitch_mm: 15
+plan_radius_mm: 5
+printed_pieces: *id002
+radius_name: m6
+reference: One-wide strip with a single row of working nuts and removable face.
+run_scad: true
+run_solidcraft: false
+stack_copies: 5
+stack_slots: *id003
+taxonomy_1: oobb
+taxonomy_10: ''
+taxonomy_11: ''
+taxonomy_12: ''
+taxonomy_13: ''
+taxonomy_14: ''
+taxonomy_15: ''
+taxonomy_2: part
+taxonomy_3: plate
+taxonomy_4: captive_nut_m6_magnet_corner
+taxonomy_5: 1_width
+taxonomy_6: 13_height
+taxonomy_7: 12_assembly_depth
+taxonomy_8: pair
+taxonomy_9: 9_depth
+variant: magnet_corner
+width: 1

@@ -1,0 +1,11 @@
+parent: oobb_part_plate_captive_nut_m3_basic_1_width_12_height_9_assembly_depth_pair_6_depth
+index: 2
+role: face
+name: Printed face
+folder: part_2
+plate: 1
+links:
+  a: https://oom.lt/a/23ocxp_2
+  bip: https://oom.lt/bip/curious_above_draw_tissue_2
+  md5: https://oom.lt/md5/35e011_2
+  oomp: https://oom.lt/oomp/oobb_part_plate_captive_nut_m3_basic_1_width_12_height_9_assembly_depth_pair_6_depth_2

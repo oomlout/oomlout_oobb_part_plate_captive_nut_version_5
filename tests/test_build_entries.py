@@ -32,6 +32,8 @@ def run_entry(filename, **kwargs):
     modules["render_plates"] = record("render_plates")
     modules["working_assembly"] = record("working_assembly")
     modules["working_3mf"] = record("working_3mf")
+    modules["working_layered"] = record("working_layered")
+    modules["working_showcase"] = record("working_showcase")
     modules["working_navigation"] = SimpleNamespace(generate_navigation=lambda: None)
     modules["working"] = load("working.py")
     with patch.dict(sys.modules, modules):
@@ -42,17 +44,18 @@ def run_entry(filename, **kwargs):
 class BuildEntryTests(unittest.TestCase):
     def test_make_all_runs_openscad_after_population(self):
         calls = run_entry("action_make_all.py")
-        self.assertEqual([name for name, _ in calls], [*BACKENDS[:3], "export_pieces", "working_printed_pieces", "render_plates", "working_assembly", "working_scene", "working_3mf", "readmes"])
+        self.assertEqual([name for name, _ in calls], [*BACKENDS[:3], "export_pieces", "working_printed_pieces", "render_plates", "working_assembly", "working_3mf", "working_layered", "working_scene", "readmes", "working_showcase"])
         self.assertTrue(calls[1][1]["wait_for_completion"])
         part = ""
-        for _, options in calls[:-5]:
+        for _, options in calls[:5]:
             self.assertEqual(options["filter"], part)
         self.assertTrue(calls[2][1]["generate_stl"])
         self.assertEqual(calls[2][1]["save_type"], "none")
         self.assertTrue(calls[2][1]["generate_png"])
-        self.assertEqual(calls[-5], ("render_plates", {"part_filter": part}))
-        self.assertEqual(calls[-4], ("working_assembly", {"filter": part}))
-        self.assertEqual(calls[-2], ("working_3mf", {"filter": part, "slice_profiles": False}))
+        self.assertEqual(calls[-7], ("render_plates", {"part_filter": part}))
+        self.assertEqual(calls[-6], ("working_assembly", {"filter": part}))
+        self.assertEqual(dict(calls)["working_3mf"], {"filter": part, "slice_profiles": False})
+        self.assertEqual(dict(calls)["working_scene"], {"filter": part})
 
     def test_make_all_cannot_enable_legacy_stl_through_stale_options(self):
         calls = run_entry("action_make_all.py", generate_stl=True, save_type="all", typ="all")
@@ -63,11 +66,16 @@ class BuildEntryTests(unittest.TestCase):
     def test_make_all_still_accepts_a_single_part_filter(self):
         part = "oobb_part_plate_captive_nut_m6_basic_3_width_3_height_12_assembly_depth_base_9_depth"
         calls = run_entry("action_make_all.py", filter=part)
-        for _, options in calls[:-5]:
+        for _, options in calls[:5]:
             self.assertEqual(options["filter"], part)
-        self.assertEqual(calls[-5], ("render_plates", {"part_filter": part}))
-        self.assertEqual(calls[-4], ("working_assembly", {"filter": part}))
-        self.assertEqual(calls[-2], ("working_3mf", {"filter": part, "slice_profiles": False}))
+        self.assertEqual(calls[-7], ("render_plates", {"part_filter": part}))
+        self.assertEqual(calls[-6], ("working_assembly", {"filter": part}))
+        self.assertEqual(dict(calls)["working_3mf"], {"filter": part, "slice_profiles": False})
+        self.assertEqual(dict(calls)["working_scene"], {"filter": part})
+
+    def test_stack_selection_and_slicing(self):
+        calls = dict(run_entry("action_make_all.py", filter="_1_width_", slice_profiles=True))
+        self.assertEqual(calls["working_layered"], {"filter":"_1_width_", "slice_profiles":True})
 
     def test_make_all_preserves_explicit_native_opt_out(self):
         calls = run_entry("action_make_all.py", run_solidcraft=False)
@@ -91,4 +99,4 @@ class BuildEntryTests(unittest.TestCase):
                 expected = list(BACKENDS[:3])
                 if filename == "action_make_scad.py":
                     expected.extend(["export_pieces", "working_printed_pieces"])
-                self.assertEqual([name for name, _ in calls], [*expected, "readmes"])
+                self.assertEqual([name for name, _ in calls], [*expected, "readmes", "working_showcase"])

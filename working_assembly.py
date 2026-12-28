@@ -1,5 +1,5 @@
 """Build illustrated, signature-padded books for the captive-nut assemblies."""
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import csv
 import hashlib
 import json
@@ -72,6 +72,8 @@ def prepare(part_filter="", views_only=False):
         nutheight=5 if d['radius_name']=='m6' else 2.4
         worknut=annulus((10 if d['radius_name']=='m6' else 5.5)/np.sqrt(3),3.2 if d['radius_name']=='m6' else 1.6,nutheight)
         joinnut=annulus(5.5/np.sqrt(3),1.6,2.4);length=12 if d['radius_name']=='m6' else 10
+        if d["width"] == 1 and d["radius_name"] == "m6":
+            joinnut.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2,[0,0,1]))
         fastener=screw(length);magnet=trimesh.creation.cylinder(radius=5,height=3,sections=32);magnet.apply_translation([0,0,1.5])
         hardware={'working_nut':worknut,'joining_nut':joinnut,'screw':fastener,'magnet':magnet}
         for key,mesh in hardware.items():
@@ -116,7 +118,8 @@ def prepare(part_filter="", views_only=False):
                  'The one-piece Bambu Studio plate pauses after the base. Set the same height manually if slicing the STL.',
                  'Physical print and hardware fit have not been verified.',NOTICE]
         if d['mounts']:
-            details.insert(2,"Leave the four plain M6 corner holes clear for mounting bolts.")
+            details.insert(2,"Leave both M6 end holes clear for mounting bolts." if d["width"] == 1
+                           else "Leave the four plain M6 corner holes clear for mounting bolts.")
         if d['magnets']:details.insert(2,f"Fit {len(d['magnets'])} nominal 10 × 3 mm magnets; verify their polarity.")
         book=dict(cover_title='Captive-nut plate',cover_subtitle=f"{d['radius_name'].upper()} / {d['width']} × {d['height']} / {part['variant'].replace('variety_b','variety B').replace('_',' ')}",
                   logo_svg='source_file/oomlout_logo_unshaded_original.svg',logo_symbol_subpaths=3,project_url=URL,
@@ -154,6 +157,7 @@ def refresh_viewers(part_filter=""):
 
 
 def main(**kwargs):
+    kwargs.setdefault("book_workers", 4)
     kwargs.setdefault("viewers_only", False)
     if kwargs["viewers_only"]:
         return refresh_viewers(kwargs.get("filter", ""))
@@ -207,22 +211,37 @@ def main(**kwargs):
     hashfile.write_text(json.dumps(hashes,indent=2),encoding='utf-8')
     if views_only:
         return
-    for output,data in books:
-        with (output/'parts.csv').open('w',newline='',encoding='utf-8') as stream:
-            writer=csv.writer(stream, lineterminator='\n');writer.writerow(['part','quantity','identity','short_url','source'])
-            for item in data['parts'].values():writer.writerow([item['name'],item['quantity'],item['id'],item.get('short_url',''),item.get('identity_source','')])
-        assembly_booklet.publish(output=output,data=data)
-        assembly_booklet.review_outputs(output=output,data=data)
-        assembly_viewer.publish(output=output,data=data)
-        thumbnails=output/'thumbnails';thumbnails.mkdir(exist_ok=True)
-        for index in range(1,len(data['steps'])+1):
-            with Image.open(output/'cards'/f'step_{index:02d}.png') as source:
-                picture=source.convert('RGB');picture.thumbnail((480,480),Image.Resampling.LANCZOS)
-                picture.save(thumbnails/f'step_{index:02d}.png')
-        with Image.open(output/'render/raw/book_cover.png') as source:
-            picture=source.convert('RGBA');picture.thumbnail((360,360),Image.Resampling.LANCZOS)
-            sheet=Image.new('RGB',picture.size,'white');sheet.paste(picture,mask=picture.getchannel('A'))
-            sheet.save(output/'thumbnail.png')
+    publish_books(books, workers=kwargs["book_workers"])
+
+
+def publish_book(job):
+    output, data = job
+    with (output/'parts.csv').open('w',newline='',encoding='utf-8') as stream:
+        writer=csv.writer(stream, lineterminator='\n');writer.writerow(['part','quantity','identity','short_url','source'])
+        for item in data['parts'].values():writer.writerow([item['name'],item['quantity'],item['id'],item.get('short_url',''),item.get('identity_source','')])
+    assembly_booklet.publish(output=output,data=data)
+    assembly_booklet.review_outputs(output=output,data=data)
+    assembly_viewer.publish(output=output,data=data)
+    thumbnails=output/'thumbnails';thumbnails.mkdir(exist_ok=True)
+    for index in range(1,len(data['steps'])+1):
+        with Image.open(output/'cards'/f'step_{index:02d}.png') as source:
+            picture=source.convert('RGB');picture.thumbnail((480,480),Image.Resampling.LANCZOS)
+            picture.save(thumbnails/f'step_{index:02d}.png')
+    with Image.open(output/'render/raw/book_cover.png') as source:
+        picture=source.convert('RGBA');picture.thumbnail((360,360),Image.Resampling.LANCZOS)
+        sheet=Image.new('RGB',picture.size,'white');sheet.paste(picture,mask=picture.getchannel('A'))
+        sheet.save(output/'thumbnail.png')
+
+
+def publish_books(books, **kwargs):
+    # PDF composition and page rendering use process-global library state.
+    workers = min(kwargs.get("workers", 4),len(books))
+    if workers > 1:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            list(pool.map(publish_book,books))
+    else:
+        for book in books:
+            publish_book(book)
     print(f'Published {len(books)} assembly books',flush=True)
 
 if __name__=='__main__':

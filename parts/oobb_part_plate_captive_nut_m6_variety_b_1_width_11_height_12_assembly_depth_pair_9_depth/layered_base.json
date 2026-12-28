@@ -1,0 +1,46 @@
+{
+  "file": "3dpr_layered_base.3mf",
+  "sha256": "9a3d57e8fbf69973ac6cefcc846370593782facc71477df6e3ea70a350a69d4c",
+  "source": "3dpr_base_bridge.stl",
+  "source_sha256": "f217db55e7afe762ac0160eb864ad9b9777cb1316d53692af1ec18a458af3140",
+  "copies": 5,
+  "slots": [
+    2,
+    4,
+    2,
+    4,
+    2
+  ],
+  "copy_mm": 9,
+  "height_mm": 45,
+  "angle_deg": 0,
+  "changes_after_mm": [
+    9,
+    18,
+    27,
+    36
+  ],
+  "slice_validation": {
+    "tool_changes_z_and_slot": [
+      [
+        9.2,
+        4
+      ],
+      [
+        18.2,
+        2
+      ],
+      [
+        27.2,
+        4
+      ],
+      [
+        36.2,
+        2
+      ]
+    ],
+    "layers": 225,
+    "support_free": true,
+    "warnings": ""
+  }
+}

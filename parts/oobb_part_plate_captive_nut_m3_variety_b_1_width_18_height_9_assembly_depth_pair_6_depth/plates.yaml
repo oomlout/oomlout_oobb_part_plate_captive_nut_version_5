@@ -1,0 +1,101 @@
+project: oobb_part_plate_captive_nut_m3_variety_b_1_width_18_height_9_assembly_depth_pair_6_depth
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 3
+files:
+- file: working.3mf
+  sha256: bba51aeb4c0548ef0c77e34a0432e3839a273798143ab7449a74481d17e8502c
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_1_width_18_height_9_assembly_depth_pair_6_depth
+    name: M3 1 × 18 · variety b · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_1_width_18_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - b82de2e1e7bbc0fd03161dce02d18be80fa8e502bfd1235f1f13850ee45a66e8
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      both M6 end holes clear.
+  - plate: 2
+    catalogue_plate: 2
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_1_width_18_height_9_assembly_depth_pair_6_depth
+    name: M3 1 × 18 · variety b · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_1_width_18_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - b82de2e1e7bbc0fd03161dce02d18be80fa8e502bfd1235f1f13850ee45a66e8
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware. Keep
+      both M6 end holes clear.
+  - plate: 3
+    catalogue_plate: 3
+    part_id: oobb_part_plate_captive_nut_m3_variety_b_1_width_18_height_9_assembly_depth_pair_6_depth
+    name: M3 1 × 18 · variety b · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_variety_b_1_width_18_height_9_assembly_depth_pair_6_depth/3dpr_pause.stl
+    source_sha256:
+    - 9042ca51d89ea552609a077051ba7cca282d53c1d447fd9b7fa43ee06a45baaa
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 6 mm. Insert the nuts before resuming.
+    pause_after_mm: 6
+print_setup:
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 1
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#000000'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 2
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: true
+    support_type: tree(auto)
+format: oobb-print-projects-v1
+scope: part
+template: source_file/print_profiles/default.3mf
+template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
+slice_validation:
+- file: working.3mf
+  sha256: bba51aeb4c0548ef0c77e34a0432e3839a273798143ab7449a74481d17e8502c
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 1695578
+    warnings: ''
+    pause_after_mm: []
+  - plate: 2
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 812153
+    warnings: ''
+    pause_after_mm: []
+  - plate: 3
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 2618267
+    warnings: ''
+    pause_after_mm:
+    - 6.0

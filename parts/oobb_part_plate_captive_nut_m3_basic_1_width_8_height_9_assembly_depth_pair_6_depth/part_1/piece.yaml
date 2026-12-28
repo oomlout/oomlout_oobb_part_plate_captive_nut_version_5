@@ -1,0 +1,11 @@
+parent: oobb_part_plate_captive_nut_m3_basic_1_width_8_height_9_assembly_depth_pair_6_depth
+index: 1
+role: base
+name: Printed base
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/76ssri_1
+  bip: https://oom.lt/bip/return_venture_wrong_useless_1
+  md5: https://oom.lt/md5/b83e4b_1
+  oomp: https://oom.lt/oomp/oobb_part_plate_captive_nut_m3_basic_1_width_8_height_9_assembly_depth_pair_6_depth_1

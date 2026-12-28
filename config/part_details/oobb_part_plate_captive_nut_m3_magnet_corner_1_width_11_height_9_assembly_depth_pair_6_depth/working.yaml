@@ -1,0 +1,48 @@
+width: 1
+height: 11
+radius_name: m3
+variant: magnet_corner
+piece: pair
+assembly_depth: 9
+depth: 6
+item_specific: captive_nut_m3_magnet_corner
+taxonomy_1: oobb
+taxonomy_2: part
+taxonomy_3: plate
+taxonomy_4: captive_nut_m3_magnet_corner
+taxonomy_5: 1_width
+taxonomy_6: 11_height
+taxonomy_7: 9_assembly_depth
+taxonomy_8: pair
+taxonomy_9: 6_depth
+oobb_type: plate
+run_scad: true
+run_solidcraft: false
+pitch_mm: 7.5
+face_depth_mm: 3
+plan_radius_mm: 5
+face_top_radius_mm: 1.5
+material: PLA
+printed_pieces:
+- index: 1
+  role: base
+  name: Printed base
+  plate: 1
+- index: 2
+  role: face
+  name: Printed face
+  plate: 1
+helpers:
+  blender: blender/printed
+  material: material/printed_pla
+fit: OOBB 3dpr allowances. Physical fit untested.
+reference: One-wide strip with a single row of working nuts and removable face.
+catalogue_order: 159
+magnet_floor_mm: 1
+magnet_diameter_mm: 10
+magnet_height_mm: 3
+stack_copies: 5
+stack_slots:
+- 2
+- 4
+bridge_layer_mm: 0.2

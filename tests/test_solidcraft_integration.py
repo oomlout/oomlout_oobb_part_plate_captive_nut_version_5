@@ -30,10 +30,11 @@ class IntegrationTests(unittest.TestCase):
         names = ("working_oomp_populate", "working_oomp", "working_scad", "working_svg", "working_action", "working_solidcraft")
         modules = {name: module(name) for name in names}
         modules["action_generate_readmes"] = SimpleNamespace(generate=lambda: events.append(("navigation", {})))
+        modules["working_showcase"] = module("showcase")
         with patch.dict(sys.modules, modules):
             working.run(run_oomp_populate=True, run_oomp=True, run_scad=True, run_svg=True, run_action=True, run_solidcraft=True, solidcraft_context={"part_filter": "sample"})
-        self.assertEqual([name for name, _ in events], [*names[:-1], "navigation"])
-        for name, options in events[:-1]:
+        self.assertEqual([name for name, _ in events], [*names[:-1], "navigation", "showcase"])
+        for name, options in events[:-2]:
             self.assertNotIn("solidcraft_context", options)
             self.assertTrue(options["wait_for_completion"])
     def test_stale_native_flag_does_not_launch_native(self):

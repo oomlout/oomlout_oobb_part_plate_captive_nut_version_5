@@ -15,8 +15,8 @@ from working_scad import draw_plate
 class CaptivePlateTests(unittest.TestCase):
     def test_catalogue_and_matching_pieces(self):
         parts = catalogue()
-        self.assertEqual(len(ASSEMBLIES), 66)
-        self.assertEqual(len(parts), 66)
+        self.assertEqual(len(ASSEMBLIES), 192)
+        self.assertEqual(len(parts), 192)
         for assembly in ASSEMBLIES:
             d = layout(**assembly)
             self.assertEqual(d['width_mm'], assembly['width']*15-1)
@@ -37,7 +37,7 @@ class CaptivePlateTests(unittest.TestCase):
             self.assertEqual(new["printed_pieces"],source["printed_pieces"])
 
     def test_variety_b_replaces_only_four_corners(self):
-        entries = [a for a in ASSEMBLIES if a["variant"]=="variety_b"]
+        entries = [a for a in ASSEMBLIES if a["variant"]=="variety_b" and a["width"]>1]
         self.assertEqual(len(entries),22)
         for spec in entries:
             sx,sy = (spec["width"]-1)*7.5,(spec["height"]-1)*7.5
@@ -54,6 +54,18 @@ class CaptivePlateTests(unittest.TestCase):
             d = layout(**assembly)
             positions = d['fasteners']
             self.assertEqual(set(positions), {(-x, -y) for x, y in positions})
+            if d["width"] == 1:
+                ys = sorted(y for x,y in positions)
+                gaps = [b-a for a,b in zip(ys,ys[1:])]
+                self.assertGreaterEqual(len(ys),2)
+                self.assertLessEqual(max(gaps),75)
+                self.assertLessEqual(max(gaps)-min(gaps),d["pitch"])
+                # Upper nuts and lower retainers occupy different Z ranges.
+                # Check the shank against the flats and the face countersink.
+                flat = 5.122 if d["radius_name"]=="m6" else 3.0
+                self.assertTrue(all(abs(n[1]-f[1]) >= flat+1.8+0.5 for n in d["nuts"] for f in positions))
+                self.assertTrue(all(abs(x)+3.6 < 7 for x,y in positions))
+                continue
             for coordinate in (0,1):
                 edge = max(p[1-coordinate] for p in positions)
                 values = sorted(p[coordinate] for p in positions if p[1-coordinate]==edge)
@@ -76,7 +88,10 @@ class CaptivePlateTests(unittest.TestCase):
                 for p in d['nuts']:
                     self.assertGreaterEqual(dist(m,p),6+NUT_ENVELOPE[d['radius_name']])
                 for p in d['fasteners']:
-                    self.assertGreaterEqual(dist(m,p),6+NUT_ENVELOPE['m3'])
+                    if d["width"]==1:
+                        self.assertGreaterEqual(dist(m,p),5+3.462+0.7)
+                    else:
+                        self.assertGreaterEqual(dist(m,p),6+NUT_ENVELOPE['m3'])
                 self.assertIn((-m[0],-m[1]),d['magnets'])
             for a,b in combinations(d['magnets'],2):
                 self.assertGreaterEqual(dist(a,b),11)

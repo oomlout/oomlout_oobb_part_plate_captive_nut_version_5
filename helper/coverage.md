@@ -4,5 +4,5 @@ Counts refer to selection rules. A match does not guarantee a generated output. 
 
 | Category | Matched | Unmatched |
 | --- | ---: | ---: |
-| [blender](blender/README.md) | 66 | 0 |
-| [material](material/README.md) | 66 | 0 |
+| [blender](blender/README.md) | 192 | 0 |
+| [material](material/README.md) | 192 | 0 |

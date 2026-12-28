@@ -19,6 +19,8 @@ def axis(span, pitch):
 
 def fastening_axis(span, pitch):
     """Symmetric, near-equal grid intervals, never more than 75 mm apart."""
+    if span == 0:
+        return [0]
     steps = round(span / pitch)
     divisions = ceil(span / 75)
     if steps % 2 and divisions % 2 == 0:
@@ -31,8 +33,8 @@ def fastening_axis(span, pitch):
 
 
 def layout(width=3, height=3, radius_name="m6", variant="basic", joining=True, **_):
-    if any(type(n) is not int or n < 3 for n in (width, height)):
-        raise ValueError("Plate width and height must be integer OOBB sizes of at least 3")
+    if type(width) is not int or type(height) is not int or (width != 1 and width < 3) or height < 3:
+        raise ValueError("Use width 1 or at least 3 and length at least 3 in integer OOBB units")
     if radius_name not in ("m3", "m6") or variant not in ("basic", "magnet_corner", "variety_b"):
         raise ValueError("Expected m3/m6 and basic/magnet_corner/variety_b")
     depth = 12 if radius_name == "m6" else 9
@@ -58,9 +60,23 @@ def layout(width=3, height=3, radius_name="m6", variant="basic", joining=True, *
         mounts = list(product((-sx/2, sx/2), (-sy/2, sy/2)))
         if radius_name == "m3":
             fx, fy = sx-15, sy-15
-    fasteners = list(product(fastening_axis(fx, pitch), fastening_axis(fy, pitch)))
     magnets = []
-    if variant == "magnet_corner":
+    if width == 1:
+        # A single row has two ends. Keep the M6 nuts by fastening between
+        # them. On the M3 grid these same positions replace working nuts.
+        if mounts:
+            mounts = [(0, -sy/2), (0, sy/2)]
+        fy = sy if radius_name == "m3" and variant == "basic" else sy-15
+        fasteners = [(0, y) for y in fastening_axis(fy, pitch)]
+        if variant == "magnet_corner":
+            # Stagger the terminal screws away from the 10 mm pockets.
+            # The disc still has 1 mm of material at the side and end.
+            for sign, index in ((-1, 0), (1, -1)):
+                magnets.append((-sign, sign*(sy/2+1)))
+                fasteners[index] = (sign*2.5, sign*fy/2)
+    else:
+        fasteners = list(product(fastening_axis(fx, pitch), fastening_axis(fy, pitch)))
+    if variant == "magnet_corner" and width != 1:
         # 22 mm corner zones. Maximal symmetric subset of a two-row packing.
         # Clamp the inner row to keep 1 mm webs across the centre of a 3x3.
         ex, ey = (width * 15 - 1) / 2, (height * 15 - 1) / 2

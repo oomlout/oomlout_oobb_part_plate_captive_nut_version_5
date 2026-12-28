@@ -33,7 +33,7 @@ def main():
     pages = [ROOT / "README.md", ROOT / "PAUSE_PRINT.md", ROOT / "BUILD_ASSEMBLY.md",
              *ROOT.glob("output/main/README.md"), *ROOT.glob("parts/*/README.md"),
              *ROOT.glob("navigation_oobb/**/README.md")]
-    pages.extend([ROOT/"README_AI.md", ROOT/"config/part_details/README.md",
+    pages.extend([ROOT/"README_AI.md", ROOT/"STRIPS.md", ROOT/"config/part_details/README.md",
                   *ROOT.glob("parts/*/README_AI.md"), *ROOT.glob("parts/*/part_*/README.md")])
     links = 0
     for page in pages:

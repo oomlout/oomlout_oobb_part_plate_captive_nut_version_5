@@ -1,0 +1,9 @@
+{
+  "backend": "openscad",
+  "scad": "3dpr.scad",
+  "stl": "3dpr.stl",
+  "scad_sha256": "f900aec4d68eb4dfe4f37a5024e6c1e6a2d6997803d895e07104a072bd95f902",
+  "stl_sha256": "e809669140eece5ef4dc84d733e8cc0a5788ab33598c181a8be532b3b8cebf41",
+  "export_format": "binary STL",
+  "geometry_engine": "Manifold"
+}

@@ -71,12 +71,16 @@ def run(**kwargs):
         selected = kwargs.get("filter", "")
         render_plates.main(part_filter=selected)
         working_assembly.main(filter=selected)
-        working_scene.main(filter=selected)
         working_3mf.main(filter=selected, slice_profiles=kwargs.get("slice_profiles", False))
+        import working_layered
+        working_layered.main(filter=selected, slice_profiles=kwargs.get("slice_profiles", False))
+        working_scene.main(filter=selected)
 
     if kwargs.get("run_scad", False) and kwargs.get("navigation", True):
         from action_generate_readmes import generate
         generate()
+        import working_showcase
+        working_showcase.main()
 
 
 if __name__ == "__main__":

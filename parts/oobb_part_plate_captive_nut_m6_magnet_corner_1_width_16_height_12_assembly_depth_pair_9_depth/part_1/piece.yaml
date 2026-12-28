@@ -1,0 +1,11 @@
+parent: oobb_part_plate_captive_nut_m6_magnet_corner_1_width_16_height_12_assembly_depth_pair_9_depth
+index: 1
+role: base
+name: Printed base
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/4w4u8n_1
+  bip: https://oom.lt/bip/latin_catch_charge_castle_1
+  md5: https://oom.lt/md5/7d6480_1
+  oomp: https://oom.lt/oomp/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_16_height_12_assembly_depth_pair_9_depth_1

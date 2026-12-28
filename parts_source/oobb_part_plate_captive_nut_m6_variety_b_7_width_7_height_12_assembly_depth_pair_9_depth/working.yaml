@@ -9,7 +9,6 @@ helpers: &id001
   blender: blender/printed
   material: material/printed_pla
 item_specific: captive_nut_m6_variety_b
-main_scene: true
 material: PLA
 mount_size: m6
 oobb_details:
@@ -22,7 +21,6 @@ oobb_details:
   height: 7
   helpers: *id001
   item_specific: captive_nut_m6_variety_b
-  main_scene: true
   material: PLA
   mount_size: m6
   oobb_name: captive_nut_m6_variety_b

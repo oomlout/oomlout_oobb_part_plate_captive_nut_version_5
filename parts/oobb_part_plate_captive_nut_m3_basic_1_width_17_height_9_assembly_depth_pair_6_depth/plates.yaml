@@ -1,0 +1,99 @@
+project: oobb_part_plate_captive_nut_m3_basic_1_width_17_height_9_assembly_depth_pair_6_depth
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 3
+files:
+- file: working.3mf
+  sha256: ca4881d6c791f04ccb2c73d2097e61e4656be974fbcbbd361af35fc321f9a75b
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_plate_captive_nut_m3_basic_1_width_17_height_9_assembly_depth_pair_6_depth
+    name: M3 1 × 17 · basic · Base
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_basic_1_width_17_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - a54a0d2ac2b6cf3f96e4f7d15ce094ca455104ae468de0231f8694830da80f50
+    objects:
+    - name: Base
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware.
+  - plate: 2
+    catalogue_plate: 2
+    part_id: oobb_part_plate_captive_nut_m3_basic_1_width_17_height_9_assembly_depth_pair_6_depth
+    name: M3 1 × 17 · basic · Face
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_basic_1_width_17_height_9_assembly_depth_pair_6_depth/3dpr.stl
+    source_sha256:
+    - a54a0d2ac2b6cf3f96e4f7d15ce094ca455104ae468de0231f8694830da80f50
+    objects:
+    - name: Face
+      filament: 1
+    printed_pieces: 1
+    notes: Insert the working nuts; fit the face and secure with M3 hardware.
+  - plate: 3
+    catalogue_plate: 3
+    part_id: oobb_part_plate_captive_nut_m3_basic_1_width_17_height_9_assembly_depth_pair_6_depth
+    name: M3 1 × 17 · basic · Pause print
+    source_stls:
+    - parts/oobb_part_plate_captive_nut_m3_basic_1_width_17_height_9_assembly_depth_pair_6_depth/3dpr_pause.stl
+    source_sha256:
+    - 409d8f791900a5b341ae5f240d0dd6011cd01f95c2648003a1f5d6ace9304ee8
+    objects:
+    - name: Pause-print plate
+      filament: 1
+    printed_pieces: 1
+    notes: Bambu Studio pauses after 6 mm. Insert the nuts before resuming.
+    pause_after_mm: 6
+print_setup:
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 1
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#000000'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 2
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: true
+    support_type: tree(auto)
+format: oobb-print-projects-v1
+scope: part
+template: source_file/print_profiles/default.3mf
+template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
+slice_validation:
+- file: working.3mf
+  sha256: ca4881d6c791f04ccb2c73d2097e61e4656be974fbcbbd361af35fc321f9a75b
+  slicer: Bambu Studio 02.09.02.65
+  plates:
+  - plate: 1
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 1586287
+    warnings: ''
+    pause_after_mm: []
+  - plate: 2
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 755220
+    warnings: ''
+    pause_after_mm: []
+  - plate: 3
+    objects: 1
+    filament_changes: 0
+    filament_slots:
+    - 1
+    gcode_bytes: 2449025
+    warnings: ''
+    pause_after_mm:
+    - 6.0

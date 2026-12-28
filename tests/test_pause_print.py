@@ -32,7 +32,10 @@ class PausePrintTests(unittest.TestCase):
             self.assertEqual(bodies[1]['radius_bottom'],0)
             if part['radius_name']=='m3':
                 normal=layout(**part['oobb_details'])
-                self.assertEqual(set(d['nuts'])-set(normal['nuts']),set(normal['fasteners']))
+                # The two screws beside strip magnets sit off the working grid.
+                restored = set(normal["fasteners"]) & set(normal["grid"])
+                self.assertEqual(set(d['nuts'])-set(normal['nuts']),restored)
+                self.assertEqual(set(d["nuts"]),set(d["grid"])-set(d["omitted"])-set(d["mounts"]))
 
     def test_existing_files_untouched_and_unchanged_source_reused(self):
         with tempfile.TemporaryDirectory() as directory:

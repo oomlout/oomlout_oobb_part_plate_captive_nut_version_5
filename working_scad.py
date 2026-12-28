@@ -146,8 +146,11 @@ def draw_plate(thing, api, **kwargs):
                 add("oobb_nut", point, depth, type="negative", radius_name=data["radius_name"],
                     depth=nut_depth, zz="top", overhang=True, mode=mode)
             for point in data["fasteners"]:
+                # Turn the long bridge cut across the strip. This leaves a
+                # web between the upper M6 pocket and the lower M3 seat.
+                orientation = {"rot":[0,0,90]} if data["width"] == 1 and data["radius_name"] == "m6" else {}
                 add("oobb_nut", point, type="negative", radius_name="m3",
-                    depth=api.gv("nut_depth_m3", mode), zz="bottom", overhang=True, mode=mode)
+                    depth=api.gv("nut_depth_m3", mode), zz="bottom", overhang=True, mode=mode, **orientation)
         for point in data["magnets"]:
             add("oobb_hole", point, data["magnet_floor"], type="negative", radius=5,
                 depth=data["magnet_pocket_depth"]+0.01)

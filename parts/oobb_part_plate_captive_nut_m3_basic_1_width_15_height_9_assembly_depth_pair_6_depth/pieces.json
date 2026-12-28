@@ -1,0 +1,30 @@
+[
+  {
+    "parent": "oobb_part_plate_captive_nut_m3_basic_1_width_15_height_9_assembly_depth_pair_6_depth",
+    "index": 1,
+    "role": "base",
+    "name": "Printed base",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/6i5p8w_1",
+      "bip": "https://oom.lt/bip/pluck_online_couch_black_1",
+      "md5": "https://oom.lt/md5/a6b35c_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_plate_captive_nut_m3_basic_1_width_15_height_9_assembly_depth_pair_6_depth_1"
+    }
+  },
+  {
+    "parent": "oobb_part_plate_captive_nut_m3_basic_1_width_15_height_9_assembly_depth_pair_6_depth",
+    "index": 2,
+    "role": "face",
+    "name": "Printed face",
+    "folder": "part_2",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/6i5p8w_2",
+      "bip": "https://oom.lt/bip/pluck_online_couch_black_2",
+      "md5": "https://oom.lt/md5/a6b35c_2",
+      "oomp": "https://oom.lt/oomp/oobb_part_plate_captive_nut_m3_basic_1_width_15_height_9_assembly_depth_pair_6_depth_2"
+    }
+  }
+]

@@ -1,0 +1,11 @@
+parent: oobb_part_plate_captive_nut_m3_magnet_corner_1_width_5_height_9_assembly_depth_pair_6_depth
+index: 1
+role: base
+name: Printed base
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/ea7zkf_1
+  bip: https://oom.lt/bip/any_fly_scout_supreme_1
+  md5: https://oom.lt/md5/0a2b3f_1
+  oomp: https://oom.lt/oomp/oobb_part_plate_captive_nut_m3_magnet_corner_1_width_5_height_9_assembly_depth_pair_6_depth_1

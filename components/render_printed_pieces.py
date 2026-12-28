@@ -68,6 +68,7 @@ def setup_scene(job):
             device.use = device.type == "OPTIX"
         if any(d.use for d in prefs.devices):
             scene.cycles.device = "GPU"
+            scene.cycles.denoising_use_gpu = True
     except (ValueError, RuntimeError):
         pass
     scene.render.resolution_x = job["width"]
