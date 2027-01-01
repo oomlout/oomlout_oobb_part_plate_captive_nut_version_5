@@ -34,6 +34,9 @@ def strip_index(root, strips):
              "| Stack | Change material after (mm) | Height (mm) |", "| --- | --- | --- |",
              "| M3 nut bases | 6, 12, 18, 24 | 30 |", "| M6 nut bases | 9, 18, 27, 36 | 45 |",
              "| Top faces | 3, 6, 9, 12 | 15 |", "",
+             "Stacked faces have square top edges so each face supports the next around the perimeter. "
+             "They keep the rounded plan corners and M3 countersinks. Two 0.2 mm steps under each screw hole "
+             "help bridge the countersink below. Regular prints keep the 1.5 mm top round and plain underside.", "",
              "The stacked base has two 0.2 mm bridge steps under each working hole. These give the first strands straight edges "
              "to span the hex pocket below. The bolt hole stays open. Check separation and bridging on a short strip before a long run.", "",
              "Lengths 17–23 use the P1S diagonal at 45°. The 344 mm strip projects to about 249 mm on each axis. "

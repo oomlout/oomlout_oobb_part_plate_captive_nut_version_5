@@ -6,6 +6,7 @@ import json
 import sys
 
 import numpy as np
+from scipy.spatial import ConvexHull
 import trimesh
 import yaml
 
@@ -15,6 +16,39 @@ from working_layered import digest
 from working_3mf import orient, print_angle, printer_limits
 from plate_layout import layout
 from project_summary import production_layout, core
+
+
+def check_face(folder, mesh, d, layer):
+    """Check the support perimeter independently of the holes and countersinks."""
+    depth = d["face_depth"]
+    regular = trimesh.load_mesh(folder/"3dpr_face.stl")
+
+    def perimeter(solid, z):
+        xy = solid.vertices[np.isclose(solid.vertices[:,2], z),:2]
+        return set(map(tuple, xy[ConvexHull(xy).vertices].round(4)))
+
+    footprint = perimeter(regular, 0)
+    assert perimeter(mesh, 0) == perimeter(mesh, depth) == footprint, folder
+    # Both versions have the same plan corners. Only the regular one rolls in.
+    inset = d["face_top_radius"]
+    assert np.allclose(np.ptp(list(perimeter(regular, depth)), axis=0),
+                       regular.extents[:2] - 2*inset), folder
+    probes = []
+    expected = []
+    for x,y in d["holes"] + d["mounts"]:
+        probes.extend([[x,y,.1], [x,y,depth-.1]])
+        expected.extend([False, False])
+    for x,y in d["fasteners"]:
+        # Check both ends of the first chord, both sides of the square,
+        # then the round shank and flush head seat. Include offset screws.
+        for sign in (-1,1):
+            for z,slot,square in ((.5*layer,False,False),(1.5*layer,True,False),(2.5*layer,True,True)):
+                probes.extend([[x,y,z], [x+sign*3.45,y,z], [x+sign*3.8,y,z],
+                               [x,y+sign*2.1,z], [x+sign*1.5,y+1.5,z]])
+                expected.extend([False,slot,True,True,square])
+            probes.extend([[x+sign*2.5,y,1], [x+sign*3.3,y,depth-.1]])
+            expected.extend([True,False])
+    assert mesh.contains(np.asarray(probes)).tolist() == expected, folder
 
 
 def check_piece(folder, d, role, options, require_slice):
@@ -37,7 +71,11 @@ def check_piece(folder, d, role, options, require_slice):
     mesh = trimesh.load_mesh(source)
     assert mesh.is_volume and mesh.body_count==1
     assert np.allclose(mesh.extents,[d["width_mm"],d["height_mm"],depth],atol=.001)
-    if role=="base":
+    if role=="face":
+        assert source.name == "3dpr_face_stack.stl", folder
+        assert record["countersink_bridge_steps_mm"] == [layer, 2*layer], folder
+        check_face(folder, mesh, d, layer)
+    else:
         assert digest(folder/"3dpr_base.scad") in (folder/"3dpr_base_bridge.scad").read_text()
         # The outer ends of the first cut must close on layer two. The square
         # corners close on layer three while the centre always stays open.

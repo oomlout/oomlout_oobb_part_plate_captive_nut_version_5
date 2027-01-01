@@ -93,6 +93,9 @@ ai:
     - label: Bridge recess SCAD
       path: 3dpr_base_bridge.scad
       optional: true
+    - label: Square-edge stack face SCAD
+      path: 3dpr_face_stack.scad
+      optional: true
     - label: Base stack record
       path: layered_base.json
       optional: true

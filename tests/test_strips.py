@@ -1,5 +1,6 @@
 """One-wide catalogue, P1S orientation and stack recipe regression tests."""
 import math
+from types import SimpleNamespace
 import unittest
 
 import trimesh
@@ -8,10 +9,41 @@ from plate_layout import layout
 from working_3mf import orient, print_angle, printer_limits
 from working_oomp_populate import catalogue,plate
 from working_layered import bridge_source
+from working_scad import draw_plate
 from project_summary import production_layout
 
 
 class StripTests(unittest.TestCase):
+    def test_stack_face_bridges_only_retaining_countersinks(self):
+        dims = {"hole_radius_m3":1.8, "screw_countersunk_radius_m3":3.6,
+                "screw_countersunk_height_m3":1.9}
+        api = SimpleNamespace(append_full=lambda items, **kw: items["cuts"].append(kw),
+                              gv=lambda name, mode: dims[name])
+        for nut in ("m3", "m6"):
+            for variant in ("basic", "magnet_corner", "variety_b"):
+                options = dict(width=1, height=9, radius_name=nut, variant=variant, piece="face")
+                regular = draw_plate({"cuts":[]}, api, **options)["cuts"]
+                stacked = draw_plate({"cuts":[]}, api, stack_face=True, **options)["cuts"]
+                self.assertEqual(regular[0]["shape"], "oobb_rounded_rectangle_rounded")
+                self.assertEqual(regular[0]["radius_top"], 1.5)
+                self.assertEqual(stacked[0]["shape"], "oobb_plate")
+                self.assertEqual(stacked[0]["r"], regular[0]["radius"])
+                self.assertEqual(stacked[0]["depth"], 3)
+                self.assertEqual(stacked[1:len(regular)], regular[1:])
+                bridges = stacked[len(regular):]
+                screws = layout(**options)["fasteners"]
+                self.assertEqual(len(bridges), 2*len(screws))
+                for (x,y), slot, square in zip(screws, bridges[::2], bridges[1::2], strict=True):
+                    for step,width,depth in ((slot,7.2,.2), (square,3.6,.4)):
+                        self.assertEqual(step["shape"], "oobb_cube_center")
+                        self.assertEqual(step["type"], "negative")
+                        self.assertEqual(step["mode"], "3dpr")
+                        self.assertEqual(step["pos"], [x,y,-.01])
+                        self.assertEqual(step["size"][:2], [width,3.6])
+                        self.assertAlmostEqual(step["size"][2]-.01, depth)
+                with self.assertRaisesRegex(ValueError,"below the countersink"):
+                    draw_plate({"cuts":[]}, api, stack_face=True, bridge_layer_mm=.6, **options)
+
     def test_optional_stacks_can_be_enabled_by_definition(self):
         self.assertNotIn("stack_copies",plate(3,3,"m6"))
         self.assertEqual(plate(3,3,"m6",stack_copies=5)["stack_slots"],[2,4])

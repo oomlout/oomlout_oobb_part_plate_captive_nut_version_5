@@ -31,6 +31,8 @@ PLA starts in slot 2. PETG follows in slot 4. Bed rotation is 0°. Each copy is 
 
 The [stack base](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_variety_b_1_width_13_height_9_assembly_depth_pair_6_depth/3dpr_base_bridge.stl) uses two shallow steps under each working hole to bridge the nut opening below. Keep the [bridge source](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_variety_b_1_width_13_height_9_assembly_depth_pair_6_depth/3dpr_base_bridge.scad) beside [the base source](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_variety_b_1_width_13_height_9_assembly_depth_pair_6_depth/3dpr_base.scad).
 
+The [stack face](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_variety_b_1_width_13_height_9_assembly_depth_pair_6_depth/3dpr_face_stack.stl) has a square top edge so the next copy has support around the perimeter. Two 0.2 mm steps under each M3 screw hole bridge the countersink on the face below. The opening changes from a slot to a square to a round through-hole. The [regular face](../../../../../../../../../../parts/oobb_part_plate_captive_nut_m3_variety_b_1_width_13_height_9_assembly_depth_pair_6_depth/3dpr_face.stl) keeps its rounded top edge.
+
 ## Details
 
 **Full OOMP ID** `oobb_part_plate_captive_nut_m3_variety_b_1_width_13_height_9_assembly_depth_pair_6_depth`

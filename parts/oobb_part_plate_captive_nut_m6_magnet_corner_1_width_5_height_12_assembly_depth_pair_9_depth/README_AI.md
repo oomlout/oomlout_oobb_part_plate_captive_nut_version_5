@@ -50,7 +50,7 @@ To rebuild from the editable definition, run `python action_make_all.py --filter
 
 **Check the result** — Compare working nuts and retaining fasteners against the hole map. Check insertion direction, the face thickness and any required print pause.
 
-[Bridge recess SCAD](3dpr_base_bridge.scad) · [Base stack record](layered_base.json) · [Face stack record](layered_face.json) · [Layout SCAD](3dpr.scad) · [Layout STL](3dpr.stl) · [Printer project](working.3mf) · [Plate assignments](plates.yaml) · [Assembly PDF](assembly/assembly_instructions.pdf) · [First of 2 indexed pieces](part_1/)
+[Bridge recess SCAD](3dpr_base_bridge.scad) · [Square-edge stack face SCAD](3dpr_face_stack.scad) · [Base stack record](layered_base.json) · [Face stack record](layered_face.json) · [Layout SCAD](3dpr.scad) · [Layout STL](3dpr.stl) · [Printer project](working.3mf) · [Plate assignments](plates.yaml) · [Assembly PDF](assembly/assembly_instructions.pdf) · [First of 2 indexed pieces](part_1/)
 <!-- workshop:end -->
 
 [Overview](./) · [Definition](../../config/part_details/oobb_part_plate_captive_nut_m6_magnet_corner_1_width_5_height_12_assembly_depth_pair_9_depth/working.yaml) · [Materialised data](working.yaml) · [Project guide](../../README_AI.md)

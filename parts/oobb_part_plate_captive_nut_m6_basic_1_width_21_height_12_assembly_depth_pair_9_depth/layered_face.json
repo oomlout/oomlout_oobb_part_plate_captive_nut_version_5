@@ -1,8 +1,8 @@
 {
   "file": "3dpr_layered_face.3mf",
-  "sha256": "ac57d5f9b0aade04d5525c5c84cdfff52549ee1448517d6e90054240f3bcc08f",
-  "source": "3dpr_face.stl",
-  "source_sha256": "861773cb3d6acf0ed3f431b6f280a4438da899ace15a980eb3ff1cd7317b8bee",
+  "sha256": "7b46750b3abe12caeef2612bc979ee4e4a7ca3e0790e12dc32131ea31f6ec4a9",
+  "source": "3dpr_face_stack.stl",
+  "source_sha256": "cb5152629ffcd6b7ac49d9e8a74a2a40db65c1e5ead837cde9a71ba5de4a31e7",
   "copies": 5,
   "slots": [
     2,
@@ -19,6 +19,10 @@
     6,
     9,
     12
+  ],
+  "countersink_bridge_steps_mm": [
+    0.2,
+    0.4
   ],
   "slice_validation": {
     "tool_changes_z_and_slot": [

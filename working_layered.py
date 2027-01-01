@@ -2,6 +2,7 @@
 
 A Bambu object owns all five volumes. They share XY and touch at the exact
 copy boundaries. The base gets its own two-layer bridge-start geometry.
+Stacked faces have vertical sides and bridge steps over the countersinks below.
 """
 import argparse
 import hashlib
@@ -165,6 +166,7 @@ def validate(kit, slots, depth, level, **kwargs):
 
 def publish(folder, details, **kwargs):
     kwargs.setdefault("slice_profiles",False)
+    kwargs.setdefault("role","both")
     count = details.get("stack_copies",0)
     if not count:
         return
@@ -178,7 +180,13 @@ def publish(folder, details, **kwargs):
     d = layout(**details)
     angle = print_angle(d)
     for role in ("base","face"):
-        source = bridged_base(folder,d,level) if role=="base" else folder/"3dpr_face.stl"
+        if kwargs["role"] not in ("both",role):
+            continue
+        if role=="base":
+            source = bridged_base(folder,d,level)
+        else:
+            from working_scad import export_piece
+            source = export_piece(folder,details,"face","3dpr_face_stack",stack_face=True)
         mesh = orient(trimesh.load_mesh(source),angle)
         depth = d[role+"_depth"]
         if not mesh.is_volume or mesh.body_count!=1 or not np.allclose(mesh.bounds[:,2],[0,depth]):
@@ -193,6 +201,8 @@ def publish(folder, details, **kwargs):
             record = dict(file=filename,sha256=digest(target),source=source.name,source_sha256=digest(source),
                           copies=count,slots=slots,copy_mm=depth,height_mm=count*depth,angle_deg=angle,
                           changes_after_mm=[i*depth for i in range(1,count)])
+            if role=="face":
+                record["countersink_bridge_steps_mm"] = [level, 2*level]
             if kwargs["slice_profiles"]:
                 record["slice_validation"] = validate(target,slots,depth,level,**kwargs)
             elif old.get("sha256")==record["sha256"] and "slice_validation" in old:
@@ -213,5 +223,6 @@ def main(**kwargs):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--filter",default="")
+    parser.add_argument("--role",choices=("base","face","both"),default="both")
     parser.add_argument("--slice",action="store_true",dest="slice_profiles")
     main(**vars(parser.parse_args()))

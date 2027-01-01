@@ -113,7 +113,8 @@ def draw_plate(thing, api, **kwargs):
     def add(shape, xy=(0, 0), z=0, **parameters):
         api.append_full(thing, shape=shape,
                         pos=[pos[0]+xy[0], pos[1]+xy[1], pos[2]+z], **parameters)
-    if piece == "face" and not kwargs.get("flat_face", False):
+    stack_face = kwargs.get("stack_face", False)
+    if piece == "face" and not (kwargs.get("flat_face", False) or stack_face):
         add("oobb_rounded_rectangle_rounded", type="positive",
             size=[data['width_mm'], data['height_mm'], depth], radius=data["plan_radius"],
             radius_top=data['face_top_radius'], radius_bottom=data['face_bottom_radius'])
@@ -137,6 +138,18 @@ def draw_plate(thing, api, **kwargs):
             for point in data["fasteners"]:
                 add("oobb_screw_countersunk", point, depth, type="negative", radius_name="m3",
                     depth=depth+0.01, zz="top", hole=True, nut_include=False, overhang=True, mode=mode)
+            if stack_face and mode == "3dpr":
+                # Bridge the previous face's countersink with straight chords,
+                # then a square, then the normal through-hole on layer three.
+                layer = kwargs.get("bridge_layer_mm", 0.2)
+                span = 2 * api.gv("screw_countersunk_radius_m3", mode)
+                bore = 2 * api.gv("hole_radius_m3", mode)
+                if not 0 < 2*layer < depth - api.gv("screw_countersunk_height_m3", mode):
+                    raise ValueError("Face bridge steps must end below the countersink")
+                for point in data["fasteners"]:
+                    for width, height in ((span, layer), (bore, 2*layer)):
+                        add("oobb_cube_center", point, -0.01, type="negative",
+                            size=[width, bore, height+0.01], mode=mode)
     if piece == "base":
         # Explicit per-mode depths avoid the legacy nut primitive reusing the
         # first mode's depth. Nut tops meet the underside of the 3 mm face.
@@ -162,13 +175,29 @@ def get_plate(thing, **kwargs):
     return draw_plate(thing, oobb, **kwargs)
 
 
-def export_pieces(**kwargs):
-    """Make independent, editable roles with the same recipe as the print layout."""
-    from pathlib import Path
+def export_piece(folder, details, role, stem, **kwargs):
+    """Use the print recipe for standalone pieces and the stack-only flat face."""
+    kwargs.setdefault("stack_face", False)
     from plate_layout import layout
     from render_plates import mesh_source
     from scad_sources import inline_rim
     import oobb
+
+    geometry = layout(**details)
+    source = folder / f"{stem}.scad"
+    # Expand every mode before selecting 3dpr so all nut bridge cutters survive.
+    request = dict(details, piece=role, depth=geometry[f"{role}_depth"], stack_face=kwargs["stack_face"])
+    thing = {"components": [], "components_objects": [], "components_string": []}
+    draw_plate(thing, oobb, **request)
+    oobb.opsc_make_object(str(source), thing["components"], mode="3dpr",
+                          save_type="none", resolution=100, overwrite=True)
+    inline_rim(source)
+    return mesh_source(details, folder, stem)
+
+
+def export_pieces(**kwargs):
+    """Make independent, editable roles with the same recipe as the print layout."""
+    from pathlib import Path
 
     selected = kwargs.get("filter", "")
     root = Path(kwargs.get("root", Path(__file__).parent))
@@ -177,20 +206,9 @@ def export_pieces(**kwargs):
             continue
         part = yaml.safe_load(path.read_bytes())
         details = part["oobb_details"]
-        geometry = layout(**details)
         for spec in details["printed_pieces"]:
             role = spec["role"]
-            stem = f"3dpr_{role}"
-            source = path.parent / f"{stem}.scad"
-            # Match the pair's complete mode expansion before selecting 3dpr.
-            # OOBB contributes bridge cutters from each nut mode to the same solid.
-            request = dict(details, piece=role, depth=geometry[f"{role}_depth"])
-            thing = {"components": [], "components_objects": [], "components_string": []}
-            draw_plate(thing, oobb, **request)
-            oobb.opsc_make_object(str(source), thing["components"], mode="3dpr",
-                                  save_type="none", resolution=100, overwrite=True)
-            inline_rim(source)
-            mesh_source(part, path.parent, stem)
+            export_piece(path.parent, details, role, f"3dpr_{role}")
         print(f"Standalone pieces for {path.parent.name}", flush=True)
 
 

@@ -134,7 +134,11 @@ def part_page(part, source, page, navigation):
                   f"Bed rotation is {stack['angle_deg']}°. Each copy is a complete piece with no insertion pause.", "",
                   f"The [stack base]({link(source/'3dpr_base_bridge.stl',page)}) uses two shallow steps under each working hole "
                   f"to bridge the nut opening below. Keep the [bridge source]({link(source/'3dpr_base_bridge.scad',page)}) "
-                  f"beside [the base source]({link(source/'3dpr_base.scad',page)}).", ""]
+                  f"beside [the base source]({link(source/'3dpr_base.scad',page)}).", "",
+                  f"The [stack face]({link(source/'3dpr_face_stack.stl',page)}) has a square top edge so the next copy "
+                  f"has support around the perimeter. Two 0.2 mm steps under each M3 screw hole bridge the countersink "
+                  f"on the face below. The opening changes from a slot to a square to a round through-hole. "
+                  f"The [regular face]({link(source/'3dpr_face.stl',page)}) keeps its rounded top edge.", ""]
     lines += ["## Details", "", f"**Full OOMP ID** `{part_id}`", "",
               f"[Part folder]({link(source, page)}/) · "
               f"[OOBB navigation]({link(navigation, page)}/)", "",
